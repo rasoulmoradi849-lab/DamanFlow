@@ -1,5 +1,5 @@
 <title>Araz AI website</title>
-<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
+<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founders, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -107,6 +107,13 @@ nav a:hover{color:#fff}
 .sbir{background:linear-gradient(100deg,var(--deep),var(--deep2));color:#fff;border-radius:24px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
 .sbir p{color:rgba(255,255,255,.78);margin-top:14px}
 .sbir ol{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.88)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:flex;gap:22px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:28px}
+.avatar{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
+.person h3{font-size:24px}
+.role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--blue)}
+@media(max-width:720px){.team{grid-template-columns:minmax(0,1fr)}.person{padding:22px}.avatar{width:68px;height:68px;font-size:22px}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
 details{border-bottom:1px solid var(--rule);padding:18px 0}
@@ -137,7 +144,7 @@ footer .brand{color:#fff}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Araz AI home"><svg viewBox="0 0 190 146" aria-hidden="true"><path d="M86 20 C80 6 62 8 60 30 L52 108 C50 130 32 134 24 120" fill="none" stroke="#5aa2ff" stroke-width="9" stroke-linecap="round"/><circle cx="86" cy="20" r="6.5" fill="#5aa2ff"/><circle cx="24" cy="120" r="6.5" fill="#5aa2ff"/><path fill="#ff5a66" d="M96.104 31.0V29.152L105.56 16.144H101.624Q100.952 16.144 100.49600000000001 16.299999999999997Q100.04 16.456 99.71600000000001 16.863999999999997Q99.392 17.272 99.116 17.98Q98.84 18.688000000000002 98.504 19.768L96.296 19.912L96.584 14.175999999999998H110.144V16.048000000000002L100.784 28.984H104.456Q105.224 28.984 105.76400000000001 28.828000000000003Q106.304 28.672 106.712 28.276Q107.12 27.88 107.48 27.136Q107.84 26.392 108.248 25.216H110.384L109.904 31.0Z"/><path fill="#ff5a66" d="M62.168 134.0V132.248L63.128 132.056Q63.584 131.96 63.824 131.696Q64.064 131.432 64.304 130.76L69.2 117.176H73.064L77.96000000000001 130.856Q78.224 131.528 78.416 131.768Q78.608 132.008 79.088 132.104L79.928 132.272V134.0H72.176V132.248L73.304 132.104Q73.736 132.032 73.844 131.744Q73.952 131.456 73.76 130.88L73.112 128.912H67.424L66.776 130.784Q66.608 131.288 66.656 131.64800000000002Q66.704 132.008 67.376 132.128L68.432 132.296V134.0ZM68.072 126.968H72.536L70.424 120.29599999999999H70.328Z"/><path fill="#ffffff" d="M100.42 92.0V87.62L102.82 87.14Q103.96 86.9 104.56 86.24000000000001Q105.16 85.58 105.76 83.9L118.0 49.940000000000005H127.66L139.9 84.14Q140.56 85.82 141.04 86.41999999999999Q141.51999999999998 87.02 142.72 87.26L144.82 87.68V92.0H125.44V87.62L128.26 87.26Q129.34 87.08 129.61 86.36Q129.88 85.64 129.4 84.2L127.78 79.28H113.56L111.94 83.96000000000001Q111.52 85.22 111.64 86.12Q111.76 87.02 113.44 87.32L116.08 87.74V92.0ZM115.18 74.42H126.34L121.06 57.74H120.82Z M147.24 92.0V87.74L149.94 87.26Q151.14000000000001 87.02 151.47000000000003 86.41999999999999Q151.8 85.82 151.8 84.26V57.5Q151.8 55.940000000000005 151.41000000000003 55.370000000000005Q151.02 54.800000000000004 149.76000000000002 54.620000000000005L147.24 54.2V49.940000000000005H166.38V54.2L163.62 54.68Q162.60000000000002 54.86 162.21000000000004 55.46Q161.82000000000002 56.06 161.82000000000002 57.68V84.44Q161.82000000000002 86.0 162.18 86.50999999999999Q162.54000000000002 87.02 163.74 87.26L166.38 87.74V92.0Z"/></svg><span>Araz AI</span></a>
-  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#faq">FAQ</a></nav>
   <a class="btn sm" href="#contact">Start a project</a>
 </div></header>
 
@@ -228,6 +235,14 @@ footer .brand{color:#fff}
     <div class="layer"><h3>Quantum</h3><div class="tags"><span>Qiskit</span><span>PennyLane</span><span>OpenFermion</span></div></div>
   </div>
   <p class="note">*On client licenses.</p>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <div class="intro"><h2>Founders</h2><p>The people who started Araz AI and lead its research.</p></div>
+  <div class="team">
+    <article class="person"><div class="avatar" aria-hidden="true">RM</div><div><h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span></div></article>
+    <article class="person"><div class="avatar" aria-hidden="true">MS</div><div><h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span></div></article>
+  </div>
 </div></section>
 
 <section class="band pipe" id="faq"><div class="wrap faq">

@@ -1,5 +1,5 @@
 <title>Araz AI website</title>
-<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
+<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founders, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -107,6 +107,13 @@ nav a:hover{color:#fff}
 .sbir{background:linear-gradient(100deg,var(--deep),var(--deep2));color:#fff;border-radius:24px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
 .sbir p{color:rgba(255,255,255,.78);margin-top:14px}
 .sbir ol{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.88)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:flex;gap:22px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:28px}
+.avatar{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
+.person h3{font-size:24px}
+.role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--blue)}
+@media(max-width:720px){.team{grid-template-columns:minmax(0,1fr)}.person{padding:22px}.avatar{width:68px;height:68px;font-size:22px}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
 details{border-bottom:1px solid var(--rule);padding:18px 0}
@@ -137,7 +144,7 @@ footer .brand{color:#fff}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Araz AI home">{{MARK}}<span>Araz AI</span></a>
-  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#faq">FAQ</a></nav>
   <a class="btn sm" href="#contact">Start a project</a>
 </div></header>
 
@@ -228,6 +235,14 @@ footer .brand{color:#fff}
     <div class="layer"><h3>Quantum</h3><div class="tags"><span>Qiskit</span><span>PennyLane</span><span>OpenFermion</span></div></div>
   </div>
   <p class="note">*On client licenses.</p>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <div class="intro"><h2>Founders</h2><p>The people who started Araz AI and lead its research.</p></div>
+  <div class="team">
+    <article class="person"><div class="avatar" aria-hidden="true">RM</div><div><h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span></div></article>
+    <article class="person"><div class="avatar" aria-hidden="true">MS</div><div><h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span></div></article>
+  </div>
 </div></section>
 
 <section class="band pipe" id="faq"><div class="wrap faq">
