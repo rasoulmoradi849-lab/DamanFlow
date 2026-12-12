@@ -4,8 +4,9 @@ root = pathlib.Path(__file__).parent
 page = (root / "src/page.html").read_text()
 mark = (root / "assets/araz-logo-mark.svg").read_text()
 inner = re.search(r"<title>Araz AI</title>(.*)</svg>", mark, re.S).group(1)
-inner = inner.replace("#0b4f8a", "#5aa2ff").replace("#c1121f", "#ff5a66").replace("#10131a", "#ffffff")
-mark_svg = f'<svg viewBox="0 0 190 146" aria-hidden="true">{inner}</svg>'
+inner = inner.replace("#0b4f8a", "#8cc2ff").replace("#c1121f", "#ff6b75").replace("#0c1220", "#ffffff")
+vb = re.search(r'viewBox="([^"]+)"', mark).group(1)
+mark_svg = f'<svg viewBox="{vb}" aria-hidden="true">{inner}</svg>'
 # layered-oxide lattice: Li (carmine), transition metal (blue), oxygen (white)
 lat = []
 for r, (kind, y) in enumerate([("O", 26), ("TM", 50), ("O", 74), ("Li", 98), ("O", 122), ("TM", 146)]):

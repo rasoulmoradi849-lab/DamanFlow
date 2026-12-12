@@ -1,5 +1,5 @@
 <title>Araz AI website</title>
-<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founders, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
+<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founder bios with citation metrics, university and student research mentorship, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ p{margin:0}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:11}
 .top .wrap{display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.01em}
-.brand svg{width:44px;height:34px}
+.brand svg{height:42px;width:auto}
 nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:rgba(255,255,255,.72)}
 nav a:hover{color:#fff}
@@ -109,11 +109,32 @@ nav a:hover{color:#fff}
 .sbir ol{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.88)}
 /* team */
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.person{display:flex;gap:22px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:28px}
-.avatar{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-radius:20px;padding:28px}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
+.bio{color:var(--muted);font-size:15.5px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.metrics div{background:var(--bg);padding:10px 12px}
+.metrics b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:12.5px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.links a{color:var(--blue);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--blue)}
+.person .tags{margin-top:14px}
+/* research */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.area{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--bg);font-weight:500;font-size:15.5px;line-height:1.3}
+.area i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font:600 14px 'Geist Mono',monospace;font-style:normal}
+.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.offer div{border-top:2px solid var(--blue);padding-top:14px}
+.offer p{color:var(--muted);font-size:15px;margin-top:6px}
+.ethic{margin-top:28px;padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.ethic b{color:var(--ink)}
+.avatar{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
 .person h3{font-size:24px}
 .role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--blue)}
-@media(max-width:720px){.team{grid-template-columns:minmax(0,1fr)}.person{padding:22px}.avatar{width:68px;height:68px;font-size:22px}}
+@media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.areas,.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.person{grid-template-columns:minmax(0,1fr);padding:22px}.photo,.avatar{width:84px;height:84px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.areas,.offer{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
 details{border-bottom:1px solid var(--rule);padding:18px 0}
@@ -144,7 +165,7 @@ footer .brand{color:#fff}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Araz AI home">{{MARK}}<span>Araz AI</span></a>
-  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#focus">Focus areas</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Founders</a><a href="#research">Research</a></nav>
   <a class="btn sm" href="#contact">Start a project</a>
 </div></header>
 
@@ -238,14 +259,58 @@ footer .brand{color:#fff}
 </div></section>
 
 <section class="band" id="team"><div class="wrap">
-  <div class="intro"><h2>Founders</h2><p>The people who started Araz AI and lead its research.</p></div>
+  <div class="intro"><h2>Founders</h2><p>Araz AI is led by two researchers with long publication records in chemical engineering, porous media, fluid dynamics and materials.</p></div>
   <div class="team">
-    <article class="person"><div class="avatar" aria-hidden="true">RM</div><div><h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span></div></article>
-    <article class="person"><div class="avatar" aria-hidden="true">MS</div><div><h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span></div></article>
+    <article class="person">
+      <div class="avatar" aria-hidden="true">RM</div>
+      <div>
+        <h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span>
+        <p class="bio">Dr. Moradi is a chemical engineer and computational scientist working across nanotechnology, fluid dynamics, heat and mass transfer, and automotive safety. He earned his Ph.D. in Chemical Engineering–Nanotechnology at the University of Tehran and completed a postdoctorate in Chemical Engineering and Materials Science at the University of Southern California. He has served as Head of Department at Khazar University and Adjunct Professor at Korea University, and is a Project Scientist in Mechanical and Aerospace Engineering at UCLA. In industry, he worked at Key Safety Systems in Michigan on occupant safety and side-impact airbags.</p>
+        <div class="metrics"><div><b>6,500</b><small>Citations</small></div><div><b>53</b><small>h-index</small></div><div><b>93</b><small>i10-index</small></div><div><b>165</b><small>Works</small></div></div>
+        <div class="tags"><span>Nanofluids</span><span>CFD</span><span>Porous media</span><span>Heat transfer</span><span>Combustion</span><span>Membranes</span><span>Catalysis</span></div>
+        <div class="links"><a href="https://orcid.org/0000-0001-8652-9738">ORCID</a><a href="https://openalex.org/A5090358980">OpenAlex</a><a href="https://globaljournals.org/moradir/">Profile</a></div>
+      </div>
+    </article>
+    <article class="person">
+      <img class="photo" src="assets/sahimi.jpg" alt="Prof. Muhammad Sahimi" width="112" height="112">
+      <div>
+        <h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span>
+        <p class="bio">Prof. Sahimi holds the N.I.O.C. Chair in Petroleum Engineering and is Professor of Chemical Engineering and Materials Science at the University of Southern California. He earned his Ph.D. in Chemical Engineering at the University of Minnesota and his bachelor’s degree in Chemical Engineering at the University of Tehran. His research covers flow and transport in porous media, enhanced oil recovery, groundwater flow, and the statistical physics of disordered materials.</p>
+        <div class="metrics"><div><b>27,400</b><small>Citations</small></div><div><b>80</b><small>h-index</small></div><div><b>413</b><small>i10-index</small></div><div><b>648</b><small>Works</small></div></div>
+        <div class="tags"><span>Porous media</span><span>Reservoirs</span><span>EOR</span><span>Groundwater</span><span>Statistical physics</span><span>Multiscale modeling</span></div>
+        <div class="links"><a href="https://sites.usc.edu/sahimiresearch/">USC research site</a><a href="https://openalex.org/A5087150520">OpenAlex</a></div>
+      </div>
+    </article>
   </div>
+  <p class="note">Citation metrics from OpenAlex, December 2026. Google Scholar counts are usually higher because it indexes more sources.</p>
 </div></section>
 
-<section class="band pipe" id="faq"><div class="wrap faq">
+<section class="band pipe" id="research"><div class="wrap">
+  <div class="intro"><h2>University and student research</h2><p>We partner with research groups and mentor graduate students on computational projects, from choosing the method to a publishable result.</p></div>
+  <div class="areas">
+    <div class="area"><i>Ea</i>Energy and advanced materials</div>
+    <div class="area"><i>Li</i>Battery design and materials</div>
+    <div class="area"><i>H₂</i>Hydrogen technology</div>
+    <div class="area"><i>Rs</i>Oil and gas reservoirs</div>
+    <div class="area"><i>Pv</i>Solar cells</div>
+    <div class="area"><i>Ct</i>Catalysts</div>
+    <div class="area"><i>At</i>Molecular and atomistic simulation</div>
+    <div class="area"><i>Pm</i>Porous media</div>
+    <div class="area"><i>Fd</i>Fluid dynamics and heat transfer</div>
+    <div class="area"><i>Rx</i>Biomedical: drug delivery and discovery</div>
+    <div class="area"><i>Fm</i>Functional materials</div>
+    <div class="area"><i>Nf</i>Nanofluids and membranes</div>
+  </div>
+  <div class="offer">
+    <div><h3>Research partnerships</h3><p>Joint computational work with university labs, including grant proposals and co-authored papers.</p></div>
+    <div><h3>Graduate mentorship</h3><p>One-to-one guidance for MSc and PhD students: research design, simulation setup and interpretation of results.</p></div>
+    <div><h3>Methods training</h3><p>Hands-on workshops in DFT, molecular dynamics, CFD and machine learning for research groups.</p></div>
+    <div><h3>Publication readiness</h3><p>Review of analysis, figures and methods sections before submission.</p></div>
+  </div>
+  <p class="ethic"><b>Academic integrity:</b> we teach and advise. Students carry out and own their research, and follow their university’s rules on outside help.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
   <h2>Questions clients ask</h2>
   <div>
     <details open><summary>Will a simulation really match our experiments?</summary><p>Every study is checked against published or your own measurements, and we state uncertainty with each result. Simulation tells you which experiments are worth running; it does not replace them.</p></details>
@@ -267,7 +332,7 @@ footer .brand{color:#fff}
     <label for="name">Name<input id="name" required autocomplete="name"></label>
     <label for="email">Work email<input id="email" type="email" required autocomplete="email"></label>
     <label for="org">Company or lab<input id="org" autocomplete="organization"></label>
-    <label for="area">Focus area<select id="area"><option>Solid-state and sodium-ion batteries</option><option>Cathodes</option><option>Hydrogen catalysts</option><option>Carbon capture</option><option>AI materials discovery</option><option>Quantum computing</option><option>Other</option></select></label>
+    <label for="area">Focus area<select id="area"><option>Solid-state and sodium-ion batteries</option><option>Cathodes</option><option>Hydrogen catalysts</option><option>Carbon capture</option><option>AI materials discovery</option><option>Quantum computing</option><option>University research or student mentorship</option><option>Other</option></select></label>
     <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
     <div class="full"><button class="btn" type="submit">Request a scope</button></div>
     <p class="ok full" id="ok" hidden>Thanks. This prototype form is not connected yet, so nothing was sent.</p>

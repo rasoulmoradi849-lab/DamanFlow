@@ -1,5 +1,5 @@
 <title>Araz AI website</title>
-<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founders, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
+<meta name="claude:search" content="Company website for Araz AI LLC, a computational research firm that uses quantum chemistry, machine-learned interatomic potentials and AI to design battery, hydrogen, carbon-capture and semiconductor materials. A modern deep-tech landing page with a live animation of lithium ions hopping through a crystal, focus areas on current high-demand topics, an atom-to-device pipeline, services, pricing, methods, founder bios with citation metrics, university and student research mentorship, FAQ and a contact form. Like a scientific consultancy or AI-for-science startup homepage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ p{margin:0}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:11}
 .top .wrap{display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.01em}
-.brand svg{width:44px;height:34px}
+.brand svg{height:42px;width:auto}
 nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:rgba(255,255,255,.72)}
 nav a:hover{color:#fff}
@@ -109,11 +109,32 @@ nav a:hover{color:#fff}
 .sbir ol{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.88)}
 /* team */
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.person{display:flex;gap:22px;align-items:center;border:1px solid var(--rule);border-radius:20px;padding:28px}
-.avatar{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-radius:20px;padding:28px}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
+.bio{color:var(--muted);font-size:15.5px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.metrics div{background:var(--bg);padding:10px 12px}
+.metrics b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:12.5px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.links a{color:var(--blue);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--blue)}
+.person .tags{margin-top:14px}
+/* research */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.area{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--bg);font-weight:500;font-size:15.5px;line-height:1.3}
+.area i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font:600 14px 'Geist Mono',monospace;font-style:normal}
+.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.offer div{border-top:2px solid var(--blue);padding-top:14px}
+.offer p{color:var(--muted);font-size:15px;margin-top:6px}
+.ethic{margin-top:28px;padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.ethic b{color:var(--ink)}
+.avatar{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(120% 120% at 30% 20%,var(--deep2),var(--deep));color:#fff;font:600 28px Geist,system-ui,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 2px rgba(140,194,255,.35)}
 .person h3{font-size:24px}
 .role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--blue)}
-@media(max-width:720px){.team{grid-template-columns:minmax(0,1fr)}.person{padding:22px}.avatar{width:68px;height:68px;font-size:22px}}
+@media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.areas,.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.person{grid-template-columns:minmax(0,1fr);padding:22px}.photo,.avatar{width:84px;height:84px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.areas,.offer{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
 details{border-bottom:1px solid var(--rule);padding:18px 0}
@@ -143,8 +164,8 @@ footer .brand{color:#fff}
 </style>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Araz AI home"><svg viewBox="0 0 190 146" aria-hidden="true"><path d="M86 20 C80 6 62 8 60 30 L52 108 C50 130 32 134 24 120" fill="none" stroke="#5aa2ff" stroke-width="9" stroke-linecap="round"/><circle cx="86" cy="20" r="6.5" fill="#5aa2ff"/><circle cx="24" cy="120" r="6.5" fill="#5aa2ff"/><path fill="#ff5a66" d="M96.104 31.0V29.152L105.56 16.144H101.624Q100.952 16.144 100.49600000000001 16.299999999999997Q100.04 16.456 99.71600000000001 16.863999999999997Q99.392 17.272 99.116 17.98Q98.84 18.688000000000002 98.504 19.768L96.296 19.912L96.584 14.175999999999998H110.144V16.048000000000002L100.784 28.984H104.456Q105.224 28.984 105.76400000000001 28.828000000000003Q106.304 28.672 106.712 28.276Q107.12 27.88 107.48 27.136Q107.84 26.392 108.248 25.216H110.384L109.904 31.0Z"/><path fill="#ff5a66" d="M62.168 134.0V132.248L63.128 132.056Q63.584 131.96 63.824 131.696Q64.064 131.432 64.304 130.76L69.2 117.176H73.064L77.96000000000001 130.856Q78.224 131.528 78.416 131.768Q78.608 132.008 79.088 132.104L79.928 132.272V134.0H72.176V132.248L73.304 132.104Q73.736 132.032 73.844 131.744Q73.952 131.456 73.76 130.88L73.112 128.912H67.424L66.776 130.784Q66.608 131.288 66.656 131.64800000000002Q66.704 132.008 67.376 132.128L68.432 132.296V134.0ZM68.072 126.968H72.536L70.424 120.29599999999999H70.328Z"/><path fill="#ffffff" d="M100.42 92.0V87.62L102.82 87.14Q103.96 86.9 104.56 86.24000000000001Q105.16 85.58 105.76 83.9L118.0 49.940000000000005H127.66L139.9 84.14Q140.56 85.82 141.04 86.41999999999999Q141.51999999999998 87.02 142.72 87.26L144.82 87.68V92.0H125.44V87.62L128.26 87.26Q129.34 87.08 129.61 86.36Q129.88 85.64 129.4 84.2L127.78 79.28H113.56L111.94 83.96000000000001Q111.52 85.22 111.64 86.12Q111.76 87.02 113.44 87.32L116.08 87.74V92.0ZM115.18 74.42H126.34L121.06 57.74H120.82Z M147.24 92.0V87.74L149.94 87.26Q151.14000000000001 87.02 151.47000000000003 86.41999999999999Q151.8 85.82 151.8 84.26V57.5Q151.8 55.940000000000005 151.41000000000003 55.370000000000005Q151.02 54.800000000000004 149.76000000000002 54.620000000000005L147.24 54.2V49.940000000000005H166.38V54.2L163.62 54.68Q162.60000000000002 54.86 162.21000000000004 55.46Q161.82000000000002 56.06 161.82000000000002 57.68V84.44Q161.82000000000002 86.0 162.18 86.50999999999999Q162.54000000000002 87.02 163.74 87.26L166.38 87.74V92.0Z"/></svg><span>Araz AI</span></a>
-  <nav><a href="#focus">Focus areas</a><a href="#pipeline">Approach</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#faq">FAQ</a></nav>
+  <a class="brand" href="#top" aria-label="Araz AI home"><svg viewBox="-14 -12 176 178" aria-hidden="true"><path fill="#8cc2ff" d="M22.8 110.4Q22.8 105.6 22.740000000000002 102.41999999999999Q22.68 99.24 22.619999999999997 96.06Q22.56 92.88 22.56 88.08V50.760000000000005Q22.56 28.560000000000002 27.659999999999997 18.18Q32.76 7.799999999999997 42.239999999999995 7.799999999999997Q44.879999999999995 7.799999999999997 46.739999999999995 9.240000000000002Q48.6 10.680000000000007 48.6 12.960000000000008Q48.6 14.88000000000001 47.04 16.260000000000005Q45.48 17.64 43.32 17.64Q41.4 17.64 40.44 16.620000000000005Q39.48 15.600000000000009 38.64 14.640000000000008Q37.8 13.680000000000007 36.36 13.680000000000007Q35.16 13.680000000000007 34.019999999999996 15.480000000000004Q32.879999999999995 17.28 32.16 21.660000000000004Q31.439999999999998 26.040000000000006 31.439999999999998 34.08Q31.439999999999998 38.519999999999996 31.68 44.58Q31.919999999999998 50.64 31.919999999999998 56.28V92.16Q31.919999999999998 110.4 29.519999999999996 120.78Q27.119999999999997 131.16 22.74 135.42000000000002Q18.36 139.68 12.48 139.68Q9.6 139.68 7.8 138.24Q6.0 136.8 6.0 134.52Q6.0 132.72 7.5 131.39999999999998Q9.0 130.07999999999998 10.68 130.07999999999998Q12.36 130.07999999999998 13.5 130.98Q14.639999999999999 131.88 15.66 132.84Q16.68 133.8 17.64 133.8Q18.96 133.8 19.92 131.52Q20.88 129.24 21.479999999999997 125.58000000000001Q22.08 121.92 22.439999999999998 117.9Q22.8 113.88 22.8 110.4Z"/><path fill="#ff6b75" d="M67.21 22.06Q67.21 22.06 66.75999999999999 22.045Q66.31 22.03 65.68 22.03Q65.05 22.03 64.45 22.015Q63.85 22.0 63.58 22.0H53.08Q52.6 22.0 52.6 21.64Q52.6 21.25 52.99 20.86L67.33 4.629999999999999Q67.63 4.300000000000001 67.66 4.09Q67.75 3.8500000000000014 67.42 3.8500000000000014H60.79Q59.71 3.8500000000000014 59.019999999999996 4.315000000000001Q58.33 4.780000000000001 57.82 5.575000000000001Q57.31 6.370000000000001 56.8 7.42L55.96 7.270000000000001Q56.32 6.34 56.785 4.9Q57.25 3.460000000000001 57.58 2.2600000000000016Q58.12 2.289999999999999 58.345 2.3949999999999996Q58.57 2.5 58.870000000000005 2.575000000000001Q59.17 2.650000000000002 59.83 2.650000000000002H69.07Q69.75999999999999 2.59 70.225 2.4700000000000006Q70.69 2.3500000000000014 70.96000000000001 2.3500000000000014Q71.32 2.3500000000000014 71.44 2.410000000000002Q71.56 2.4700000000000024 71.56 2.59Q71.56 2.7699999999999996 71.35 3.1899999999999995Q71.14 3.6099999999999994 70.53999999999999 4.27L56.71 19.84Q56.59 20.05 56.5 20.185000000000002Q56.41 20.32 56.38 20.44Q56.29 20.83 57.01 20.83H63.730000000000004Q65.38 20.83 66.35499999999999 19.674999999999997Q67.33 18.52 68.08 16.9L68.95 17.05Q68.47 18.22 68.005 19.509999999999998Q67.53999999999999 20.8 67.21 22.06Z"/><path fill="#ff6b75" d="M35.34 147.63Q35.13 147.99 35.13 148.32Q35.13 149.04 36.21 149.13L37.019999999999996 149.19Q37.23 149.19 37.2 149.43L37.14 150.0L37.05 150.06Q36.269999999999996 150.03 35.22 150.015Q34.17 150.0 33.3 150.0Q32.46 150.0 31.950000000000003 150.015Q31.44 150.03 30.63 150.06L30.6 150.0L30.69 149.43Q30.72 149.19 30.96 149.19Q31.92 149.13 32.625 148.725Q33.33 148.32 34.17 146.94L43.62 131.34Q43.98 130.74 44.235 130.5Q44.49 130.26 44.79 130.26Q45.12 130.26 45.224999999999994 130.5Q45.33 130.74 45.39 131.16L48.15 147.42Q48.3 148.29 48.705 148.68Q49.11 149.07 49.95 149.16L50.25 149.19Q50.519999999999996 149.19 50.489999999999995 149.43L50.43 150.0L50.370000000000005 150.06Q49.59 150.03 48.72 150.015Q47.849999999999994 150.0 46.980000000000004 150.0Q46.14 150.0 45.06 150.015Q43.98 150.03 43.17 150.06L43.14 150.0L43.2 149.43Q43.23 149.19 43.44 149.19L44.28 149.13Q45.75 149.01 45.75 148.11Q45.75 147.99 45.72 147.84L44.97 142.77H38.97Q38.46 142.77 38.235 142.875Q38.01 142.98 37.86 143.28ZM39.72 141.51H44.73L43.5 133.5H43.44L39.09 141.12Q39.03 141.24 39.03 141.3Q39.03 141.51 39.72 141.51Z"/><path fill="#ffffff" d="M74.434 96.0V91.474L76.914 90.978Q78.092 90.73 78.71199999999999 90.048Q79.332 89.366 79.952 87.63L92.6 52.538000000000004H102.582L115.22999999999999 87.878Q115.912 89.614 116.408 90.23400000000001Q116.904 90.854 118.144 91.102L120.314 91.536V96.0H100.288V91.474L103.202 91.102Q104.318 90.916 104.59700000000001 90.172Q104.876 89.428 104.38 87.94L102.706 82.856H88.012L86.338 87.69200000000001Q85.904 88.994 86.02799999999999 89.924Q86.152 90.854 87.888 91.164L90.616 91.598V96.0ZM89.686 77.834H101.218L95.762 60.598H95.514Z"/><path fill="#ffffff" d="M122.848 96.0V91.598L125.638 91.102Q126.878 90.854 127.219 90.23400000000001Q127.56 89.614 127.56 88.002V60.35Q127.56 58.738 127.15700000000001 58.149Q126.754 57.56 125.452 57.374L122.848 56.94V52.538000000000004H142.626V56.94L139.774 57.436Q138.72 57.622 138.317 58.242000000000004Q137.914 58.862 137.914 60.536V88.188Q137.914 89.8 138.286 90.327Q138.65800000000002 90.854 139.898 91.102L142.626 91.598V96.0Z"/></svg><span>Araz AI</span></a>
+  <nav><a href="#focus">Focus areas</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#team">Founders</a><a href="#research">Research</a></nav>
   <a class="btn sm" href="#contact">Start a project</a>
 </div></header>
 
@@ -238,14 +259,58 @@ footer .brand{color:#fff}
 </div></section>
 
 <section class="band" id="team"><div class="wrap">
-  <div class="intro"><h2>Founders</h2><p>The people who started Araz AI and lead its research.</p></div>
+  <div class="intro"><h2>Founders</h2><p>Araz AI is led by two researchers with long publication records in chemical engineering, porous media, fluid dynamics and materials.</p></div>
   <div class="team">
-    <article class="person"><div class="avatar" aria-hidden="true">RM</div><div><h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span></div></article>
-    <article class="person"><div class="avatar" aria-hidden="true">MS</div><div><h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span></div></article>
+    <article class="person">
+      <div class="avatar" aria-hidden="true">RM</div>
+      <div>
+        <h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span>
+        <p class="bio">Dr. Moradi is a chemical engineer and computational scientist working across nanotechnology, fluid dynamics, heat and mass transfer, and automotive safety. He earned his Ph.D. in Chemical Engineering–Nanotechnology at the University of Tehran and completed a postdoctorate in Chemical Engineering and Materials Science at the University of Southern California. He has served as Head of Department at Khazar University and Adjunct Professor at Korea University, and is a Project Scientist in Mechanical and Aerospace Engineering at UCLA. In industry, he worked at Key Safety Systems in Michigan on occupant safety and side-impact airbags.</p>
+        <div class="metrics"><div><b>6,500</b><small>Citations</small></div><div><b>53</b><small>h-index</small></div><div><b>93</b><small>i10-index</small></div><div><b>165</b><small>Works</small></div></div>
+        <div class="tags"><span>Nanofluids</span><span>CFD</span><span>Porous media</span><span>Heat transfer</span><span>Combustion</span><span>Membranes</span><span>Catalysis</span></div>
+        <div class="links"><a href="https://orcid.org/0000-0001-8652-9738">ORCID</a><a href="https://openalex.org/A5090358980">OpenAlex</a><a href="https://globaljournals.org/moradir/">Profile</a></div>
+      </div>
+    </article>
+    <article class="person">
+      <img class="photo" src="assets/sahimi.jpg" alt="Prof. Muhammad Sahimi" width="112" height="112">
+      <div>
+        <h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span>
+        <p class="bio">Prof. Sahimi holds the N.I.O.C. Chair in Petroleum Engineering and is Professor of Chemical Engineering and Materials Science at the University of Southern California. He earned his Ph.D. in Chemical Engineering at the University of Minnesota and his bachelor’s degree in Chemical Engineering at the University of Tehran. His research covers flow and transport in porous media, enhanced oil recovery, groundwater flow, and the statistical physics of disordered materials.</p>
+        <div class="metrics"><div><b>27,400</b><small>Citations</small></div><div><b>80</b><small>h-index</small></div><div><b>413</b><small>i10-index</small></div><div><b>648</b><small>Works</small></div></div>
+        <div class="tags"><span>Porous media</span><span>Reservoirs</span><span>EOR</span><span>Groundwater</span><span>Statistical physics</span><span>Multiscale modeling</span></div>
+        <div class="links"><a href="https://sites.usc.edu/sahimiresearch/">USC research site</a><a href="https://openalex.org/A5087150520">OpenAlex</a></div>
+      </div>
+    </article>
   </div>
+  <p class="note">Citation metrics from OpenAlex, December 2026. Google Scholar counts are usually higher because it indexes more sources.</p>
 </div></section>
 
-<section class="band pipe" id="faq"><div class="wrap faq">
+<section class="band pipe" id="research"><div class="wrap">
+  <div class="intro"><h2>University and student research</h2><p>We partner with research groups and mentor graduate students on computational projects, from choosing the method to a publishable result.</p></div>
+  <div class="areas">
+    <div class="area"><i>Ea</i>Energy and advanced materials</div>
+    <div class="area"><i>Li</i>Battery design and materials</div>
+    <div class="area"><i>H₂</i>Hydrogen technology</div>
+    <div class="area"><i>Rs</i>Oil and gas reservoirs</div>
+    <div class="area"><i>Pv</i>Solar cells</div>
+    <div class="area"><i>Ct</i>Catalysts</div>
+    <div class="area"><i>At</i>Molecular and atomistic simulation</div>
+    <div class="area"><i>Pm</i>Porous media</div>
+    <div class="area"><i>Fd</i>Fluid dynamics and heat transfer</div>
+    <div class="area"><i>Rx</i>Biomedical: drug delivery and discovery</div>
+    <div class="area"><i>Fm</i>Functional materials</div>
+    <div class="area"><i>Nf</i>Nanofluids and membranes</div>
+  </div>
+  <div class="offer">
+    <div><h3>Research partnerships</h3><p>Joint computational work with university labs, including grant proposals and co-authored papers.</p></div>
+    <div><h3>Graduate mentorship</h3><p>One-to-one guidance for MSc and PhD students: research design, simulation setup and interpretation of results.</p></div>
+    <div><h3>Methods training</h3><p>Hands-on workshops in DFT, molecular dynamics, CFD and machine learning for research groups.</p></div>
+    <div><h3>Publication readiness</h3><p>Review of analysis, figures and methods sections before submission.</p></div>
+  </div>
+  <p class="ethic"><b>Academic integrity:</b> we teach and advise. Students carry out and own their research, and follow their university’s rules on outside help.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
   <h2>Questions clients ask</h2>
   <div>
     <details open><summary>Will a simulation really match our experiments?</summary><p>Every study is checked against published or your own measurements, and we state uncertainty with each result. Simulation tells you which experiments are worth running; it does not replace them.</p></details>
@@ -267,7 +332,7 @@ footer .brand{color:#fff}
     <label for="name">Name<input id="name" required autocomplete="name"></label>
     <label for="email">Work email<input id="email" type="email" required autocomplete="email"></label>
     <label for="org">Company or lab<input id="org" autocomplete="organization"></label>
-    <label for="area">Focus area<select id="area"><option>Solid-state and sodium-ion batteries</option><option>Cathodes</option><option>Hydrogen catalysts</option><option>Carbon capture</option><option>AI materials discovery</option><option>Quantum computing</option><option>Other</option></select></label>
+    <label for="area">Focus area<select id="area"><option>Solid-state and sodium-ion batteries</option><option>Cathodes</option><option>Hydrogen catalysts</option><option>Carbon capture</option><option>AI materials discovery</option><option>Quantum computing</option><option>University research or student mentorship</option><option>Other</option></select></label>
     <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
     <div class="full"><button class="btn" type="submit">Request a scope</button></div>
     <p class="ok full" id="ok" hidden>Thanks. This prototype form is not connected yet, so nothing was sent.</p>
@@ -276,7 +341,7 @@ footer .brand{color:#fff}
 </main>
 
 <footer class="band"><div class="wrap">
-  <span class="brand"><svg viewBox="0 0 190 146" aria-hidden="true"><path d="M86 20 C80 6 62 8 60 30 L52 108 C50 130 32 134 24 120" fill="none" stroke="#5aa2ff" stroke-width="9" stroke-linecap="round"/><circle cx="86" cy="20" r="6.5" fill="#5aa2ff"/><circle cx="24" cy="120" r="6.5" fill="#5aa2ff"/><path fill="#ff5a66" d="M96.104 31.0V29.152L105.56 16.144H101.624Q100.952 16.144 100.49600000000001 16.299999999999997Q100.04 16.456 99.71600000000001 16.863999999999997Q99.392 17.272 99.116 17.98Q98.84 18.688000000000002 98.504 19.768L96.296 19.912L96.584 14.175999999999998H110.144V16.048000000000002L100.784 28.984H104.456Q105.224 28.984 105.76400000000001 28.828000000000003Q106.304 28.672 106.712 28.276Q107.12 27.88 107.48 27.136Q107.84 26.392 108.248 25.216H110.384L109.904 31.0Z"/><path fill="#ff5a66" d="M62.168 134.0V132.248L63.128 132.056Q63.584 131.96 63.824 131.696Q64.064 131.432 64.304 130.76L69.2 117.176H73.064L77.96000000000001 130.856Q78.224 131.528 78.416 131.768Q78.608 132.008 79.088 132.104L79.928 132.272V134.0H72.176V132.248L73.304 132.104Q73.736 132.032 73.844 131.744Q73.952 131.456 73.76 130.88L73.112 128.912H67.424L66.776 130.784Q66.608 131.288 66.656 131.64800000000002Q66.704 132.008 67.376 132.128L68.432 132.296V134.0ZM68.072 126.968H72.536L70.424 120.29599999999999H70.328Z"/><path fill="#ffffff" d="M100.42 92.0V87.62L102.82 87.14Q103.96 86.9 104.56 86.24000000000001Q105.16 85.58 105.76 83.9L118.0 49.940000000000005H127.66L139.9 84.14Q140.56 85.82 141.04 86.41999999999999Q141.51999999999998 87.02 142.72 87.26L144.82 87.68V92.0H125.44V87.62L128.26 87.26Q129.34 87.08 129.61 86.36Q129.88 85.64 129.4 84.2L127.78 79.28H113.56L111.94 83.96000000000001Q111.52 85.22 111.64 86.12Q111.76 87.02 113.44 87.32L116.08 87.74V92.0ZM115.18 74.42H126.34L121.06 57.74H120.82Z M147.24 92.0V87.74L149.94 87.26Q151.14000000000001 87.02 151.47000000000003 86.41999999999999Q151.8 85.82 151.8 84.26V57.5Q151.8 55.940000000000005 151.41000000000003 55.370000000000005Q151.02 54.800000000000004 149.76000000000002 54.620000000000005L147.24 54.2V49.940000000000005H166.38V54.2L163.62 54.68Q162.60000000000002 54.86 162.21000000000004 55.46Q161.82000000000002 56.06 161.82000000000002 57.68V84.44Q161.82000000000002 86.0 162.18 86.50999999999999Q162.54000000000002 87.02 163.74 87.26L166.38 87.74V92.0Z"/></svg><span>Araz AI LLC</span></span>
+  <span class="brand"><svg viewBox="-14 -12 176 178" aria-hidden="true"><path fill="#8cc2ff" d="M22.8 110.4Q22.8 105.6 22.740000000000002 102.41999999999999Q22.68 99.24 22.619999999999997 96.06Q22.56 92.88 22.56 88.08V50.760000000000005Q22.56 28.560000000000002 27.659999999999997 18.18Q32.76 7.799999999999997 42.239999999999995 7.799999999999997Q44.879999999999995 7.799999999999997 46.739999999999995 9.240000000000002Q48.6 10.680000000000007 48.6 12.960000000000008Q48.6 14.88000000000001 47.04 16.260000000000005Q45.48 17.64 43.32 17.64Q41.4 17.64 40.44 16.620000000000005Q39.48 15.600000000000009 38.64 14.640000000000008Q37.8 13.680000000000007 36.36 13.680000000000007Q35.16 13.680000000000007 34.019999999999996 15.480000000000004Q32.879999999999995 17.28 32.16 21.660000000000004Q31.439999999999998 26.040000000000006 31.439999999999998 34.08Q31.439999999999998 38.519999999999996 31.68 44.58Q31.919999999999998 50.64 31.919999999999998 56.28V92.16Q31.919999999999998 110.4 29.519999999999996 120.78Q27.119999999999997 131.16 22.74 135.42000000000002Q18.36 139.68 12.48 139.68Q9.6 139.68 7.8 138.24Q6.0 136.8 6.0 134.52Q6.0 132.72 7.5 131.39999999999998Q9.0 130.07999999999998 10.68 130.07999999999998Q12.36 130.07999999999998 13.5 130.98Q14.639999999999999 131.88 15.66 132.84Q16.68 133.8 17.64 133.8Q18.96 133.8 19.92 131.52Q20.88 129.24 21.479999999999997 125.58000000000001Q22.08 121.92 22.439999999999998 117.9Q22.8 113.88 22.8 110.4Z"/><path fill="#ff6b75" d="M67.21 22.06Q67.21 22.06 66.75999999999999 22.045Q66.31 22.03 65.68 22.03Q65.05 22.03 64.45 22.015Q63.85 22.0 63.58 22.0H53.08Q52.6 22.0 52.6 21.64Q52.6 21.25 52.99 20.86L67.33 4.629999999999999Q67.63 4.300000000000001 67.66 4.09Q67.75 3.8500000000000014 67.42 3.8500000000000014H60.79Q59.71 3.8500000000000014 59.019999999999996 4.315000000000001Q58.33 4.780000000000001 57.82 5.575000000000001Q57.31 6.370000000000001 56.8 7.42L55.96 7.270000000000001Q56.32 6.34 56.785 4.9Q57.25 3.460000000000001 57.58 2.2600000000000016Q58.12 2.289999999999999 58.345 2.3949999999999996Q58.57 2.5 58.870000000000005 2.575000000000001Q59.17 2.650000000000002 59.83 2.650000000000002H69.07Q69.75999999999999 2.59 70.225 2.4700000000000006Q70.69 2.3500000000000014 70.96000000000001 2.3500000000000014Q71.32 2.3500000000000014 71.44 2.410000000000002Q71.56 2.4700000000000024 71.56 2.59Q71.56 2.7699999999999996 71.35 3.1899999999999995Q71.14 3.6099999999999994 70.53999999999999 4.27L56.71 19.84Q56.59 20.05 56.5 20.185000000000002Q56.41 20.32 56.38 20.44Q56.29 20.83 57.01 20.83H63.730000000000004Q65.38 20.83 66.35499999999999 19.674999999999997Q67.33 18.52 68.08 16.9L68.95 17.05Q68.47 18.22 68.005 19.509999999999998Q67.53999999999999 20.8 67.21 22.06Z"/><path fill="#ff6b75" d="M35.34 147.63Q35.13 147.99 35.13 148.32Q35.13 149.04 36.21 149.13L37.019999999999996 149.19Q37.23 149.19 37.2 149.43L37.14 150.0L37.05 150.06Q36.269999999999996 150.03 35.22 150.015Q34.17 150.0 33.3 150.0Q32.46 150.0 31.950000000000003 150.015Q31.44 150.03 30.63 150.06L30.6 150.0L30.69 149.43Q30.72 149.19 30.96 149.19Q31.92 149.13 32.625 148.725Q33.33 148.32 34.17 146.94L43.62 131.34Q43.98 130.74 44.235 130.5Q44.49 130.26 44.79 130.26Q45.12 130.26 45.224999999999994 130.5Q45.33 130.74 45.39 131.16L48.15 147.42Q48.3 148.29 48.705 148.68Q49.11 149.07 49.95 149.16L50.25 149.19Q50.519999999999996 149.19 50.489999999999995 149.43L50.43 150.0L50.370000000000005 150.06Q49.59 150.03 48.72 150.015Q47.849999999999994 150.0 46.980000000000004 150.0Q46.14 150.0 45.06 150.015Q43.98 150.03 43.17 150.06L43.14 150.0L43.2 149.43Q43.23 149.19 43.44 149.19L44.28 149.13Q45.75 149.01 45.75 148.11Q45.75 147.99 45.72 147.84L44.97 142.77H38.97Q38.46 142.77 38.235 142.875Q38.01 142.98 37.86 143.28ZM39.72 141.51H44.73L43.5 133.5H43.44L39.09 141.12Q39.03 141.24 39.03 141.3Q39.03 141.51 39.72 141.51Z"/><path fill="#ffffff" d="M74.434 96.0V91.474L76.914 90.978Q78.092 90.73 78.71199999999999 90.048Q79.332 89.366 79.952 87.63L92.6 52.538000000000004H102.582L115.22999999999999 87.878Q115.912 89.614 116.408 90.23400000000001Q116.904 90.854 118.144 91.102L120.314 91.536V96.0H100.288V91.474L103.202 91.102Q104.318 90.916 104.59700000000001 90.172Q104.876 89.428 104.38 87.94L102.706 82.856H88.012L86.338 87.69200000000001Q85.904 88.994 86.02799999999999 89.924Q86.152 90.854 87.888 91.164L90.616 91.598V96.0ZM89.686 77.834H101.218L95.762 60.598H95.514Z"/><path fill="#ffffff" d="M122.848 96.0V91.598L125.638 91.102Q126.878 90.854 127.219 90.23400000000001Q127.56 89.614 127.56 88.002V60.35Q127.56 58.738 127.15700000000001 58.149Q126.754 57.56 125.452 57.374L122.848 56.94V52.538000000000004H142.626V56.94L139.774 57.436Q138.72 57.622 138.317 58.242000000000004Q137.914 58.862 137.914 60.536V88.188Q137.914 89.8 138.286 90.327Q138.65800000000002 90.854 139.898 91.102L142.626 91.598V96.0Z"/></svg><span>Araz AI LLC</span></span>
   <span>Advanced Research, A to Z · © 2026 Araz AI LLC</span>
 </div></footer>
 
