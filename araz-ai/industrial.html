@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/araz-icon.svg" type="image/svg+xml">
+<title>Industrial projects | Araz AI</title>
+<meta name="claude:search" content="Industrial projects page of ArazAILab, the Advanced Research A–Z AI Lab of Araz AI LLC: computational research support, fully conducted R&D projects and technical consulting for companies in batteries, hydrogen, catalysis, carbon capture, oil and gas, geothermal, solar, semiconductors, materials, membranes, CFD, pharma and water. Lists industry fields with typical questions and methods, engagement modes, process steps, deliverables and IP terms.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a deep-tech research lab's site, confident, exact, current
+   IDEA the integral from A to Z: one continuous route from atoms to a decision, drawn in the logo's navy, blue and teal
+   PICTURE a live crystal with ions hopping between sites (home); field grids with drawn markers (subpages)
+   COLOUR navy #0b1d42 fields, white ground, logo blue #1559a8 to teal #0e9bbb as the one gradient accent, silver rules
+   TYPE Geist 600/700 display + Geist text, Geist Mono for small data
+   LAYOUT laptop: hero split title / picture, then full-width bands; phone: stacked, picture inside the first screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f22);--ink:light-dark(#0b1a3a,#ecf1f8);--muted:light-dark(#4a5876,#a6b2c8);--rule:light-dark(#e1e6ef,#1c2944);--panel:light-dark(#f3f6fb,#0d1830);--card:light-dark(#ffffff,#0b152b);--blue:light-dark(#1559a8,#4ea3ff);--teal:light-dark(#0e8fae,#3cc7d9);--navy:#0b1d42;--navy2:#0f2a5c;--sky:#9cd2ff;--grad:linear-gradient(100deg,#1e6fd9,#12a9c6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.028em;line-height:1.05}
+h1{font-size:clamp(40px,5.6vw,72px);font-weight:700}
+h2{font-size:clamp(30px,3.7vw,48px);font-weight:650;max-width:20ch}
+h3{font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.intro p{color:var(--muted);font-size:18px;max-width:54ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--teal);margin-bottom:16px}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--navy) 82%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid rgba(255,255,255,.08)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand svg{height:44px;width:auto}
+nav{display:flex;gap:4px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:rgba(255,255,255,.75);padding:8px 12px;border-radius:999px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--navy);font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.grad{background:var(--grad);color:#fff;box-shadow:0 8px 24px -10px rgba(18,169,198,.7)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.arrow::after{content:"→";transition:transform .15s}
+.arrow:hover::after{transform:translateX(3px)}
+/* hero */
+.hero{position:relative;background:radial-gradient(90% 80% at 85% 0%,#14408a 0%,transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(14,155,187,.35),transparent 70%),var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{max-width:14ch}
+.hero .sub{font-size:19px;color:rgba(255,255,255,.8);max-width:48ch;margin-top:22px}
+.hero .kicker{color:var(--sky)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.12)}
+.lab{font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lab{background:linear-gradient(100deg,#8cc8ff,#6fe3ef);-webkit-background-clip:text;background-clip:text}
+/* sub-hero */
+.subhero{padding-block:clamp(56px,7vw,96px)}
+.subhero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mode b{display:block;font-weight:600}
+.mode span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font:600 14px 'Geist Mono',monospace;color:#fff}
+/* proof strip */
+.strip{background:var(--navy);color:#fff;padding-block:0 clamp(40px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.strip div{padding:22px 20px 0 0}
+.strip b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.strip span{font-size:14.5px;color:rgba(255,255,255,.65)}
+/* cards */
+.card{position:relative;border:1px solid var(--rule);border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font:600 15px 'Geist Mono',monospace}
+.ico svg{width:24px;height:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:500 12.5px 'Geist Mono',monospace;padding:4px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
+/* doors */
+.door{position:relative;overflow:hidden;border-radius:24px;padding:clamp(26px,3vw,40px);color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:340px;background:var(--navy);isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(30,111,217,.75),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(18,169,198,.45),transparent 70%)}
+.door.acad::before{background:radial-gradient(70% 90% at 100% 0%,rgba(18,169,198,.7),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(30,111,217,.5),transparent 70%)}
+.door h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em}
+.door p{color:rgba(255,255,255,.8);max-width:46ch}
+.door ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.door li{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.door .go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.door:hover .go::after{transform:translateX(4px)}
+.door .go::after{content:"→";transition:transform .15s}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento .card{grid-column:span 2}
+.bento .wide{grid-column:span 3}
+.bento .feat{grid-column:span 4;background:var(--navy);color:#fff;border-color:var(--navy)}
+.bento .feat p,.bento .feat li{color:rgba(255,255,255,.78)}
+.bento .feat .tags span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+/* pipeline */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.route .curve{position:absolute;inset:-10px 0 auto 0;width:100%;height:120px;pointer-events:none}
+.stage{position:relative;padding-top:96px}
+.dot{position:absolute;top:44px;left:0;width:42px;height:42px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font:600 15px 'Geist Mono',monospace;color:var(--blue)}
+.dot.lim{border:0;background:var(--grad);color:#fff}
+.stage p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.stage .out{margin-top:14px;font-size:13.5px;color:var(--ink);font-family:'Geist Mono',monospace}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--rule);padding-top:16px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 13px 'Geist Mono',monospace;color:var(--teal);display:block;margin-bottom:8px}
+.step::after{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--grad)}
+.step p{color:var(--muted);font-size:15px;margin-top:6px}
+/* field cards */
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.field{border:1px solid var(--rule);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.field header{display:flex;gap:12px;align-items:center}
+.field ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.field .tags{padding-top:4px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-radius:22px;padding:28px;background:var(--card)}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--card),0 0 0 5px #1e8ad0}
+.person h3{font-size:24px}
+.role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--teal)}
+.bio{color:var(--muted);font-size:15.5px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.metrics div{background:var(--card);padding:10px 12px}
+.metrics b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:12.5px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.links a{color:var(--blue);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--blue)}
+.person .tags{margin-top:14px;padding-top:0}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-weight:400;font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;font-size:16px}
+/* callout */
+.callout{background:linear-gradient(110deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(18,169,198,.45),transparent);pointer-events:none}
+.callout p{color:rgba(255,255,255,.8);margin-top:14px}
+.callout ol,.callout ul{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.9)}
+.callout .ctas{margin-top:22px}
+.ethic{margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.ethic b{color:var(--ink)}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact .lead{color:rgba(255,255,255,.75);margin-top:16px;font-size:18px}
+.csteps{margin-top:28px;display:grid;gap:12px;font-size:15.5px;color:rgba(255,255,255,.82)}
+.csteps span{font-family:'Geist Mono',monospace;color:var(--sky);margin-right:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+form .full{grid-column:1/-1}
+input,select,textarea{font:16px Geist,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(3,12,32,.55);color:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.ok{padding:14px 16px;border-radius:12px;background:rgba(156,210,255,.12);border:1px solid rgba(156,210,255,.35);font-size:15px}
+footer.band{background:#050d20;color:rgba(255,255,255,.6);font-size:14px;padding-block:40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .brand svg{height:52px}
+footer h4{margin:0 0 10px;color:#fff;font-size:14px;font-weight:600}
+footer a{display:block;text-decoration:none;color:rgba(255,255,255,.65);padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.hero .wrap,.contact .wrap,.faq,.callout,.intro{grid-template-columns:minmax(0,1fr)}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .card,.bento .wide,.bento .feat{grid-column:span 1}.bento .feat{grid-column:1/-1}nav{display:none}.top .btn{margin-left:auto}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route .curve{display:none}.stage{padding:0 0 26px 60px}.dot{top:0}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g3,.g4,.fields,.bento{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:minmax(0,1fr);padding:22px}.photo{width:88px;height:88px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .chips{display:none}.hero .sub{font-size:17px}footer .wrap{grid-template-columns:minmax(0,1fr)}.brand svg{height:38px}.door{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Araz AI home"><svg viewBox="0 0 732 250" aria-hidden="true"><defs><linearGradient id="cdarki" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ea3ff"/><stop offset=".55" stop-color="#2aa8de"/><stop offset="1" stop-color="#3cc7d9"/></linearGradient>
+<linearGradient id="cdarko" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6a85"/><stop offset=".5" stop-color="#c9d2e3"/><stop offset="1" stop-color="#5d6a85" stop-opacity=".2"/></linearGradient>
+<radialGradient id="cdarkb1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1e84e0"/></radialGradient>
+<radialGradient id="cdarkb2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#a6f0fa"/><stop offset="1" stop-color="#139fbd"/></radialGradient></defs><ellipse cx="150" cy="128" rx="142" ry="36" transform="rotate(-13 150 128)" fill="none" stroke="url(#cdarko)" stroke-width="3.2"/><path d="M153.3 45.1 L151.1 41.7 L148.7 38.7 L146.4 36.1 L143.9 33.8 L141.3 32.0 L138.7 30.5 L136.0 29.5 L133.2 28.8 L130.3 28.7 L127.5 28.9 L124.6 29.6 L121.9 30.7 L119.2 32.2 L116.6 34.1 L114.2 36.3 L111.9 38.8 L109.8 41.7 L107.8 44.9 L106.0 48.3 L104.4 52.0 L103.0 56.0 L101.8 60.2 L100.8 64.6 L100.0 69.2 L99.3 72.9 L98.7 76.6 L98.0 80.3 L97.3 84.0 L96.7 87.6 L96.0 91.3 L95.3 94.9 L94.7 98.6 L94.0 102.2 L93.4 105.7 L92.7 109.3 L92.1 112.8 L91.5 116.2 L90.9 119.7 L90.3 123.0 L89.7 126.4 L89.2 129.7 L88.7 132.9 L88.2 136.1 L87.7 139.2 L87.2 142.2 L86.8 145.2 L86.4 148.1 L86.0 150.9 L85.6 154.0 L85.1 156.7 L84.5 159.4 L83.9 161.8 L83.1 164.2 L82.2 166.4 L81.2 168.4 L80.1 170.4 L79.0 172.1 L77.7 173.8 L76.4 175.3 L75.0 176.7 L73.6 177.9 L72.0 179.0 L70.4 179.9 L68.7 180.7 L66.9 181.4 L65.0 181.8 L63.1 182.1 L61.1 182.2 L59.1 182.1 L57.0 181.8 L54.8 181.3 L52.6 180.5 L51.4 183.5 L53.7 184.5 L56.0 185.4 L58.4 186.0 L60.8 186.5 L63.1 186.8 L65.5 186.9 L67.9 186.7 L70.3 186.4 L72.6 185.8 L75.0 185.0 L77.2 184.0 L79.5 182.8 L81.6 181.4 L83.7 179.8 L85.7 177.9 L87.6 175.9 L89.4 173.6 L91.0 171.2 L92.6 168.6 L93.9 165.8 L95.2 162.8 L96.3 159.7 L97.2 156.4 L98.0 153.1 L98.6 150.3 L99.3 147.5 L99.9 144.6 L100.6 141.6 L101.3 138.5 L102.0 135.4 L102.6 132.2 L103.3 128.9 L104.0 125.6 L104.6 122.2 L105.3 118.7 L105.9 115.2 L106.5 111.7 L107.1 108.1 L107.7 104.5 L108.3 100.8 L108.8 97.2 L109.4 93.4 L109.9 89.7 L110.4 86.0 L110.8 82.2 L111.2 78.4 L111.7 74.6 L112.0 70.8 L112.5 66.6 L113.0 62.7 L113.8 59.0 L114.7 55.6 L115.7 52.3 L116.8 49.4 L118.1 46.7 L119.5 44.3 L120.9 42.1 L122.4 40.2 L124.0 38.6 L125.6 37.3 L127.3 36.2 L129.0 35.4 L130.9 34.9 L132.8 34.7 L134.8 34.8 L136.9 35.2 L139.1 36.1 L141.4 37.3 L143.7 39.0 L146.0 41.1 L148.4 43.7 L150.7 46.9Z" fill="url(#cdarki)"/><circle cx="152" cy="46" r="10" fill="url(#cdarkb1)"/><circle cx="52" cy="182" r="10.5" fill="url(#cdarkb2)"/><path fill="#ffffff" d="M169.748 46.0V43.074L184.72 22.478H178.488Q177.424 22.478 176.702 22.725Q175.98 22.972 175.46699999999998 23.618000000000002Q174.954 24.264 174.517 25.384999999999998Q174.08 26.506 173.548 28.216L170.052 28.444L170.508 19.362000000000002H191.978V22.326L177.158 42.808H182.972Q184.188 42.808 185.043 42.561Q185.898 42.314 186.54399999999998 41.687Q187.19 41.06 187.76 39.882000000000005Q188.32999999999998 38.704 188.976 36.842H192.358L191.598 46.0Z"/><path fill="#ffffff" d="M56.266 232.0V229.226L57.786 228.922Q58.508 228.77 58.888000000000005 228.352Q59.268 227.934 59.647999999999996 226.87L67.4 205.362H73.518L81.27 227.022Q81.688 228.086 81.99199999999999 228.466Q82.29599999999999 228.846 83.056 228.998L84.386 229.264V232.0H72.112V229.226L73.898 228.998Q74.582 228.884 74.753 228.428Q74.924 227.972 74.62 227.06L73.594 223.944H64.588L63.562 226.908Q63.296 227.706 63.372 228.276Q63.448 228.846 64.512 229.036L66.184 229.302V232.0ZM65.614 220.86599999999999H72.682L69.338 210.302H69.186Z"/><path fill="#ffffff" d="M128.854 182.0V173.094L133.734 172.118Q136.052 171.63 137.272 170.288Q138.492 168.946 139.712 165.53L164.6 96.47800000000001H184.242L209.13 166.018Q210.47199999999998 169.434 211.44799999999998 170.654Q212.42399999999998 171.874 214.864 172.362L219.13400000000001 173.216V182.0H179.728V173.094L185.462 172.362Q187.65800000000002 171.996 188.207 170.532Q188.756 169.068 187.78 166.14L184.486 156.136H155.572L152.278 165.652Q151.424 168.214 151.668 170.04399999999998Q151.912 171.874 155.328 172.484L160.696 173.338V182.0ZM158.86599999999999 146.254H181.558L170.822 112.33800000000001H170.334Z M224.08800000000002 182.0V173.338L229.578 172.362Q232.018 171.874 232.68900000000002 170.654Q233.36 169.434 233.36 166.262V111.85000000000001Q233.36 108.678 232.567 107.519Q231.774 106.36 229.21200000000002 105.994L224.08800000000002 105.14V96.47800000000001H263.00600000000003V105.14L257.394 106.116Q255.32000000000002 106.482 254.52700000000002 107.702Q253.734 108.922 253.734 112.21600000000001V166.628Q253.734 169.8 254.466 170.837Q255.198 171.874 257.63800000000003 172.362L263.00600000000003 173.338V182.0Z"/><path fill="#ffffff" d="M303.76800000000003 178.0V169.824L308.24800000000005 168.928Q310.37600000000003 168.48 311.49600000000004 167.248Q312.61600000000004 166.016 313.73600000000005 162.88L336.58400000000006 99.488H354.61600000000004L377.46400000000006 163.328Q378.696 166.464 379.59200000000004 167.584Q380.48800000000006 168.704 382.72800000000007 169.152L386.648 169.936V178.0H350.47200000000004V169.824L355.73600000000005 169.152Q357.75200000000007 168.816 358.2560000000001 167.47199999999998Q358.76000000000005 166.128 357.86400000000003 163.44L354.84000000000003 154.256H328.29600000000005L325.27200000000005 162.992Q324.48800000000006 165.344 324.71200000000005 167.024Q324.93600000000004 168.704 328.07200000000006 169.264L333.00000000000006 170.048V178.0ZM331.32000000000005 145.184H352.15200000000004L342.29600000000005 114.048H341.84800000000007Z M391.36 178.0V170.16L395.95200000000006 169.376Q397.744 169.04 398.24800000000005 167.92000000000002Q398.75200000000007 166.8 398.75200000000007 163.888V137.12Q398.75200000000007 133.424 398.19200000000006 132.024Q397.63200000000006 130.624 395.05600000000004 130.176L390.46400000000006 129.504L391.36 121.21600000000001L412.08000000000004 119.75999999999999L413.872 120.768L414.88000000000005 131.072H415.32800000000003Q418.016 125.47200000000001 422.664 122.28Q427.312 119.088 433.02400000000006 119.088Q439.07200000000006 119.088 442.6 122.392Q446.12800000000004 125.696 446.12800000000004 131.296Q446.12800000000004 134.992 445.0640000000001 137.45600000000002Q444.00000000000006 139.92000000000002 441.81600000000003 141.264Q439.63200000000006 142.608 436.49600000000004 142.608Q432.35200000000003 142.608 430.336 140.872Q428.32000000000005 139.136 428.32000000000005 136.672Q428.32000000000005 135.776 428.48800000000006 134.936Q428.65600000000006 134.096 429.10400000000004 132.92000000000002Q429.552 131.744 430.22400000000005 130.064Q427.87200000000007 129.168 425.46400000000006 129.89600000000002Q423.05600000000004 130.624 421.0400000000001 132.64Q419.02400000000006 134.656 417.79200000000003 137.68Q416.56000000000006 140.704 416.56000000000006 144.4V164.112Q416.56000000000006 166.8 417.17600000000004 167.864Q417.79200000000003 168.928 419.696 169.152L427.87200000000007 170.272V178.0Z M467.41600000000005 179.568Q459.35200000000003 179.568 454.81600000000003 175.424Q450.28000000000003 171.28 450.28000000000003 164.336Q450.28000000000003 157.61599999999999 453.696 153.808Q457.112 150.0 464.28000000000003 148.264Q471.44800000000004 146.528 482.76000000000005 146.07999999999998V138.464Q482.76000000000005 134.32 481.86400000000003 131.688Q480.968 129.05599999999998 478.952 127.76799999999999Q476.93600000000004 126.47999999999999 473.24 126.47999999999999Q470.776 126.47999999999999 468.25600000000003 127.208Q465.73600000000005 127.936 464.168 129.05599999999998Q465.288 130.736 465.904 132.07999999999998Q466.52000000000004 133.424 466.856 134.32Q467.192 135.216 467.192 135.888Q467.192 138.352 465.00800000000004 140.03199999999998Q462.824 141.712 458.79200000000003 141.712Q454.98400000000004 141.712 453.08000000000004 139.86399999999998Q451.17600000000004 138.016 451.17600000000004 134.992Q451.17600000000004 130.512 454.36800000000005 126.928Q457.56 123.344 463.216 121.216Q468.872 119.088 476.264 119.088Q484.66400000000004 119.088 489.98400000000004 121.384Q495.30400000000003 123.68 497.93600000000004 128.44Q500.56800000000004 133.2 500.56800000000004 140.48V164.0Q500.56800000000004 166.576 501.576 167.808Q502.584 169.04 504.824 169.04Q505.944 169.04 507.064 168.816Q508.184 168.592 509.30400000000003 168.256L510.76 174.528Q508.52000000000004 176.544 504.82400000000007 178.056Q501.12800000000004 179.568 497.208 179.568Q491.832 179.568 488.64 176.99200000000002Q485.44800000000004 174.416 484.66400000000004 170.272Q483.096 172.848 480.744 174.976Q478.39200000000005 177.104 475.144 178.336Q471.896 179.568 467.41600000000005 179.568ZM474.36 169.824Q476.93600000000004 169.824 478.784 168.76Q480.632 167.696 481.696 165.736Q482.76000000000005 163.776 482.76000000000005 161.2V153.36Q477.72 153.36 474.36 154.312Q471.0 155.264 469.432 157.28Q467.86400000000003 159.296 467.86400000000003 162.432Q467.86400000000003 165.792 469.48800000000006 167.808Q471.112 169.824 474.36 169.824Z M514.016 178.0V170.72L544.816 129.504H534.736Q530.928 129.504 528.856 130.39999999999998Q526.784 131.296 525.44 134.096Q524.096 136.89600000000002 522.528 142.38400000000001L514.24 142.94400000000002L515.5840000000001 120.656H564.7520000000001V127.824L534.5120000000001 168.928H544.928Q547.952 168.928 549.912 168.42399999999998Q551.8720000000001 167.92 553.272 166.464Q554.672 165.008 555.848 162.376Q557.024 159.744 558.592 155.488H566.544L564.976 178.0Z  M590.752 178.0V169.824L595.232 168.928Q597.36 168.48 598.48 167.248Q599.5999999999999 166.016 600.7199999999999 162.88L623.568 99.488H641.5999999999999L664.448 163.328Q665.68 166.464 666.576 167.584Q667.472 168.704 669.712 169.152L673.632 169.936V178.0H637.4559999999999V169.824L642.7199999999999 169.152Q644.736 168.816 645.24 167.47199999999998Q645.7439999999999 166.128 644.848 163.44L641.824 154.256H615.28L612.256 162.992Q611.472 165.344 611.6959999999999 167.024Q611.92 168.704 615.0559999999999 169.264L619.9839999999999 170.048V178.0ZM618.304 145.184H639.136L629.28 114.048H628.832Z M679.0160000000001 178.0V170.048L684.056 169.152Q686.296 168.704 686.912 167.584Q687.528 166.464 687.528 163.552V113.6Q687.528 110.688 686.8 109.624Q686.072 108.56 683.72 108.224L679.0160000000001 107.44V99.488H714.744V107.44L709.592 108.336Q707.688 108.672 706.96 109.792Q706.232 110.91199999999999 706.232 113.93599999999999V163.888Q706.232 166.8 706.904 167.752Q707.576 168.704 709.816 169.152L714.744 170.048V178.0Z"/></svg>
+</a>
+  <nav aria-label="Main"><a href="./#focus">Focus areas</a><a href="industrial.html" aria-current="page">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#team">Founders</a></nav>
+  <a class="btn sm grad" href="./#contact">Start a project</a>
+</div></header>
+
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <span class="kicker">ArazAILab · Industrial projects</span>
+    <h1>Computational R&amp;D for industry</h1>
+    <p class="sub"><span class="lab">ArazAILab</span>, the Advanced Research A–Z AI Lab, gives companies a computational research team on demand: we support your scientists, conduct complete R&amp;D projects, and advise on technology decisions in energy, materials, chemicals, subsurface and life sciences.</p>
+    <div class="ctas"><a class="btn grad" href="./#contact">Discuss a project</a><a class="btn line" href="#fields">See industry fields</a></div>
+  </div>
+  <div class="modes">
+    <div class="mode"><span class="num">01</span><div><b>Research support</b><span>Extra computational capacity for your R&amp;D team, under your direction.</span></div></div>
+    <div class="mode"><span class="num">02</span><div><b>Conducted projects</b><span>We run the whole study and deliver the answer, data and code.</span></div></div>
+    <div class="mode"><span class="num">03</span><div><b>Consulting and advisory</b><span>Technology assessment, method selection and expert review.</span></div></div>
+    <div class="mode"><span class="num">04</span><div><b>Partnership and transfer</b><span>Long-term programs, grant subcontracts and models handed over to your team.</span></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">How we help</span><h2>Support, conduct or consult</h2></div><p>Choose one mode or combine them. Many clients start with a focused study and continue with a standing research partnership.</p></div>
+  <div class="g3">
+    <article class="card"><div class="ico">01</div><h3>Research support</h3><p>We work inside your project as an extension of your team.</p><ul><li>Simulation and modeling tasks on request</li><li>Data analysis and ML model building</li><li>Method development and code adaptation</li><li>Reviews of your internal results</li></ul></article>
+    <article class="card"><div class="ico">02</div><h3>Conducted research projects</h3><p>We own the study end to end and report to your milestones.</p><ul><li>Problem definition and method selection</li><li>Simulations, validation and uncertainty</li><li>Ranked options and recommendations</li><li>Final report, data and reproducible code</li></ul></article>
+    <article class="card"><div class="ico">03</div><h3>Technical consulting</h3><p>Independent expert advice when a decision depends on the science.</p><ul><li>Technology and feasibility assessment</li><li>Technical due diligence for investors</li><li>Simulation strategy and software choice</li><li>Expert review of reports and claims</li></ul></article>
+    <article class="card"><div class="ico">04</div><h3>Grant and SBIR/STTR subcontracts</h3><p>We deliver the modeling work packages of your federal or international awards.</p><ul><li>Proposal technical sections and work plans</li><li>Milestone-based delivery</li><li>Reports written for program managers</li></ul></article>
+    <article class="card"><div class="ico">05</div><h3>Digital twins and AI surrogates</h3><p>Fast models of your materials, devices or processes for design and operation.</p><ul><li>Physics-informed neural networks</li><li>Reduced-order and surrogate models</li><li>Deployment as tools your engineers can run</li></ul></article>
+    <article class="card"><div class="ico">06</div><h3>Training and technology transfer</h3><p>We hand over the capability, not just the result.</p><ul><li>Workflows installed on your systems</li><li>Hands-on training for your staff</li><li>Documentation and ongoing support</li></ul></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="fields"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Industry fields</span><h2>Where we work</h2></div><p>Typical questions we answer in each sector, and the methods we use. If your field is not listed, the same methods often apply; ask us.</p></div>
+  <div class="fields">
+    <article class="field"><header><span class="ico">Li</span><h3>Batteries and energy storage</h3></header><ul><li>Electrolyte conductivity and stability</li><li>Cathode voltage, capacity and degradation</li><li>Fast charging, thermal runaway and cell lifetime</li></ul><div class="tags"><span>DFT</span><span>ML-MD</span><span>Cell models</span></div></article>
+    <article class="field"><header><span class="ico">H₂</span><h3>Hydrogen and fuel cells</h3></header><ul><li>Electrocatalyst activity and stability</li><li>Membrane transport and degradation</li><li>Hydrogen storage materials and embrittlement</li></ul><div class="tags"><span>DFT</span><span>MD</span><span>CFD</span></div></article>
+    <article class="field"><header><span class="ico">Ct</span><h3>Catalysis and chemical processes</h3></header><ul><li>Reaction mechanisms and barriers</li><li>Catalyst screening and selectivity</li><li>Reactor flow, mixing and scale-up</li></ul><div class="tags"><span>DFT</span><span>Microkinetics</span><span>CFD</span></div></article>
+    <article class="field"><header><span class="ico">CO₂</span><h3>Carbon capture, utilization and storage</h3></header><ul><li>Sorbent and MOF screening</li><li>CO₂ conversion catalysts</li><li>CO₂ plume migration and trapping in reservoirs</li></ul><div class="tags"><span>ML screening</span><span>GCMC</span><span>Reservoir sim</span></div></article>
+    <article class="field"><header><span class="ico">Rs</span><h3>Oil and gas reservoirs</h3></header><ul><li>Enhanced oil recovery design</li><li>Pore-scale flow and relative permeability</li><li>Reservoir characterization and upscaling</li></ul><div class="tags"><span>Pore networks</span><span>LBM</span><span>Upscaling</span></div></article>
+    <article class="field"><header><span class="ico">Gt</span><h3>Geothermal and underground storage</h3></header><ul><li>Heat extraction from fractured rock</li><li>Underground hydrogen and gas storage</li><li>Fracture flow and induced seismicity risk</li></ul><div class="tags"><span>Fracture models</span><span>THM coupling</span></div></article>
+    <article class="field"><header><span class="ico">Pv</span><h3>Solar cells and photovoltaics</h3></header><ul><li>Perovskite stability and defects</li><li>Band alignment at interfaces</li><li>Light absorption and charge transport</li></ul><div class="tags"><span>DFT</span><span>Optics</span><span>Drift-diffusion</span></div></article>
+    <article class="field"><header><span class="ico">Si</span><h3>Semiconductors and electronics cooling</h3></header><ul><li>Defects in SiC, GaN and 2D materials</li><li>Thermal management for chips and AI data centers</li><li>Interface and contact resistance</li></ul><div class="tags"><span>DFT</span><span>Phonons</span><span>CFD</span></div></article>
+    <article class="field"><header><span class="ico">Fm</span><h3>Advanced and functional materials</h3></header><ul><li>Alloy and ceramic design</li><li>Magnetic, ferroelectric and thermoelectric properties</li><li>Coatings, corrosion and wear</li></ul><div class="tags"><span>DFT</span><span>ML potentials</span><span>Phase-field</span></div></article>
+    <article class="field"><header><span class="ico">Pl</span><h3>Polymers and composites</h3></header><ul><li>Mechanical and thermal properties</li><li>Additive and filler design</li><li>Aging and failure</li></ul><div class="tags"><span>MD</span><span>Coarse-graining</span><span>FEM</span></div></article>
+    <article class="field"><header><span class="ico">Mb</span><h3>Membranes and separations</h3></header><ul><li>Gas separation and selectivity</li><li>Desalination and water purification membranes</li><li>Fouling and transport mechanisms</li></ul><div class="tags"><span>MD</span><span>Transport models</span></div></article>
+    <article class="field"><header><span class="ico">Nf</span><h3>Nanofluids and heat transfer</h3></header><ul><li>Nanofluid coolants and thermal conductivity</li><li>Heat exchanger design</li><li>Boiling, condensation and phase change</li></ul><div class="tags"><span>CFD</span><span>Multiphase</span><span>MD</span></div></article>
+    <article class="field"><header><span class="ico">∇</span><h3>CFD and process engineering</h3></header><ul><li>Turbulent and multiphase flow</li><li>Combustion and emissions</li><li>Aerodynamics and process equipment</li></ul><div class="tags"><span>OpenFOAM</span><span>LES/RANS</span><span>Surrogates</span></div></article>
+    <article class="field"><header><span class="ico">Rx</span><h3>Pharma and biotech</h3></header><ul><li>Drug–target binding and screening</li><li>Nanocarrier drug delivery design</li><li>Formulation and permeation</li></ul><div class="tags"><span>Docking</span><span>MD</span><span>ML</span></div></article>
+    <article class="field"><header><span class="ico">Hw</span><h3>Water and environment</h3></header><ul><li>Groundwater flow and contaminant transport</li><li>Adsorbents for pollutants</li><li>Remediation design</li></ul><div class="tags"><span>Transport models</span><span>ML</span></div></article>
+    <article class="field"><header><span class="ico">Mf</span><h3>Manufacturing and additive processes</h3></header><ul><li>Melt pool and solidification</li><li>Microstructure and defects</li><li>Process window optimization</li></ul><div class="tags"><span>CFD</span><span>Phase-field</span><span>Bayesian opt.</span></div></article>
+    <article class="field"><header><span class="ico">AI</span><h3>AI and data science for R&amp;D</h3></header><ul><li>Models from your experimental data</li><li>Active learning to plan experiments</li><li>Digital twins of processes and devices</li></ul><div class="tags"><span>PyTorch</span><span>PINNs</span><span>Bayesian opt.</span></div></article>
+    <article class="field"><header><span class="ico">|q⟩</span><h3>Quantum computing for chemistry</h3></header><ul><li>Algorithm prototypes for your molecules</li><li>Hardware benchmarks</li><li>Resource estimates and road-maps</li></ul><div class="tags"><span>Qiskit</span><span>PennyLane</span><span>OpenFermion</span></div></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Process</span><h2>How an industrial project runs</h2></div><p>Clear milestones and regular reviews, so you see progress and can steer the work.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Scoping</h3><p>A call to define the question, data and decision.</p></div>
+    <div class="step"><h3>Proposal</h3><p>Scope, methods, milestones and timeline in writing.</p></div>
+    <div class="step"><h3>Execution</h3><p>Simulations and models with regular progress reviews.</p></div>
+    <div class="step"><h3>Delivery</h3><p>Report, data, code and a results walkthrough.</p></div>
+    <div class="step"><h3>Support</h3><p>Follow-up questions, extensions or a standing partnership.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap g2" style="align-items:start">
+  <div><span class="kicker">Deliverables</span><h2>What you receive</h2><p class="note" style="font-size:17px;max-width:48ch">Every result is documented so your team can check it, reuse it and build on it.</p></div>
+  <div class="g2">
+    <article class="card"><h3>Technical report</h3><p>Methods, validation, uncertainty and clear recommendations.</p></article>
+    <article class="card"><h3>Data and models</h3><p>Raw and processed data, trained ML models and input files.</p></article>
+    <article class="card"><h3>Reproducible code</h3><p>Scripts and workflows your engineers can rerun.</p></article>
+    <article class="card"><h3>Briefing</h3><p>A walkthrough for technical and management audiences.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="callout">
+    <div><h2>Confidential by default</h2><p>Every industrial project runs under an NDA. Results, data and models created for you are assigned to you; we keep only our general tools and know-how. We can work on your own cluster or cloud account.</p><div class="ctas"><a class="btn grad" href="./#contact">Start an industrial project</a></div></div>
+    <ul><li>NDA before any data is shared</li><li>IP assignment written into every contract</li><li>Encrypted storage and access control</li><li>On-premises or your cloud on request</li></ul>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="./" aria-label="Araz AI home"><svg viewBox="0 0 732 250" aria-hidden="true"><defs><linearGradient id="cdarki" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ea3ff"/><stop offset=".55" stop-color="#2aa8de"/><stop offset="1" stop-color="#3cc7d9"/></linearGradient>
+<linearGradient id="cdarko" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6a85"/><stop offset=".5" stop-color="#c9d2e3"/><stop offset="1" stop-color="#5d6a85" stop-opacity=".2"/></linearGradient>
+<radialGradient id="cdarkb1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1e84e0"/></radialGradient>
+<radialGradient id="cdarkb2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#a6f0fa"/><stop offset="1" stop-color="#139fbd"/></radialGradient></defs><ellipse cx="150" cy="128" rx="142" ry="36" transform="rotate(-13 150 128)" fill="none" stroke="url(#cdarko)" stroke-width="3.2"/><path d="M153.3 45.1 L151.1 41.7 L148.7 38.7 L146.4 36.1 L143.9 33.8 L141.3 32.0 L138.7 30.5 L136.0 29.5 L133.2 28.8 L130.3 28.7 L127.5 28.9 L124.6 29.6 L121.9 30.7 L119.2 32.2 L116.6 34.1 L114.2 36.3 L111.9 38.8 L109.8 41.7 L107.8 44.9 L106.0 48.3 L104.4 52.0 L103.0 56.0 L101.8 60.2 L100.8 64.6 L100.0 69.2 L99.3 72.9 L98.7 76.6 L98.0 80.3 L97.3 84.0 L96.7 87.6 L96.0 91.3 L95.3 94.9 L94.7 98.6 L94.0 102.2 L93.4 105.7 L92.7 109.3 L92.1 112.8 L91.5 116.2 L90.9 119.7 L90.3 123.0 L89.7 126.4 L89.2 129.7 L88.7 132.9 L88.2 136.1 L87.7 139.2 L87.2 142.2 L86.8 145.2 L86.4 148.1 L86.0 150.9 L85.6 154.0 L85.1 156.7 L84.5 159.4 L83.9 161.8 L83.1 164.2 L82.2 166.4 L81.2 168.4 L80.1 170.4 L79.0 172.1 L77.7 173.8 L76.4 175.3 L75.0 176.7 L73.6 177.9 L72.0 179.0 L70.4 179.9 L68.7 180.7 L66.9 181.4 L65.0 181.8 L63.1 182.1 L61.1 182.2 L59.1 182.1 L57.0 181.8 L54.8 181.3 L52.6 180.5 L51.4 183.5 L53.7 184.5 L56.0 185.4 L58.4 186.0 L60.8 186.5 L63.1 186.8 L65.5 186.9 L67.9 186.7 L70.3 186.4 L72.6 185.8 L75.0 185.0 L77.2 184.0 L79.5 182.8 L81.6 181.4 L83.7 179.8 L85.7 177.9 L87.6 175.9 L89.4 173.6 L91.0 171.2 L92.6 168.6 L93.9 165.8 L95.2 162.8 L96.3 159.7 L97.2 156.4 L98.0 153.1 L98.6 150.3 L99.3 147.5 L99.9 144.6 L100.6 141.6 L101.3 138.5 L102.0 135.4 L102.6 132.2 L103.3 128.9 L104.0 125.6 L104.6 122.2 L105.3 118.7 L105.9 115.2 L106.5 111.7 L107.1 108.1 L107.7 104.5 L108.3 100.8 L108.8 97.2 L109.4 93.4 L109.9 89.7 L110.4 86.0 L110.8 82.2 L111.2 78.4 L111.7 74.6 L112.0 70.8 L112.5 66.6 L113.0 62.7 L113.8 59.0 L114.7 55.6 L115.7 52.3 L116.8 49.4 L118.1 46.7 L119.5 44.3 L120.9 42.1 L122.4 40.2 L124.0 38.6 L125.6 37.3 L127.3 36.2 L129.0 35.4 L130.9 34.9 L132.8 34.7 L134.8 34.8 L136.9 35.2 L139.1 36.1 L141.4 37.3 L143.7 39.0 L146.0 41.1 L148.4 43.7 L150.7 46.9Z" fill="url(#cdarki)"/><circle cx="152" cy="46" r="10" fill="url(#cdarkb1)"/><circle cx="52" cy="182" r="10.5" fill="url(#cdarkb2)"/><path fill="#ffffff" d="M169.748 46.0V43.074L184.72 22.478H178.488Q177.424 22.478 176.702 22.725Q175.98 22.972 175.46699999999998 23.618000000000002Q174.954 24.264 174.517 25.384999999999998Q174.08 26.506 173.548 28.216L170.052 28.444L170.508 19.362000000000002H191.978V22.326L177.158 42.808H182.972Q184.188 42.808 185.043 42.561Q185.898 42.314 186.54399999999998 41.687Q187.19 41.06 187.76 39.882000000000005Q188.32999999999998 38.704 188.976 36.842H192.358L191.598 46.0Z"/><path fill="#ffffff" d="M56.266 232.0V229.226L57.786 228.922Q58.508 228.77 58.888000000000005 228.352Q59.268 227.934 59.647999999999996 226.87L67.4 205.362H73.518L81.27 227.022Q81.688 228.086 81.99199999999999 228.466Q82.29599999999999 228.846 83.056 228.998L84.386 229.264V232.0H72.112V229.226L73.898 228.998Q74.582 228.884 74.753 228.428Q74.924 227.972 74.62 227.06L73.594 223.944H64.588L63.562 226.908Q63.296 227.706 63.372 228.276Q63.448 228.846 64.512 229.036L66.184 229.302V232.0ZM65.614 220.86599999999999H72.682L69.338 210.302H69.186Z"/><path fill="#ffffff" d="M128.854 182.0V173.094L133.734 172.118Q136.052 171.63 137.272 170.288Q138.492 168.946 139.712 165.53L164.6 96.47800000000001H184.242L209.13 166.018Q210.47199999999998 169.434 211.44799999999998 170.654Q212.42399999999998 171.874 214.864 172.362L219.13400000000001 173.216V182.0H179.728V173.094L185.462 172.362Q187.65800000000002 171.996 188.207 170.532Q188.756 169.068 187.78 166.14L184.486 156.136H155.572L152.278 165.652Q151.424 168.214 151.668 170.04399999999998Q151.912 171.874 155.328 172.484L160.696 173.338V182.0ZM158.86599999999999 146.254H181.558L170.822 112.33800000000001H170.334Z M224.08800000000002 182.0V173.338L229.578 172.362Q232.018 171.874 232.68900000000002 170.654Q233.36 169.434 233.36 166.262V111.85000000000001Q233.36 108.678 232.567 107.519Q231.774 106.36 229.21200000000002 105.994L224.08800000000002 105.14V96.47800000000001H263.00600000000003V105.14L257.394 106.116Q255.32000000000002 106.482 254.52700000000002 107.702Q253.734 108.922 253.734 112.21600000000001V166.628Q253.734 169.8 254.466 170.837Q255.198 171.874 257.63800000000003 172.362L263.00600000000003 173.338V182.0Z"/><path fill="#ffffff" d="M303.76800000000003 178.0V169.824L308.24800000000005 168.928Q310.37600000000003 168.48 311.49600000000004 167.248Q312.61600000000004 166.016 313.73600000000005 162.88L336.58400000000006 99.488H354.61600000000004L377.46400000000006 163.328Q378.696 166.464 379.59200000000004 167.584Q380.48800000000006 168.704 382.72800000000007 169.152L386.648 169.936V178.0H350.47200000000004V169.824L355.73600000000005 169.152Q357.75200000000007 168.816 358.2560000000001 167.47199999999998Q358.76000000000005 166.128 357.86400000000003 163.44L354.84000000000003 154.256H328.29600000000005L325.27200000000005 162.992Q324.48800000000006 165.344 324.71200000000005 167.024Q324.93600000000004 168.704 328.07200000000006 169.264L333.00000000000006 170.048V178.0ZM331.32000000000005 145.184H352.15200000000004L342.29600000000005 114.048H341.84800000000007Z M391.36 178.0V170.16L395.95200000000006 169.376Q397.744 169.04 398.24800000000005 167.92000000000002Q398.75200000000007 166.8 398.75200000000007 163.888V137.12Q398.75200000000007 133.424 398.19200000000006 132.024Q397.63200000000006 130.624 395.05600000000004 130.176L390.46400000000006 129.504L391.36 121.21600000000001L412.08000000000004 119.75999999999999L413.872 120.768L414.88000000000005 131.072H415.32800000000003Q418.016 125.47200000000001 422.664 122.28Q427.312 119.088 433.02400000000006 119.088Q439.07200000000006 119.088 442.6 122.392Q446.12800000000004 125.696 446.12800000000004 131.296Q446.12800000000004 134.992 445.0640000000001 137.45600000000002Q444.00000000000006 139.92000000000002 441.81600000000003 141.264Q439.63200000000006 142.608 436.49600000000004 142.608Q432.35200000000003 142.608 430.336 140.872Q428.32000000000005 139.136 428.32000000000005 136.672Q428.32000000000005 135.776 428.48800000000006 134.936Q428.65600000000006 134.096 429.10400000000004 132.92000000000002Q429.552 131.744 430.22400000000005 130.064Q427.87200000000007 129.168 425.46400000000006 129.89600000000002Q423.05600000000004 130.624 421.0400000000001 132.64Q419.02400000000006 134.656 417.79200000000003 137.68Q416.56000000000006 140.704 416.56000000000006 144.4V164.112Q416.56000000000006 166.8 417.17600000000004 167.864Q417.79200000000003 168.928 419.696 169.152L427.87200000000007 170.272V178.0Z M467.41600000000005 179.568Q459.35200000000003 179.568 454.81600000000003 175.424Q450.28000000000003 171.28 450.28000000000003 164.336Q450.28000000000003 157.61599999999999 453.696 153.808Q457.112 150.0 464.28000000000003 148.264Q471.44800000000004 146.528 482.76000000000005 146.07999999999998V138.464Q482.76000000000005 134.32 481.86400000000003 131.688Q480.968 129.05599999999998 478.952 127.76799999999999Q476.93600000000004 126.47999999999999 473.24 126.47999999999999Q470.776 126.47999999999999 468.25600000000003 127.208Q465.73600000000005 127.936 464.168 129.05599999999998Q465.288 130.736 465.904 132.07999999999998Q466.52000000000004 133.424 466.856 134.32Q467.192 135.216 467.192 135.888Q467.192 138.352 465.00800000000004 140.03199999999998Q462.824 141.712 458.79200000000003 141.712Q454.98400000000004 141.712 453.08000000000004 139.86399999999998Q451.17600000000004 138.016 451.17600000000004 134.992Q451.17600000000004 130.512 454.36800000000005 126.928Q457.56 123.344 463.216 121.216Q468.872 119.088 476.264 119.088Q484.66400000000004 119.088 489.98400000000004 121.384Q495.30400000000003 123.68 497.93600000000004 128.44Q500.56800000000004 133.2 500.56800000000004 140.48V164.0Q500.56800000000004 166.576 501.576 167.808Q502.584 169.04 504.824 169.04Q505.944 169.04 507.064 168.816Q508.184 168.592 509.30400000000003 168.256L510.76 174.528Q508.52000000000004 176.544 504.82400000000007 178.056Q501.12800000000004 179.568 497.208 179.568Q491.832 179.568 488.64 176.99200000000002Q485.44800000000004 174.416 484.66400000000004 170.272Q483.096 172.848 480.744 174.976Q478.39200000000005 177.104 475.144 178.336Q471.896 179.568 467.41600000000005 179.568ZM474.36 169.824Q476.93600000000004 169.824 478.784 168.76Q480.632 167.696 481.696 165.736Q482.76000000000005 163.776 482.76000000000005 161.2V153.36Q477.72 153.36 474.36 154.312Q471.0 155.264 469.432 157.28Q467.86400000000003 159.296 467.86400000000003 162.432Q467.86400000000003 165.792 469.48800000000006 167.808Q471.112 169.824 474.36 169.824Z M514.016 178.0V170.72L544.816 129.504H534.736Q530.928 129.504 528.856 130.39999999999998Q526.784 131.296 525.44 134.096Q524.096 136.89600000000002 522.528 142.38400000000001L514.24 142.94400000000002L515.5840000000001 120.656H564.7520000000001V127.824L534.5120000000001 168.928H544.928Q547.952 168.928 549.912 168.42399999999998Q551.8720000000001 167.92 553.272 166.464Q554.672 165.008 555.848 162.376Q557.024 159.744 558.592 155.488H566.544L564.976 178.0Z  M590.752 178.0V169.824L595.232 168.928Q597.36 168.48 598.48 167.248Q599.5999999999999 166.016 600.7199999999999 162.88L623.568 99.488H641.5999999999999L664.448 163.328Q665.68 166.464 666.576 167.584Q667.472 168.704 669.712 169.152L673.632 169.936V178.0H637.4559999999999V169.824L642.7199999999999 169.152Q644.736 168.816 645.24 167.47199999999998Q645.7439999999999 166.128 644.848 163.44L641.824 154.256H615.28L612.256 162.992Q611.472 165.344 611.6959999999999 167.024Q611.92 168.704 615.0559999999999 169.264L619.9839999999999 170.048V178.0ZM618.304 145.184H639.136L629.28 114.048H628.832Z M679.0160000000001 178.0V170.048L684.056 169.152Q686.296 168.704 686.912 167.584Q687.528 166.464 687.528 163.552V113.6Q687.528 110.688 686.8 109.624Q686.072 108.56 683.72 108.224L679.0160000000001 107.44V99.488H714.744V107.44L709.592 108.336Q707.688 108.672 706.96 109.792Q706.232 110.91199999999999 706.232 113.93599999999999V163.888Q706.232 166.8 706.904 167.752Q707.576 168.704 709.816 169.152L714.744 170.048V178.0Z"/></svg>
+</a><p style="margin-top:14px;max-width:40ch">ArazAILab, the Advanced Research A–Z AI Lab, is the research practice of Araz AI LLC: quantum chemistry, machine learning and multiscale simulation for industry and academia.</p></div>
+  <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Start a project</a></div>
+  <div><h4>Capabilities</h4><a href="./#services">Services</a><a href="./#pipeline">A-to-Z approach</a><a href="./#focus">Focus areas</a></div>
+  <div><h4>Company</h4><a href="./#team">Founders</a><a href="./#faq">FAQ</a><span style="display:block;padding:3px 0">hello@araz.ai (sample)</span></div>
+  <div class="legal"><span>© 2026 Araz AI LLC. All rights reserved.</span><span>Advanced Research, A to Z</span></div>
+</div></footer>
+
+
+</body>
+</html>

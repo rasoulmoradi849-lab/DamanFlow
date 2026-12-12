@@ -1,14 +1,18 @@
-# Araz AI — brand and website prototype
+# Araz AI / ArazAILab — brand and website
 
-Araz AI LLC: *Advanced Research, A to Z*. The logo is the integral from A to Z of AI.
+Araz AI LLC; research practice: ArazAILab, the Advanced Research A–Z AI Lab.
 
-- `assets/` — logo files (SVG with outlined type: Libertinus Math integral and italic limits, Literata wordmark; plus PNG exports)
-- `tools/make_logo.py` — regenerates the logo SVGs (needs fontTools and the Libertinus Math and Literata TTFs)
-  - `araz-logo.svg` / `.png` — full logo, light backgrounds
-  - `araz-logo-dark.svg` / `.png` — full logo, dark backgrounds
-  - `araz-logo-mark.svg` / `.png` — integral mark only
-  - `araz-icon.svg` / `.png` — square app icon / favicon
-- `index.html` — standalone prototype website (open in a browser)
-- `src/page.html` + `build.py` — source; run `python3 build.py` to rebuild `index.html`
+## Website
+- `index.html` (home), `industrial.html` (Industrial projects), `academic.html` (Academic projects): standalone static pages
+- `src/`: sources (`base.css`, `header.html`, `footer.html`, `home.html`, `industrial.html`, `academic.html`)
+- `build.py`: run `python3 build.py` to rebuild the pages (and `dist/`, the artifact preview copy)
 
-Prototype notes: the contact form is not connected, and the email address and prices are placeholders.
+Prototype notes: the contact form is not connected, and hello@araz.ai is a sample address.
+
+## Logo (`assets/`)
+Vector rebuild of the approved design (`araz-logo-original.png`): an integral from A to Z with sphere limits and a silver orbit.
+- `araz-logo.svg` / `araz-logo-dark.svg`: full logo with tagline (light / dark backgrounds)
+- `araz-logo-compact.svg` / `araz-logo-compact-dark.svg`: header lockup, no tagline
+- `araz-logo-mark.svg` / `araz-logo-mark-dark.svg`: symbol only
+- `araz-icon.svg`: square app icon / favicon
+- PNG exports of each; `tools/make_logo.py` regenerates the SVGs (needs fontTools, Literata 700 and Geist 500 TTFs)

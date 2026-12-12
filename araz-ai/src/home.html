@@ -1,0 +1,205 @@
+<!--TITLE Araz AI website -->
+<!--SEARCH Website for Araz AI LLC and its research practice ArazAILab, the Advanced Research A–Z AI Lab: quantum chemistry, machine learning and multiscale simulation for energy, materials, reservoirs and biomedical research. A modern deep-tech homepage with a live animation of ions hopping through a crystal, paths to industrial and academic project pages, focus areas, an atom-to-device pipeline, founder bios with citation metrics, FAQ and a contact form. Like an AI-for-science lab or scientific consultancy site. -->
+<style>
+.sim{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;border-radius:24px;background:radial-gradient(80% 80% at 70% 20%,#0d2a5a,#04112a);border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.readout div{background:rgba(4,17,42,.8);padding:12px 14px}
+.readout small{display:block;font-size:12.5px;color:rgba(255,255,255,.6)}
+.readout b{font:500 17px 'Geist Mono',monospace;color:#fff;white-space:nowrap}
+.simtag{position:absolute;top:12px;left:12px;font-size:13px;color:rgba(255,255,255,.85);background:rgba(4,17,42,.85);padding:5px 11px;border-radius:999px;max-width:calc(100% - 24px)}
+.legend{position:absolute;top:12px;right:14px;display:flex;gap:12px;font-size:13px;color:rgba(255,255,255,.8)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.fa svg{width:100%;height:116px;border-radius:14px;background:var(--panel)}
+.fa .why{font-size:14px;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px;margin-top:auto}
+.fa .why b{color:var(--teal);font-weight:600}
+@media(max-width:980px){.sim{max-height:460px;aspect-ratio:4/3}}
+@media(max-width:600px){.sim{aspect-ratio:1/1}.legend{display:none}.readout b{font-size:15px}.readout div{padding:10px}}
+</style>
+
+{{HEADER}}
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div>
+    <span class="kicker">ArazAILab · Advanced Research A–Z AI Lab</span>
+    <h1>Simulate the material before you make it.</h1>
+    <p class="sub"><span class="lab">ArazAILab</span> combines quantum chemistry, machine learning and multiscale simulation to predict how new materials, fluids and devices will behave, so industry and university teams only build what is likely to work.</p>
+    <div class="ctas"><a class="btn grad" href="#contact">Book a scoping call</a><a class="btn line" href="#paths">Industrial or academic?</a></div>
+    <div class="chips"><span class="chip">Quantum chemistry</span><span class="chip">ML interatomic potentials</span><span class="chip">AI materials discovery</span><span class="chip">CFD and porous media</span><span class="chip">Quantum computing</span></div>
+  </div>
+  <div class="sim" aria-label="Animation of ions moving through a crystal lattice">
+    <canvas id="sim"></canvas>
+    <span class="simtag">Solid electrolyte · ML-driven molecular dynamics (illustrative)</span>
+    <div class="legend"><span><i style="background:#3fd6e6"></i>Li⁺</span><span><i style="background:#4e9bff"></i>Framework</span></div>
+    <div class="readout"><div><small>Temperature</small><b>300 K</b></div><div><small>Simulated time</small><b id="t">0.0 ps</b></div><div><small>Li⁺ hops</small><b id="hops">0</b></div></div>
+  </div>
+</div></section>
+<div class="strip"><div class="wrap">
+  <div><b>Atom → decision</b><span>One pipeline from structure to device-level prediction</span></div>
+  <div><b>Industry and academia</b><span>Research support, full projects and consulting</span></div>
+  <div><b>Open methods</b><span>Auditable open-source codes and delivered scripts</span></div>
+  <div><b>Your IP</b><span>Results and data belong to you</span></div>
+</div></div>
+
+<section class="band" id="paths"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Two ways to work with ArazAILab</span><h2>Built for companies and for universities</h2></div><p>We support your research, conduct whole projects for you, or advise your team. Choose the path that fits your organization.</p></div>
+  <div class="g2">
+    <a class="door" href="industrial.html">
+      <span class="kicker" style="color:#9cd2ff">For companies</span>
+      <h3>Industrial projects</h3>
+      <p>Computational R&amp;D for energy, materials, chemicals, oil and gas, semiconductors and pharma, from a single study to a long-term research partnership.</p>
+      <ul><li>Batteries</li><li>Hydrogen</li><li>Catalysis</li><li>Reservoirs</li><li>Carbon capture</li><li>Semiconductors</li><li>Pharma</li></ul>
+      <span class="go">Explore industrial projects</span>
+    </a>
+    <a class="door acad" href="academic.html">
+      <span class="kicker" style="color:#9cf0f7">For universities</span>
+      <h3>Academic projects</h3>
+      <p>Research collaborations, computational work packages, grant support, graduate mentorship and methods training for labs and students.</p>
+      <ul><li>Advanced materials</li><li>Porous media</li><li>Fluid dynamics</li><li>Atomistic simulation</li><li>Drug delivery</li><li>Solar cells</li></ul>
+      <span class="go">Explore academic projects</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band alt" id="focus"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Focus areas</span><h2>Where demand is highest right now</h2></div><p>We work where better materials decide the market: energy storage, clean hydrogen, carbon removal, and the power and heat problems of AI computing.</p></div>
+  <div class="g3">
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff">{{GRIDA}}</g><g fill="#12a9c6"><circle cx="70" cy="60" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="230" cy="60" r="6"/></g><path d="M70 60 Q110 40 150 60 T230 60" fill="none" stroke="#12a9c6" stroke-width="2" stroke-dasharray="4 4"/></svg><h3>Solid-state and sodium-ion batteries</h3><p>Ion conductivity, interface stability and dendrite resistance of new solid electrolytes and sodium-ion electrodes.</p><p class="why"><b>Why now:</b> automakers and grid storage need safer, cheaper cells beyond lithium-ion.</p></article>
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2"><path d="M40 30H260M40 60H260M40 90H260"/></g><g fill="#4e9bff">{{LAYERS}}</g><g fill="#12a9c6"><circle cx="100" cy="45" r="5"/><circle cx="180" cy="45" r="5"/><circle cx="140" cy="75" r="5"/><circle cx="220" cy="75" r="5"/></g></svg><h3>Cobalt-free and high-nickel cathodes</h3><p>Voltage, capacity, oxygen loss and dopant screening for cathodes that cut cobalt and other critical minerals.</p><p class="why"><b>Why now:</b> supply-chain risk and cost push makers away from cobalt.</p></article>
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="30" y="80" width="240" height="14" rx="3" fill="#4e9bff" fill-opacity=".45"/><g fill="#4e9bff">{{SURF}}</g><g fill="#12a9c6"><circle cx="110" cy="52" r="7"/><circle cx="122" cy="40" r="4"/><circle cx="190" cy="48" r="7"/><circle cx="204" cy="36" r="4"/></g><g fill="none" stroke="#12a9c6" stroke-width="1.5" opacity=".6"><path d="M122 34V14M204 30V10"/></g></svg><h3>Green hydrogen catalysts</h3><p>DFT screening of catalyst surfaces for water splitting, and degradation of electrolyzer membranes and electrodes.</p><p class="why"><b>Why now:</b> cheaper electrolyzers depend on catalysts that use less iridium and platinum.</p></article>
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2">{{MOF}}</g><g fill="#12a9c6"><circle cx="105" cy="60" r="5"/><circle cx="195" cy="60" r="5"/><circle cx="150" cy="35" r="5"/><circle cx="150" cy="85" r="5"/></g></svg><h3>Carbon capture and storage</h3><p>ML screening of sorbents for CO₂ uptake and regeneration, and flow and trapping of CO₂ in subsurface reservoirs.</p><p class="why"><b>Why now:</b> direct air capture and geological storage need cheaper materials and reliable models.</p></article>
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true">{{NETFA}}</svg><h3>AI-accelerated materials discovery</h3><p>Fine-tuned foundation models and active learning search thousands of compositions, then DFT confirms the best.</p><p class="why"><b>Why now:</b> AI models for chemistry have made screening far faster than lab trial and error.</p></article>
+    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g stroke="#4e9bff" stroke-width="2"><path d="M30 35H270M30 60H270M30 85H270"/></g><g fill="#0b1d42" stroke="#4e9bff" stroke-width="2"><rect x="70" y="23" width="26" height="24" rx="4"/><rect x="140" y="48" width="26" height="24" rx="4"/><rect x="200" y="23" width="26" height="62" rx="4"/></g><g fill="#12a9c6"><circle cx="118" cy="35" r="5"/><circle cx="118" cy="85" r="5"/></g><path d="M118 35V85" stroke="#12a9c6" stroke-width="2"/></svg><h3>Quantum computing for chemistry</h3><p>Algorithm prototypes, hardware benchmarks and resource estimates that show when quantum computers will pay off for your molecules.</p><p class="why"><b>Why now:</b> R&amp;D leaders need a credible quantum road-map, not hype.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="pipeline"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Our approach</span><h2>From A to Z, in one pipeline</h2></div><p>Our name is an integral: AI applied across the whole problem, from the first atom to the final decision. Each stage feeds the next, so nothing is lost between contractors.</p></div>
+  <div class="route">
+    <svg class="curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#1e6fd9"/><stop offset="1" stop-color="#12a9c6"/></linearGradient></defs><path d="M20 65 H980" fill="none" stroke="url(#rg)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="stage"><span class="dot lim">A</span><h3>Atoms and structures</h3><p>Realistic crystals, interfaces, defects, molecules and pore geometries.</p><p class="out">→ configurations</p></div>
+    <div class="stage"><span class="dot">∂</span><h3>Physics and quantum chemistry</h3><p>DFT, molecular dynamics, CFD and transport models give accurate, physical results.</p><p class="out">→ trusted data</p></div>
+    <div class="stage"><span class="dot">ML</span><h3>Machine learning</h3><p>ML potentials, surrogates and physics-informed networks make that accuracy fast and scalable.</p><p class="out">→ fast, validated models</p></div>
+    <div class="stage"><span class="dot lim">Z</span><h3>Decision</h3><p>Conductivity, voltage, lifetime, recovery, flow and stability, tied to the choice you face.</p><p class="out">→ ranked options, go / no-go</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="services"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Capabilities</span><h2>What ArazAILab delivers</h2></div><p>Every engagement ends with a clear answer, the data behind it, and code your team can rerun.</p></div>
+  <div class="bento">
+    <article class="card feat"><div class="ico" style="background:rgba(255,255,255,.1);color:#9cd2ff">∫</div><h3>Multiscale modeling, atom to device</h3><p>We connect electronic structure, atomistic dynamics, mesoscale transport and continuum models in one validated workflow, so a change at the atomic scale is traced to its effect on the product.</p><div class="tags"><span>DFT</span><span>MD</span><span>Lattice Boltzmann</span><span>CFD</span><span>Cell models</span></div></article>
+    <article class="card"><div class="ico">Ψ</div><h3>Quantum chemistry</h3><p>Voltages, stability, defects, reaction and migration barriers.</p></article>
+    <article class="card"><div class="ico">ML</div><h3>ML interatomic potentials</h3><p>Near-DFT accuracy for million-atom molecular dynamics.</p></article>
+    <article class="card"><div class="ico">AI</div><h3>AI materials screening</h3><p>Active learning across thousands of candidates, verified from first principles.</p></article>
+    <article class="card"><div class="ico">φ</div><h3>Porous media and reservoirs</h3><p>Pore-scale to field-scale flow, transport and recovery.</p></article>
+    <article class="card wide"><div class="ico">∇</div><h3>CFD, heat transfer and nanofluids</h3><p>Turbulent and multiphase flow, combustion, thermal management and nanofluid heat transfer.</p></article>
+    <article class="card wide"><div class="ico">|q⟩</div><h3>Quantum computing readiness</h3><p>VQE and phase-estimation prototypes, benchmarks and honest resource estimates for chemistry.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Engagement models</span><h2>Support, conduct or advise</h2></div><p>Every project is scoped individually. Tell us the question and we propose the right model and timeline.</p></div>
+  <div class="g4">
+    <article class="card"><div class="ico">01</div><h3>Research support</h3><p>We join your team for specific computational tasks, under your direction.</p></article>
+    <article class="card"><div class="ico">02</div><h3>Conducted projects</h3><p>We run the whole study, from method choice to final report, data and code.</p></article>
+    <article class="card"><div class="ico">03</div><h3>Consulting</h3><p>Expert advice on methods, technology assessment, proposals and results.</p></article>
+    <article class="card"><div class="ico">04</div><h3>Long-term partnership</h3><p>A standing computational research team with a rolling road-map.</p></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="team"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Leadership</span><h2>Founders</h2></div><p>ArazAILab is led by two researchers with long publication records in chemical engineering, porous media, fluid dynamics and materials.</p></div>
+  <div class="team">
+    <article class="person">
+      <img class="photo" src="assets/moradi.jpg" alt="Dr. Rasoul Moradi" width="112" height="112">
+      <div>
+        <h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span>
+        <p class="bio">Dr. Moradi is a chemical engineer and computational scientist working across nanotechnology, fluid dynamics, and heat and mass transfer. He earned his Ph.D. in Chemical Engineering–Nanotechnology at the University of Tehran and completed a postdoctorate in Chemical Engineering and Materials Science at the University of Southern California. He has served as Head of Department at Khazar University and Adjunct Professor at Korea University, and is a Project Scientist in Mechanical and Aerospace Engineering at UCLA.</p>
+        <div class="metrics"><div><b>6,500</b><small>Citations</small></div><div><b>53</b><small>h-index</small></div><div><b>93</b><small>i10-index</small></div><div><b>165</b><small>Works</small></div></div>
+        <div class="tags"><span>Nanofluids</span><span>CFD</span><span>Porous media</span><span>Heat transfer</span><span>Combustion</span><span>Membranes</span><span>Catalysis</span></div>
+        <div class="links"><a href="https://orcid.org/0000-0001-8652-9738">ORCID</a><a href="https://openalex.org/A5090358980">OpenAlex</a><a href="https://globaljournals.org/moradir/">Profile</a></div>
+      </div>
+    </article>
+    <article class="person">
+      <img class="photo" src="assets/sahimi.jpg" alt="Prof. Muhammad Sahimi" width="112" height="112">
+      <div>
+        <h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span>
+        <p class="bio">Prof. Sahimi holds the N.I.O.C. Chair in Petroleum Engineering and is Professor of Chemical Engineering and Materials Science at the University of Southern California. He earned his Ph.D. in Chemical Engineering at the University of Minnesota and his bachelor’s degree in Chemical Engineering at the University of Tehran. His research covers flow and transport in porous media, enhanced oil recovery, groundwater flow, and the statistical physics of disordered materials.</p>
+        <div class="metrics"><div><b>27,400</b><small>Citations</small></div><div><b>80</b><small>h-index</small></div><div><b>413</b><small>i10-index</small></div><div><b>648</b><small>Works</small></div></div>
+        <div class="tags"><span>Porous media</span><span>Reservoirs</span><span>EOR</span><span>Groundwater</span><span>Statistical physics</span><span>Multiscale modeling</span></div>
+        <div class="links"><a href="https://sites.usc.edu/sahimiresearch/">USC research site</a><a href="https://openalex.org/A5087150520">OpenAlex</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">Citation metrics from OpenAlex, December 2026. Google Scholar counts are usually higher because it indexes more sources.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
+  <div><span class="kicker">FAQ</span><h2>Questions clients ask</h2></div>
+  <div>
+    <details open><summary>Will a simulation really match our experiments?</summary><p>Every study is checked against published or your own measurements, and we state the uncertainty with each result. Simulation tells you which experiments are worth running; it does not replace them.</p></details>
+    <details><summary>Do you work with both companies and universities?</summary><p>Yes. See the <a href="industrial.html">industrial projects</a> and <a href="academic.html">academic projects</a> pages for how each works.</p></details>
+    <details><summary>Is quantum computing useful for us today?</summary><p>For most industrial chemistry, not yet; classical methods still win. We help you prepare: test algorithms, benchmark hardware and estimate when the crossover may arrive for your problems.</p></details>
+    <details><summary>Who owns the results?</summary><p>For industrial projects, results, data and models made for you are assigned to you. For academic work, authorship and ownership follow your institution’s rules and are agreed in writing at the start.</p></details>
+    <details><summary>How do you protect our data?</summary><p>Work runs under an NDA, on encrypted storage, and on your own cluster or cloud account if you prefer.</p></details>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <span class="kicker" style="color:#9cd2ff">Contact</span>
+    <h2>Tell us the question</h2>
+    <p class="lead">Describe the material, system or decision you face. We reply within two business days.</p>
+    <div class="csteps"><div><span>01</span>A short scoping call</div><div><span>02</span>A written proposal with scope, method and timeline</div><div><span>03</span>Results, data and code on the agreed date</div></div>
+  </div>
+  <form id="f">
+    <label for="name">Name<input id="name" required autocomplete="name"></label>
+    <label for="email">Email<input id="email" type="email" required autocomplete="email"></label>
+    <label for="org">Company, university or lab<input id="org" autocomplete="organization"></label>
+    <label for="kind">Project type<select id="kind"><option>Industrial project</option><option>Academic research collaboration</option><option>Student mentorship</option><option>Consulting</option><option>Training or workshop</option></select></label>
+    <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
+    <div class="full"><button class="btn grad" type="submit">Send request</button></div>
+    <p class="ok full" id="ok" hidden>Thanks. This prototype form is not connected yet, so nothing was sent.</p>
+  </form>
+</div></section>
+</main>
+
+{{FOOTER}}
+
+<script>
+{
+const f=document.getElementById('f');
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
+const cv=document.getElementById('sim'),ctx=cv.getContext('2d'),tEl=document.getElementById('t'),hEl=document.getElementById('hops');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,sites=[],host=[],ions=[],used=new Set(),step=50,hops=0,ps=0,seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function layout(){
+  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  step=Math.max(42,Math.min(W,H)/9);host=[];sites=[];
+  for(let y=step*.7;y<H+step;y+=step)for(let x=step*.5;x<W+step;x+=step){host.push([x,y]);sites.push([x+step/2,y+step/2]);}
+  seed=7;ions=[];used=new Set();const n=Math.round(sites.length*.35);
+  while(ions.length<n){const i=Math.floor(rnd()*sites.length);if(used.has(i))continue;used.add(i);ions.push({i,j:i,p:1,trail:[]});}
+}
+function near(i){const [x,y]=sites[i],s=step*1.05,out=[];sites.forEach((q,k)=>{if(k!==i&&Math.abs(q[0]-x)<s&&Math.abs(q[1]-y)<s&&!used.has(k))out.push(k);});return out;}
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(78,155,255,.14)';ctx.lineWidth=1;
+  for(const [x,y] of host){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+step,y);ctx.moveTo(x,y);ctx.lineTo(x,y+step);ctx.stroke();}
+  for(const [x,y] of host){const g=ctx.createRadialGradient(x-3,y-3,1,x,y,11);g.addColorStop(0,'#c9e4ff');g.addColorStop(1,'#1e6fd9');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();}
+  for(const o of ions){
+    if(o.p>=1&&rnd()<(still?0:.012)){const c=near(o.j);if(c.length){const k=c[Math.floor(rnd()*c.length)];used.delete(o.j);used.add(k);o.i=o.j;o.j=k;o.p=0;hops++;}}
+    if(o.p<1)o.p=Math.min(1,o.p+.035);
+    const a=sites[o.i],b=sites[o.j],e=o.p<.5?2*o.p*o.p:1-((-2*o.p+2)**2)/2,x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e;
+    o.trail.push([x,y]);if(o.trail.length>18)o.trail.shift();
+    ctx.strokeStyle='rgba(63,214,230,.38)';ctx.lineWidth=2;ctx.beginPath();o.trail.forEach(([px,py],q)=>q?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke();
+    ctx.fillStyle='#3fd6e6';ctx.shadowColor='rgba(63,214,230,.9)';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fill();ctx.shadowBlur=0;
+  }
+  if(!still){ps+=.02;tEl.textContent=ps.toFixed(1)+' ps';hEl.textContent=hops;requestAnimationFrame(frame);}
+}
+const ro=new ResizeObserver(()=>{layout();if(still)frame();});ro.observe(cv);
+layout();frame();
+}
+</script>
