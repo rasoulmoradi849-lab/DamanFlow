@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">
 <title>SaiStar | Scientific AI in Science-Technology Advanced Research</title>
-<meta name="claude:search" content="Website for SaiStar LLC (Scientific AI in Science-Technology Advanced Research): a U.S. small business developing machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media, oil and gas reservoirs, groundwater and aquifers, biomedical drug delivery and biomaterials, and thermal systems. Shows the SaiStar Platform, five research domains, six R&D programs with readiness levels and agency fit, commercialization, founders with publications, partnerships, company registration data, research integrity, FAQ and a partner contact form.">
+<meta name="claude:search" content="Website for ψ* (SaiStar LLC, Scientific AI in Science-Technology Advanced Research) and its R&D division ψ*lab: a U.S. small business developing machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media, oil and gas reservoirs, groundwater and aquifers, biomedical drug delivery and biomaterials, and thermal systems. Shows the SaiStar Platform, five research domains, six R&D programs with readiness levels and agency fit, commercialization, founders with publications, partnerships, company registration data, research integrity, FAQ and a partner contact form.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: SaiStar, a scientific-AI R&D company's site, confident, exact, current
    IDEA a star on an orbit: the logo's blue orbit ending in a gold spark; quantum state |ψ⟩ to a starred decision
@@ -180,6 +180,45 @@ footer h4{margin:0 0 10px;color:#fff;font-size:14px;font-weight:600}
 footer a{display:block;text-decoration:none;color:rgba(255,255,255,.65);padding:3px 0}
 footer a:hover{color:#fff}
 footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* psi-star mark */
+.psi{white-space:nowrap;font-weight:inherit}
+.psi i{font-family:Literata,Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;letter-spacing:0;padding-right:.04em}
+.psi sup{font:700 .62em Geist,system-ui,sans-serif;color:var(--gold);vertical-align:.62em;line-height:0;margin-right:.04em}
+.hero .psi sup,.contact .psi sup,footer .psi sup,.top .psi sup,.door .psi sup,.integrity .psi sup,.org .lab .psi sup{color:#ffc33d}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab .psi sup{color:#ffc33d}
+/* organization */
+.org{display:grid;gap:0;justify-items:center}
+.org .node{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:20px;padding:22px 24px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.org a.node:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.org .root{background:var(--navy);color:#fff;border-color:var(--navy);text-align:center;min-width:min(420px,100%)}
+.org .root b{font-size:24px;letter-spacing:-.02em}
+.org .root span:last-child{color:rgba(255,255,255,.7);font-size:14.5px}
+.org .tag{font:600 12px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.org .root .tag{color:#ffcf6e}
+.org .node b{font-size:20px;font-weight:650}
+.org ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.branches{position:relative;width:100%;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;padding-top:44px;margin-top:0}
+.branches::before{content:"";position:absolute;top:0;left:50%;width:2px;height:22px;background:var(--rule)}
+.branches::after{content:"";position:absolute;top:22px;left:calc(100%*1.25/6.5);right:calc(100%/6.5);height:2px;background:var(--rule)}
+.branches>.node{position:relative}
+.branches>.node::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--rule)}
+.org .lab{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border-color:transparent;box-shadow:0 24px 50px -30px rgba(242,165,22,.55),inset 0 0 0 1.5px rgba(255,195,61,.55)}
+.org .lab b{font-size:26px}
+.org .lab ul{color:rgba(255,255,255,.82)}
+.org .lab .tag{color:#ffcf6e}
+/* milestones */
+.mile{margin-top:44px}
+.mile h3{font-size:22px;margin-bottom:20px}
+.mile ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.mile ol::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:linear-gradient(90deg,#1e6fd9,#f2a516)}
+.mile li{position:relative;padding-top:28px}
+.mile li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid #f2a516}
+.mile span{font:600 13px 'Geist Mono',monospace;color:var(--gold)}
+.mile b{display:block;margin-top:4px;font-size:17px}
+.mile p{color:var(--muted);font-size:14.5px;margin-top:4px}
+@media(max-width:980px){.branches{grid-template-columns:minmax(0,1fr);padding-top:24px}.branches::before,.branches::after,.branches>.node::before{display:none}.mile ol{grid-template-columns:repeat(2,minmax(0,1fr))}.mile ol::before{display:none}}
+@media(max-width:600px){.mile ol{grid-template-columns:minmax(0,1fr)}}
 /* grant-ready components */
 .doms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .dom{border:1px solid var(--rule);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
@@ -273,7 +312,7 @@ a.more::after{content:" →"}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-lockup-dark.png" alt="SaiStar" width="900" height="270"></a>
-  <nav aria-label="Main"><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html">Academic</a><a href="./#team">Team</a><a href="capability.html">Company</a></nav>
+  <nav aria-label="Main"><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html">Academic</a><a href="./#team">Team</a><a href="capability.html">Company</a></nav>
   <a class="btn sm grad" href="./#contact">Partner with us</a>
 </div></header>
 
@@ -281,9 +320,9 @@ a.more::after{content:" →"}
 <main id="top">
 <section class="band hero"><svg class="orbit" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#1e8fe8" stop-opacity="0"/><stop offset=".45" stop-color="#1e8fe8"/><stop offset="1" stop-color="#ffc33d"/></linearGradient></defs><path d="M-20 700 C 360 600, 820 470, 1220 250" fill="none" stroke="url(#og)" stroke-width="3"/></svg><div class="wrap">
   <div>
-    <span class="kicker">SaiStar · Scientific AI in Science-Technology Advanced Research</span>
-    <h1>Simulate it before you build, drill or test it.</h1>
-    <p class="sub"><span class="lab">SaiStar</span> is a U.S. research and development company building machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media and the subsurface, water resources and biomedical systems: from atoms and pores to devices, reservoirs, aquifers and the human body.</p>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup></span> SaiStar · Scientific AI in Science-Technology Advanced Research</span>
+    <h1>Simulate it before you build, drill or <span class="hl">test it.</span></h1>
+    <p class="sub"><b class="lab"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar)</b> is a U.S. research and development company. Its R&amp;D division, <b class="lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></b>, builds machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media and the subsurface, water resources and biomedical systems: from atoms and pores to devices, reservoirs, aquifers and the human body.</p>
     <div class="ctas"><a class="btn grad" href="#programs">Our R&amp;D programs</a><a class="btn line" href="#contact">Partner with us</a></div>
     <div class="chips"><span class="chip">Advanced materials</span><span class="chip">Porous-media flow</span><span class="chip">Reservoirs and aquifers</span><span class="chip">Biomedical transport</span><span class="chip">ML and quantum chemistry</span></div>
   </div>
@@ -301,8 +340,20 @@ a.more::after{content:" →"}
   <div><b>Open to STTR partners</b><span>Universities, national laboratories and industry</span></div>
 </div></div>
 
-<section class="band" id="technology"><div class="wrap">
-  <div class="intro"><div><span class="kicker">The innovation</span><h2>Physical accuracy at machine-learning speed</h2></div><p>Materials, reservoirs, aquifers and drug carriers are still designed largely by trial and error. Accurate simulations at the atomic or pore scale are too slow to explore many options, and fast empirical models are often wrong. SaiStar is developing the SaiStar Platform to close that gap.</p></div>
+<section class="band" id="lab"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Inside <span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar)</span><h2><span class="psi"><i>ψ</i><sup>*</sup>lab</span>, our R&amp;D division</h2></div><p><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar) keeps its own research separate from client work. <span class="psi"><i>ψ</i><sup>*</sup>lab</span> carries out the company’s research and development; the project teams apply its validated tools to industrial and academic work.</p></div>
+  <div class="org">
+    <div class="node root"><span class="tag">Company</span><b><span class="psi"><i>ψ</i><sup>*</sup></span> SaiStar LLC</b><span>Scientific AI in Science-Technology Advanced Research</span></div>
+    <div class="branches">
+      <div class="node lab"><span class="tag">R&amp;D division</span><b><span class="psi"><i>ψ</i><sup>*</sup>lab</span></b><ul><li>Develops the SaiStar Platform</li><li>Runs six R&amp;D programs</li><li>Leads SBIR/STTR and grant proposals</li><li>Publishes and validates results</li></ul></div>
+      <a class="node" href="industrial.html"><span class="tag">Projects</span><b>Industrial projects</b><ul><li>Research contracts for companies</li><li>Consulting and due diligence</li><li>Digital twins and training</li></ul></a>
+      <a class="node" href="academic.html"><span class="tag">Projects</span><b>Academic projects</b><ul><li>Research collaborations</li><li>Graduate mentorship</li><li>Methods workshops</li></ul></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="technology"><div class="wrap">
+  <div class="intro"><div><span class="kicker">The innovation</span><h2>Physical accuracy at machine-learning speed</h2></div><p>Materials, reservoirs, aquifers and drug carriers are still designed largely by trial and error. Accurate simulations at the atomic or pore scale are too slow to explore many options, and fast empirical models are often wrong. <span class="psi"><i>ψ</i><sup>*</sup>lab</span> is developing the SaiStar Platform to close that gap.</p></div>
   <div class="pse">
     <article><span class="lbl">Problem</span><h3>Design is slow and costly</h3><p>A new battery material can take a decade to reach the market, a reservoir or aquifer study needs hours of simulation per scenario, and drug carriers are tuned one experiment at a time. The accurate models (quantum chemistry, molecular dynamics, pore-scale flow) are too slow to test enough options.</p></article>
     <article><span class="lbl">Innovation</span><h3>Self-improving multiscale models</h3><p>Our platform trains machine-learning models on targeted high-fidelity simulations, uses active learning to request new simulations only where the model is uncertain, and passes validated properties up to device, reservoir, aquifer and tissue scale, with stated uncertainty.</p></article>
@@ -330,7 +381,7 @@ a.more::after{content:" →"}
 </div></section>
 
 <section class="band alt" id="programs"><div class="wrap">
-  <div class="intro"><div><span class="kicker">R&amp;D programs</span><h2>Six programs on national priorities</h2></div><p>Energy, water, health and climate. Each program has a defined technical objective, a measurable target and a path to a commercial product. All share one platform, so progress in one strengthens the others.</p></div>
+  <div class="intro"><div><span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> R&amp;D programs</span><h2>Six programs on national priorities</h2></div><p>Energy, water, health and climate. Each program has a defined technical objective, a measurable target and a path to a commercial product. All share one platform, so progress in one strengthens the others.</p></div>
   <div class="progs">
     <article class="prog">
       <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff"><circle cx="30" cy="30" r="7"/><circle cx="30" cy="90" r="7"/><circle cx="70" cy="30" r="7"/><circle cx="70" cy="90" r="7"/><circle cx="110" cy="30" r="7"/><circle cx="110" cy="90" r="7"/><circle cx="150" cy="30" r="7"/><circle cx="150" cy="90" r="7"/><circle cx="190" cy="30" r="7"/><circle cx="190" cy="90" r="7"/><circle cx="230" cy="30" r="7"/><circle cx="230" cy="90" r="7"/><circle cx="270" cy="30" r="7"/><circle cx="270" cy="90" r="7"/></g><g fill="#f2a516"><circle cx="70" cy="60" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="230" cy="60" r="6"/></g><path d="M70 60 Q110 40 150 60 T230 60" fill="none" stroke="#f2a516" stroke-width="2" stroke-dasharray="4 4"/></svg>
@@ -434,10 +485,17 @@ a.more::after{content:" →"}
     <article class="card"><div class="ico">03</div><h3>Research collaborations</h3><p>Joint projects with universities and laboratories that keep the science at the frontier. <a class="more" href="academic.html">Academic projects</a></p></article>
   </div>
   <div class="markets"><b>Target customers</b><span>Battery, catalyst and materials makers</span><span>Oil, gas and geothermal operators</span><span>CO₂ and hydrogen storage developers</span><span>Environmental consultancies and water utilities</span><span>Pharmaceutical and medical-device companies</span><span>Thermal-management suppliers</span><span>University and national-lab research groups</span></div>
+
+  <div class="mile"><h3>Planned milestones</h3><ol>
+    <li><span>2026</span><b>Company formed</b><p>Federal registration (SAM.gov, SBA) under way; platform prototype begins.</p></li>
+    <li><span>2027</span><b>First proposals and pilots</b><p>SBIR/STTR proposals with research-institution partners; pilot studies with industry.</p></li>
+    <li><span>2028</span><b>Prototype and first licenses</b><p>Validated model libraries from Phase II work; first software licenses.</p></li>
+    <li><span>2029+</span><b>Scale</b><p>Screening services and licensing across all five research domains.</p></li>
+  </ol></div>
 </div></section>
 
 <section class="band alt" id="team"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Key personnel</span><h2>Founders</h2></div><p>Two researchers with long publication records in porous media, reservoirs, groundwater, fluid dynamics, heat transfer, nanotechnology and materials, combining industry-facing R&amp;D with academic depth.</p></div>
+  <div class="intro"><div><span class="kicker">Key personnel</span><h2>Founders</h2></div><p><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar) is led by two researchers with long publication records in porous media, reservoirs, groundwater, fluid dynamics, heat transfer, nanotechnology and materials, combining industry-facing R&amp;D with academic depth.</p></div>
   <div class="team">
     <article class="person">
       <img class="photo" src="assets/moradi.jpg" alt="Dr. Rasoul Moradi" width="112" height="112">
@@ -472,7 +530,7 @@ a.more::after{content:" →"}
 </div></section>
 
 <section class="band" id="partners"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Partnerships and resources</span><h2>Built to collaborate</h2></div><p>Our work is designed for joint proposals: we bring the computational platform and modeling team, partners bring experiments, facilities and markets.</p></div>
+  <div class="intro"><div><span class="kicker">Partnerships and resources</span><h2>Built to collaborate</h2></div><p><span class="psi"><i>ψ</i><sup>*</sup>lab</span> is designed for joint proposals: we bring the computational platform and modeling team, partners bring experiments, facilities and markets.</p></div>
   <div class="g3">
     <article class="card"><div class="ico">U</div><h3>Research institutions</h3><p>We welcome universities and national laboratories as STTR research partners and as collaborators on federal and foundation proposals.</p></article>
     <article class="card"><div class="ico">I</div><h3>Industry partners</h3><p>We seek pilot customers who test our models on their own materials and data, and who can provide letters of support and experimental validation for proposals.</p></article>
@@ -484,13 +542,15 @@ a.more::after{content:" →"}
   <div class="intro"><div><span class="kicker">Company information</span><h2>SaiStar LLC at a glance</h2></div><p>Registration details for program officers, contracting staff and partners. <a class="more" href="capability.html">Capability statement</a></p></div>
   <div class="facts">
     <div><dt>Legal name</dt><dd>SaiStar LLC</dd></div>
-    <div><dt>Brand</dt><dd>SaiStar · Scientific AI in Science-Technology Advanced Research</dd></div>
-    <div><dt>Business type</dt><dd>Limited liability company · U.S. small business</dd></div>
+    <div><dt>Brand</dt><dd><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar) · Scientific AI in Science-Technology Advanced Research</dd></div>
+    <div><dt>R&amp;D division</dt><dd><span class="psi"><i>ψ</i><sup>*</sup>lab</span></dd></div>
     <div><dt>Founded</dt><dd>2026</dd></div>
+    <div><dt>Business type</dt><dd>Limited liability company · U.S. small business</dd></div>
     <div><dt>UEI (SAM.gov)</dt><dd class="pend">Registration in progress</dd></div>
     <div><dt>CAGE code</dt><dd class="pend">Registration in progress</dd></div>
     <div><dt>Primary NAICS</dt><dd>541715 · R&amp;D in the physical, engineering and life sciences</dd></div>
     <div><dt>Other NAICS</dt><dd>541713 · R&amp;D in nanotechnology<br>541690 · Scientific and technical consulting<br>541511 · Custom computer programming</dd></div>
+    <div><dt>Contact</dt><dd>hello@saistar.ai (sample)</dd></div>
   </div>
   <div class="integrity">
     <h3>Research integrity and security</h3>
@@ -506,7 +566,7 @@ a.more::after{content:" →"}
 <section class="band" id="faq"><div class="wrap faq">
   <div><span class="kicker">FAQ</span><h2>Questions partners ask</h2></div>
   <div>
-    <details open><summary>Do you partner on SBIR, STTR and other grant proposals?</summary><p>Yes. We lead proposals on our own R&amp;D programs and join others as a computational partner or subcontractor. Universities and national laboratories can partner with us as the research institution on STTR proposals.</p></details>
+    <details open><summary>Do you partner on SBIR, STTR and other grant proposals?</summary><p>Yes. <span class="psi"><i>ψ</i><sup>*</sup>lab</span>, our R&amp;D division, leads proposals on our own R&amp;D programs and join others as a computational partner or subcontractor. Universities and national laboratories can partner with us as the research institution on STTR proposals.</p></details>
     <details><summary>Is the company eligible for small business programs?</summary><p>SaiStar LLC is a U.S. small business. Federal registration (SAM.gov UEI and CAGE code) is in progress, and eligibility for each program is confirmed before every application.</p></details>
     <details><summary>Will a simulation really match experiments?</summary><p>Every model is validated against published or partner measurements, and we report its uncertainty. Simulation decides which experiments are worth running; it does not replace them.</p></details>
     <details><summary>Who owns the results?</summary><p>For industry contracts, results made for the client are assigned to the client. For grant-funded work, rights follow the award terms, and the company keeps the platform technology it develops. Academic work follows the institution’s rules, agreed in writing.</p></details>
@@ -517,7 +577,7 @@ a.more::after{content:" →"}
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <span class="kicker" style="color:#ffcf6e">Contact</span>
-    <h2>Partner with SaiStar</h2>
+    <h2>Partner with <span class="psi"><i>ψ</i><sup>*</sup>lab</span></h2>
     <p class="lead">Research institutions, industry partners and program managers: tell us about your project, solicitation or collaboration. We reply within two business days.</p>
     <div class="csteps"><div><span>01</span>A short call on goals and fit</div><div><span>02</span>A joint work plan with roles, milestones and IP terms</div><div><span>03</span>Proposal or project start</div></div>
   </div>
@@ -534,8 +594,8 @@ a.more::after{content:" →"}
 </main>
 
 <footer class="band"><div class="wrap">
-  <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch">SaiStar, Scientific AI in Science-Technology Advanced Research, is a U.S. small business developing machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
-  <div><h4>Research</h4><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
+  <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar), Scientific AI in Science-Technology Advanced Research, is a U.S. small business. Its R&amp;D division <span class="psi"><i>ψ</i><sup>*</sup>lab</span> develops machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
+  <div><h4>Research</h4><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
   <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
   <div><h4>Company</h4><a href="./#team">Team</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><span style="display:block;padding:3px 0">hello@saistar.ai (sample)</span></div>
   <div class="legal"><span>© 2026 SaiStar LLC. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>

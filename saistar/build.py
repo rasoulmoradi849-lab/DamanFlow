@@ -26,7 +26,7 @@ for k, (x, ys) in enumerate(L):
     nf += [C(x, y, 7 if k < 3 else 9, f' fill="{"#12a9c6" if k == 3 else "#4e9bff"}"') for y in ys]
 art = {"GRIDA": grida, "LAYERS": layers, "SURF": surf, "MOF": mof, "NETFA": "".join(nf)}
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">'
 pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
