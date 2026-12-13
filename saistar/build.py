@@ -1,4 +1,4 @@
-"""Builds the Araz AI site (home + industrial + academic) from src/.
+"""Builds the SaiStar site (home + industrial + academic + capability) from src/.
 
 Outputs:
   index.html, industrial.html, academic.html   standalone pages for static hosting
@@ -10,8 +10,8 @@ src = root / "src"
 css = (src / "base.css").read_text()
 header = (src / "header.html").read_text()
 footer = (src / "footer.html").read_text()
-logo = (root / "assets/araz-logo-compact-dark.svg").read_text()
-logo = re.sub(r"<title>.*?</title>", "", logo).replace('xmlns="http://www.w3.org/2000/svg" ', "").replace('role="img" aria-label="Araz AI"', 'aria-hidden="true"')
+logo = '<img src="assets/saistar-lockup-dark.png" alt="SaiStar" width="900" height="270">'
+logo_full = '<img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428">'
 
 def C(x, y, r, extra=""): return f'<circle cx="{x}" cy="{y}" r="{r}"{extra}/>'
 grida = "".join(C(30 + i*40, 30 + j*30, 7) for i in range(7) for j in (0, 2))
@@ -40,11 +40,11 @@ for key, out in pages.items():
     if m: page_css, body = m.group(1), body[m.end():]
     h = header
     for k, v in cur.items(): h = h.replace("{{%s}}" % v, ' aria-current="page"' if k == key else "")
-    body = body.replace("{{HEADER}}", h).replace("{{FOOTER}}", footer).replace("{{LOGO_DARK}}", logo)
+    body = body.replace("{{HEADER}}", h).replace("{{FOOTER}}", footer).replace("{{LOGO_FULL_DARK}}", logo_full).replace("{{LOGO_DARK}}", logo)
     for k, v in art.items(): body = body.replace("{{%s}}" % k, v)
     assert "{{" not in body, (key, re.findall(r"\{\{\w+\}\}", body))
     meta = f'<title>{title}</title>\n<meta name="claude:search" content="{search}">\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>\n{css}\n{page_css}</style>\n'
-    full = f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<link rel="icon" href="assets/araz-icon.svg" type="image/svg+xml">\n{meta}</head>\n<body>\n{body}\n</body>\n</html>\n'
+    full = f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">\n{meta}</head>\n<body>\n{body}\n</body>\n</html>\n'
     (root / out).write_text(full)
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
