@@ -1,5 +1,5 @@
-<title>Araz AI website</title>
-<meta name="claude:search" content="Website for Araz AI LLC and its research practice ArazAILab, the Advanced Research A–Z AI Lab: quantum chemistry, machine learning and multiscale simulation for energy, materials, reservoirs and biomedical research. A modern deep-tech homepage with a live animation of ions hopping through a crystal, paths to industrial and academic project pages, focus areas, an atom-to-device pipeline, founder bios with citation metrics, FAQ and a contact form. Like an AI-for-science lab or scientific consultancy site.">
+<title>ArazAILab | Araz AI LLC</title>
+<meta name="claude:search" content="Website for Araz AI LLC and its R&D lab ArazAILab, the Advanced Research A–Z AI Lab: a U.S. small business developing machine-learning and quantum-chemistry methods for energy materials. Shows the innovation (the A–Z Platform), four R&D programs with objectives, readiness levels and agency fit, a commercialization path, founders with publications and citation metrics, partnerships, company registration data (NAICS, UEI), research integrity, FAQ and a partner contact form. Like a deep-tech startup or SBIR applicant site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -174,6 +174,62 @@ footer h4{margin:0 0 10px;color:#fff;font-size:14px;font-weight:600}
 footer a{display:block;text-decoration:none;color:rgba(255,255,255,.65);padding:3px 0}
 footer a:hover{color:#fff}
 footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* grant-ready components */
+a.more{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+a.more::after{content:" →"}
+.pse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+.pse article{background:var(--card);padding:28px;display:flex;flex-direction:column;gap:10px}
+.pse article:nth-child(2){background:var(--navy);color:#fff}
+.pse article:nth-child(2) p{color:rgba(255,255,255,.8)}
+.pse article:nth-child(2) .lbl{color:var(--sky)}
+.pse p{color:var(--muted);font-size:15.5px}
+.lbl{font:600 12.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prog{border:1px solid var(--rule);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.prog:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.prog svg{width:100%;height:120px;background:var(--navy);display:block}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pid{font:500 13px 'Geist Mono',monospace;color:var(--teal)}
+.prog h3{font-size:22px}
+.prog dl{margin:0;display:grid;gap:10px}
+.prog dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.prog dt{font-size:13.5px;font-weight:600}
+.prog dd{margin:0;font-size:15px;color:var(--muted)}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:13.5px;margin-top:4px}
+.trl span{font-weight:600}
+.trl i{height:8px;border-radius:99px;background:linear-gradient(90deg,#1e6fd9,#12a9c6) 0/calc(var(--v)*11.1%) 100% no-repeat,var(--panel);box-shadow:inset 0 0 0 1px var(--rule)}
+.trl b{grid-column:2;font-weight:500;color:var(--muted);font-family:'Geist Mono',monospace;font-size:12.5px}
+.prog .tags{margin-top:auto}
+.explore{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--rule));border-radius:18px;background:var(--card)}
+.explore p{font-size:15.5px;color:var(--muted)}.explore b{color:var(--ink)}
+.explore .ico{flex:none}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:ph}
+.phase{position:relative;padding:26px 28px 26px 28px;background:var(--panel);border:1px solid var(--rule);margin-right:-1px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.phase:first-child{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);border-radius:18px 0 0 18px}
+.phase:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phase:last-child p{color:rgba(255,255,255,.78)}.phase:last-child span{color:var(--sky)}
+.phase>*{padding-left:12px}
+.phase span{font:600 13px 'Geist Mono',monospace;color:var(--teal)}
+.phase h3{margin-top:4px}
+.phase p{color:var(--muted);font-size:15px;margin-top:6px;padding-right:18px}
+.markets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font-size:14px}
+.markets b{margin-right:6px}
+.markets span{padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.pubs{margin-top:16px;font-size:14px}
+.pubs b{font-size:13.5px}
+.pubs ul{margin:6px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:5px;line-height:1.45}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin:0}
+.facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--card);padding:16px 20px}
+.facts dt{font-size:14px;font-weight:600}
+.facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd.pend{color:var(--teal);font-family:'Geist Mono',monospace;font-size:13.5px}
+.integrity{margin-top:28px;border-radius:22px;padding:28px;background:var(--navy);color:#fff}
+.integrity h3{font-size:22px;margin-bottom:18px}
+.integrity .g4>div{border-top:2px solid rgba(156,210,255,.35);padding-top:12px}
+.integrity b{font-size:15.5px}
+.integrity p{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:6px}
+@media(max-width:980px){.pse,.phases{grid-template-columns:minmax(0,1fr)}.phase,.phase:first-child{clip-path:none;border-radius:16px;margin:0 0 8px}.progs{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.prog dl div,.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.explore{flex-direction:column;align-items:flex-start}.integrity .g4{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:980px){.hero .wrap,.contact .wrap,.faq,.callout,.intro{grid-template-columns:minmax(0,1fr)}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .card,.bento .wide,.bento .feat{grid-column:span 1}.bento .feat{grid-column:1/-1}nav{display:none}.top .btn{margin-left:auto}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route .curve{display:none}.stage{padding:0 0 26px 60px}.dot{top:0}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
@@ -204,19 +260,19 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <radialGradient id="cdarkb1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1e84e0"/></radialGradient>
 <radialGradient id="cdarkb2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#a6f0fa"/><stop offset="1" stop-color="#139fbd"/></radialGradient></defs><ellipse cx="150" cy="128" rx="142" ry="36" transform="rotate(-13 150 128)" fill="none" stroke="url(#cdarko)" stroke-width="3.2"/><path d="M153.3 45.1 L151.1 41.7 L148.7 38.7 L146.4 36.1 L143.9 33.8 L141.3 32.0 L138.7 30.5 L136.0 29.5 L133.2 28.8 L130.3 28.7 L127.5 28.9 L124.6 29.6 L121.9 30.7 L119.2 32.2 L116.6 34.1 L114.2 36.3 L111.9 38.8 L109.8 41.7 L107.8 44.9 L106.0 48.3 L104.4 52.0 L103.0 56.0 L101.8 60.2 L100.8 64.6 L100.0 69.2 L99.3 72.9 L98.7 76.6 L98.0 80.3 L97.3 84.0 L96.7 87.6 L96.0 91.3 L95.3 94.9 L94.7 98.6 L94.0 102.2 L93.4 105.7 L92.7 109.3 L92.1 112.8 L91.5 116.2 L90.9 119.7 L90.3 123.0 L89.7 126.4 L89.2 129.7 L88.7 132.9 L88.2 136.1 L87.7 139.2 L87.2 142.2 L86.8 145.2 L86.4 148.1 L86.0 150.9 L85.6 154.0 L85.1 156.7 L84.5 159.4 L83.9 161.8 L83.1 164.2 L82.2 166.4 L81.2 168.4 L80.1 170.4 L79.0 172.1 L77.7 173.8 L76.4 175.3 L75.0 176.7 L73.6 177.9 L72.0 179.0 L70.4 179.9 L68.7 180.7 L66.9 181.4 L65.0 181.8 L63.1 182.1 L61.1 182.2 L59.1 182.1 L57.0 181.8 L54.8 181.3 L52.6 180.5 L51.4 183.5 L53.7 184.5 L56.0 185.4 L58.4 186.0 L60.8 186.5 L63.1 186.8 L65.5 186.9 L67.9 186.7 L70.3 186.4 L72.6 185.8 L75.0 185.0 L77.2 184.0 L79.5 182.8 L81.6 181.4 L83.7 179.8 L85.7 177.9 L87.6 175.9 L89.4 173.6 L91.0 171.2 L92.6 168.6 L93.9 165.8 L95.2 162.8 L96.3 159.7 L97.2 156.4 L98.0 153.1 L98.6 150.3 L99.3 147.5 L99.9 144.6 L100.6 141.6 L101.3 138.5 L102.0 135.4 L102.6 132.2 L103.3 128.9 L104.0 125.6 L104.6 122.2 L105.3 118.7 L105.9 115.2 L106.5 111.7 L107.1 108.1 L107.7 104.5 L108.3 100.8 L108.8 97.2 L109.4 93.4 L109.9 89.7 L110.4 86.0 L110.8 82.2 L111.2 78.4 L111.7 74.6 L112.0 70.8 L112.5 66.6 L113.0 62.7 L113.8 59.0 L114.7 55.6 L115.7 52.3 L116.8 49.4 L118.1 46.7 L119.5 44.3 L120.9 42.1 L122.4 40.2 L124.0 38.6 L125.6 37.3 L127.3 36.2 L129.0 35.4 L130.9 34.9 L132.8 34.7 L134.8 34.8 L136.9 35.2 L139.1 36.1 L141.4 37.3 L143.7 39.0 L146.0 41.1 L148.4 43.7 L150.7 46.9Z" fill="url(#cdarki)"/><circle cx="152" cy="46" r="10" fill="url(#cdarkb1)"/><circle cx="52" cy="182" r="10.5" fill="url(#cdarkb2)"/><path fill="#ffffff" d="M169.748 46.0V43.074L184.72 22.478H178.488Q177.424 22.478 176.702 22.725Q175.98 22.972 175.46699999999998 23.618000000000002Q174.954 24.264 174.517 25.384999999999998Q174.08 26.506 173.548 28.216L170.052 28.444L170.508 19.362000000000002H191.978V22.326L177.158 42.808H182.972Q184.188 42.808 185.043 42.561Q185.898 42.314 186.54399999999998 41.687Q187.19 41.06 187.76 39.882000000000005Q188.32999999999998 38.704 188.976 36.842H192.358L191.598 46.0Z"/><path fill="#ffffff" d="M56.266 232.0V229.226L57.786 228.922Q58.508 228.77 58.888000000000005 228.352Q59.268 227.934 59.647999999999996 226.87L67.4 205.362H73.518L81.27 227.022Q81.688 228.086 81.99199999999999 228.466Q82.29599999999999 228.846 83.056 228.998L84.386 229.264V232.0H72.112V229.226L73.898 228.998Q74.582 228.884 74.753 228.428Q74.924 227.972 74.62 227.06L73.594 223.944H64.588L63.562 226.908Q63.296 227.706 63.372 228.276Q63.448 228.846 64.512 229.036L66.184 229.302V232.0ZM65.614 220.86599999999999H72.682L69.338 210.302H69.186Z"/><path fill="#ffffff" d="M128.854 182.0V173.094L133.734 172.118Q136.052 171.63 137.272 170.288Q138.492 168.946 139.712 165.53L164.6 96.47800000000001H184.242L209.13 166.018Q210.47199999999998 169.434 211.44799999999998 170.654Q212.42399999999998 171.874 214.864 172.362L219.13400000000001 173.216V182.0H179.728V173.094L185.462 172.362Q187.65800000000002 171.996 188.207 170.532Q188.756 169.068 187.78 166.14L184.486 156.136H155.572L152.278 165.652Q151.424 168.214 151.668 170.04399999999998Q151.912 171.874 155.328 172.484L160.696 173.338V182.0ZM158.86599999999999 146.254H181.558L170.822 112.33800000000001H170.334Z M224.08800000000002 182.0V173.338L229.578 172.362Q232.018 171.874 232.68900000000002 170.654Q233.36 169.434 233.36 166.262V111.85000000000001Q233.36 108.678 232.567 107.519Q231.774 106.36 229.21200000000002 105.994L224.08800000000002 105.14V96.47800000000001H263.00600000000003V105.14L257.394 106.116Q255.32000000000002 106.482 254.52700000000002 107.702Q253.734 108.922 253.734 112.21600000000001V166.628Q253.734 169.8 254.466 170.837Q255.198 171.874 257.63800000000003 172.362L263.00600000000003 173.338V182.0Z"/><path fill="#ffffff" d="M303.76800000000003 178.0V169.824L308.24800000000005 168.928Q310.37600000000003 168.48 311.49600000000004 167.248Q312.61600000000004 166.016 313.73600000000005 162.88L336.58400000000006 99.488H354.61600000000004L377.46400000000006 163.328Q378.696 166.464 379.59200000000004 167.584Q380.48800000000006 168.704 382.72800000000007 169.152L386.648 169.936V178.0H350.47200000000004V169.824L355.73600000000005 169.152Q357.75200000000007 168.816 358.2560000000001 167.47199999999998Q358.76000000000005 166.128 357.86400000000003 163.44L354.84000000000003 154.256H328.29600000000005L325.27200000000005 162.992Q324.48800000000006 165.344 324.71200000000005 167.024Q324.93600000000004 168.704 328.07200000000006 169.264L333.00000000000006 170.048V178.0ZM331.32000000000005 145.184H352.15200000000004L342.29600000000005 114.048H341.84800000000007Z M391.36 178.0V170.16L395.95200000000006 169.376Q397.744 169.04 398.24800000000005 167.92000000000002Q398.75200000000007 166.8 398.75200000000007 163.888V137.12Q398.75200000000007 133.424 398.19200000000006 132.024Q397.63200000000006 130.624 395.05600000000004 130.176L390.46400000000006 129.504L391.36 121.21600000000001L412.08000000000004 119.75999999999999L413.872 120.768L414.88000000000005 131.072H415.32800000000003Q418.016 125.47200000000001 422.664 122.28Q427.312 119.088 433.02400000000006 119.088Q439.07200000000006 119.088 442.6 122.392Q446.12800000000004 125.696 446.12800000000004 131.296Q446.12800000000004 134.992 445.0640000000001 137.45600000000002Q444.00000000000006 139.92000000000002 441.81600000000003 141.264Q439.63200000000006 142.608 436.49600000000004 142.608Q432.35200000000003 142.608 430.336 140.872Q428.32000000000005 139.136 428.32000000000005 136.672Q428.32000000000005 135.776 428.48800000000006 134.936Q428.65600000000006 134.096 429.10400000000004 132.92000000000002Q429.552 131.744 430.22400000000005 130.064Q427.87200000000007 129.168 425.46400000000006 129.89600000000002Q423.05600000000004 130.624 421.0400000000001 132.64Q419.02400000000006 134.656 417.79200000000003 137.68Q416.56000000000006 140.704 416.56000000000006 144.4V164.112Q416.56000000000006 166.8 417.17600000000004 167.864Q417.79200000000003 168.928 419.696 169.152L427.87200000000007 170.272V178.0Z M467.41600000000005 179.568Q459.35200000000003 179.568 454.81600000000003 175.424Q450.28000000000003 171.28 450.28000000000003 164.336Q450.28000000000003 157.61599999999999 453.696 153.808Q457.112 150.0 464.28000000000003 148.264Q471.44800000000004 146.528 482.76000000000005 146.07999999999998V138.464Q482.76000000000005 134.32 481.86400000000003 131.688Q480.968 129.05599999999998 478.952 127.76799999999999Q476.93600000000004 126.47999999999999 473.24 126.47999999999999Q470.776 126.47999999999999 468.25600000000003 127.208Q465.73600000000005 127.936 464.168 129.05599999999998Q465.288 130.736 465.904 132.07999999999998Q466.52000000000004 133.424 466.856 134.32Q467.192 135.216 467.192 135.888Q467.192 138.352 465.00800000000004 140.03199999999998Q462.824 141.712 458.79200000000003 141.712Q454.98400000000004 141.712 453.08000000000004 139.86399999999998Q451.17600000000004 138.016 451.17600000000004 134.992Q451.17600000000004 130.512 454.36800000000005 126.928Q457.56 123.344 463.216 121.216Q468.872 119.088 476.264 119.088Q484.66400000000004 119.088 489.98400000000004 121.384Q495.30400000000003 123.68 497.93600000000004 128.44Q500.56800000000004 133.2 500.56800000000004 140.48V164.0Q500.56800000000004 166.576 501.576 167.808Q502.584 169.04 504.824 169.04Q505.944 169.04 507.064 168.816Q508.184 168.592 509.30400000000003 168.256L510.76 174.528Q508.52000000000004 176.544 504.82400000000007 178.056Q501.12800000000004 179.568 497.208 179.568Q491.832 179.568 488.64 176.99200000000002Q485.44800000000004 174.416 484.66400000000004 170.272Q483.096 172.848 480.744 174.976Q478.39200000000005 177.104 475.144 178.336Q471.896 179.568 467.41600000000005 179.568ZM474.36 169.824Q476.93600000000004 169.824 478.784 168.76Q480.632 167.696 481.696 165.736Q482.76000000000005 163.776 482.76000000000005 161.2V153.36Q477.72 153.36 474.36 154.312Q471.0 155.264 469.432 157.28Q467.86400000000003 159.296 467.86400000000003 162.432Q467.86400000000003 165.792 469.48800000000006 167.808Q471.112 169.824 474.36 169.824Z M514.016 178.0V170.72L544.816 129.504H534.736Q530.928 129.504 528.856 130.39999999999998Q526.784 131.296 525.44 134.096Q524.096 136.89600000000002 522.528 142.38400000000001L514.24 142.94400000000002L515.5840000000001 120.656H564.7520000000001V127.824L534.5120000000001 168.928H544.928Q547.952 168.928 549.912 168.42399999999998Q551.8720000000001 167.92 553.272 166.464Q554.672 165.008 555.848 162.376Q557.024 159.744 558.592 155.488H566.544L564.976 178.0Z  M590.752 178.0V169.824L595.232 168.928Q597.36 168.48 598.48 167.248Q599.5999999999999 166.016 600.7199999999999 162.88L623.568 99.488H641.5999999999999L664.448 163.328Q665.68 166.464 666.576 167.584Q667.472 168.704 669.712 169.152L673.632 169.936V178.0H637.4559999999999V169.824L642.7199999999999 169.152Q644.736 168.816 645.24 167.47199999999998Q645.7439999999999 166.128 644.848 163.44L641.824 154.256H615.28L612.256 162.992Q611.472 165.344 611.6959999999999 167.024Q611.92 168.704 615.0559999999999 169.264L619.9839999999999 170.048V178.0ZM618.304 145.184H639.136L629.28 114.048H628.832Z M679.0160000000001 178.0V170.048L684.056 169.152Q686.296 168.704 686.912 167.584Q687.528 166.464 687.528 163.552V113.6Q687.528 110.688 686.8 109.624Q686.072 108.56 683.72 108.224L679.0160000000001 107.44V99.488H714.744V107.44L709.592 108.336Q707.688 108.672 706.96 109.792Q706.232 110.91199999999999 706.232 113.93599999999999V163.888Q706.232 166.8 706.904 167.752Q707.576 168.704 709.816 169.152L714.744 170.048V178.0Z"/></svg>
 </a>
-  <nav aria-label="Main"><a href="./#focus" aria-current="page">Focus areas</a><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#team">Founders</a></nav>
-  <a class="btn sm grad" href="./#contact">Start a project</a>
+  <nav aria-label="Main"><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html">Academic</a><a href="./#team">Team</a><a href="capability.html">Company</a></nav>
+  <a class="btn sm grad" href="./#contact">Partner with us</a>
 </div></header>
 
 
 <main id="top">
 <section class="band hero"><div class="wrap">
   <div>
-    <span class="kicker">ArazAILab · Advanced Research A–Z AI Lab</span>
-    <h1>Simulate the material before you make it.</h1>
-    <p class="sub"><span class="lab">ArazAILab</span> combines quantum chemistry, machine learning and multiscale simulation to predict how new materials, fluids and devices will behave, so industry and university teams only build what is likely to work.</p>
-    <div class="ctas"><a class="btn grad" href="#contact">Book a scoping call</a><a class="btn line" href="#paths">Industrial or academic?</a></div>
-    <div class="chips"><span class="chip">Quantum chemistry</span><span class="chip">ML interatomic potentials</span><span class="chip">AI materials discovery</span><span class="chip">CFD and porous media</span><span class="chip">Quantum computing</span></div>
+    <span class="kicker">ArazAILab · R&amp;D lab of Araz AI LLC</span>
+    <h1>Discover energy materials before you make them.</h1>
+    <p class="sub"><span class="lab">ArazAILab</span> is a U.S. research and development company building machine-learning and quantum-chemistry methods that cut the time and cost of discovering battery, hydrogen and carbon-capture materials, from the first atom to a go / no-go decision.</p>
+    <div class="ctas"><a class="btn grad" href="#programs">Our R&amp;D programs</a><a class="btn line" href="#contact">Partner with us</a></div>
+    <div class="chips"><span class="chip">ML interatomic potentials</span><span class="chip">Quantum chemistry</span><span class="chip">Active learning</span><span class="chip">Porous-media flow</span><span class="chip">Quantum algorithms</span></div>
   </div>
   <div class="sim" aria-label="Animation of ions moving through a crystal lattice">
     <canvas id="sim"></canvas>
@@ -226,98 +282,136 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   </div>
 </div></section>
 <div class="strip"><div class="wrap">
-  <div><b>Atom → decision</b><span>One pipeline from structure to device-level prediction</span></div>
-  <div><b>Industry and academia</b><span>Research support, full projects and consulting</span></div>
-  <div><b>Open methods</b><span>Auditable open-source codes and delivered scripts</span></div>
-  <div><b>Your IP</b><span>Results and data belong to you</span></div>
+  <div><b>U.S. small business</b><span>Research and development company, founded 2026</span></div>
+  <div><b>4 R&amp;D programs</b><span>Batteries, hydrogen, subsurface storage, thermal management</span></div>
+  <div><b>33,900+ citations</b><span>Combined founders’ research record (OpenAlex)</span></div>
+  <div><b>Open to STTR partners</b><span>Universities, national laboratories and industry</span></div>
 </div></div>
 
-<section class="band" id="paths"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Two ways to work with ArazAILab</span><h2>Built for companies and for universities</h2></div><p>We support your research, conduct whole projects for you, or advise your team. Choose the path that fits your organization.</p></div>
-  <div class="g2">
-    <a class="door" href="industrial.html">
-      <span class="kicker" style="color:#9cd2ff">For companies</span>
-      <h3>Industrial projects</h3>
-      <p>Computational R&amp;D for energy, materials, chemicals, oil and gas, semiconductors and pharma, from a single study to a long-term research partnership.</p>
-      <ul><li>Batteries</li><li>Hydrogen</li><li>Catalysis</li><li>Reservoirs</li><li>Carbon capture</li><li>Semiconductors</li><li>Pharma</li></ul>
-      <span class="go">Explore industrial projects</span>
-    </a>
-    <a class="door acad" href="academic.html">
-      <span class="kicker" style="color:#9cf0f7">For universities</span>
-      <h3>Academic projects</h3>
-      <p>Research collaborations, computational work packages, grant support, graduate mentorship and methods training for labs and students.</p>
-      <ul><li>Advanced materials</li><li>Porous media</li><li>Fluid dynamics</li><li>Atomistic simulation</li><li>Drug delivery</li><li>Solar cells</li></ul>
-      <span class="go">Explore academic projects</span>
-    </a>
+<section class="band" id="technology"><div class="wrap">
+  <div class="intro"><div><span class="kicker">The innovation</span><h2>Quantum accuracy at machine-learning speed</h2></div><p>New energy materials are still found mostly by trial and error. Accurate quantum simulations are too slow to test thousands of candidates, and fast empirical models are often wrong. ArazAILab is developing the A–Z Platform to close that gap.</p></div>
+  <div class="pse">
+    <article><span class="lbl">Problem</span><h3>Discovery is slow and costly</h3><p>A new battery electrolyte or catalyst can take a decade from idea to product. Density functional theory (DFT) is accurate but limited to hundreds of atoms and picoseconds, so most candidates are never screened.</p></article>
+    <article><span class="lbl">Innovation</span><h3>Self-improving multiscale models</h3><p>Our platform trains machine-learned interatomic potentials on targeted DFT data, uses active learning to request new calculations only where the model is uncertain, and passes validated properties up to device- and reservoir-scale models with stated uncertainty.</p></article>
+    <article><span class="lbl">Impact</span><h3>Fewer failed experiments</h3><p>The goal is to screen thousands of candidates computationally and send only the few most promising to the laboratory, shortening development cycles and reducing the use of critical minerals.</p></article>
   </div>
-</div></section>
-
-<section class="band alt" id="focus"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Focus areas</span><h2>Where demand is highest right now</h2></div><p>We work where better materials decide the market: energy storage, clean hydrogen, carbon removal, and the power and heat problems of AI computing.</p></div>
-  <div class="g3">
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff"><circle cx="30" cy="30" r="7"/><circle cx="30" cy="90" r="7"/><circle cx="70" cy="30" r="7"/><circle cx="70" cy="90" r="7"/><circle cx="110" cy="30" r="7"/><circle cx="110" cy="90" r="7"/><circle cx="150" cy="30" r="7"/><circle cx="150" cy="90" r="7"/><circle cx="190" cy="30" r="7"/><circle cx="190" cy="90" r="7"/><circle cx="230" cy="30" r="7"/><circle cx="230" cy="90" r="7"/><circle cx="270" cy="30" r="7"/><circle cx="270" cy="90" r="7"/></g><g fill="#12a9c6"><circle cx="70" cy="60" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="230" cy="60" r="6"/></g><path d="M70 60 Q110 40 150 60 T230 60" fill="none" stroke="#12a9c6" stroke-width="2" stroke-dasharray="4 4"/></svg><h3>Solid-state and sodium-ion batteries</h3><p>Ion conductivity, interface stability and dendrite resistance of new solid electrolytes and sodium-ion electrodes.</p><p class="why"><b>Why now:</b> automakers and grid storage need safer, cheaper cells beyond lithium-ion.</p></article>
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2"><path d="M40 30H260M40 60H260M40 90H260"/></g><g fill="#4e9bff"><circle cx="40" cy="30" r="6"/><circle cx="40" cy="60" r="6"/><circle cx="40" cy="90" r="6"/><circle cx="70" cy="30" r="6"/><circle cx="70" cy="60" r="6"/><circle cx="70" cy="90" r="6"/><circle cx="100" cy="30" r="6"/><circle cx="100" cy="60" r="6"/><circle cx="100" cy="90" r="6"/><circle cx="130" cy="30" r="6"/><circle cx="130" cy="60" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="160" cy="30" r="6"/><circle cx="160" cy="60" r="6"/><circle cx="160" cy="90" r="6"/><circle cx="190" cy="30" r="6"/><circle cx="190" cy="60" r="6"/><circle cx="190" cy="90" r="6"/><circle cx="220" cy="30" r="6"/><circle cx="220" cy="60" r="6"/><circle cx="220" cy="90" r="6"/><circle cx="250" cy="30" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="250" cy="90" r="6"/></g><g fill="#12a9c6"><circle cx="100" cy="45" r="5"/><circle cx="180" cy="45" r="5"/><circle cx="140" cy="75" r="5"/><circle cx="220" cy="75" r="5"/></g></svg><h3>Cobalt-free and high-nickel cathodes</h3><p>Voltage, capacity, oxygen loss and dopant screening for cathodes that cut cobalt and other critical minerals.</p><p class="why"><b>Why now:</b> supply-chain risk and cost push makers away from cobalt.</p></article>
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="30" y="80" width="240" height="14" rx="3" fill="#4e9bff" fill-opacity=".45"/><g fill="#4e9bff"><circle cx="40" cy="72" r="8"/><circle cx="62" cy="72" r="8"/><circle cx="84" cy="72" r="8"/><circle cx="106" cy="72" r="8"/><circle cx="128" cy="72" r="8"/><circle cx="150" cy="72" r="8"/><circle cx="172" cy="72" r="8"/><circle cx="194" cy="72" r="8"/><circle cx="216" cy="72" r="8"/><circle cx="238" cy="72" r="8"/><circle cx="260" cy="72" r="8"/></g><g fill="#12a9c6"><circle cx="110" cy="52" r="7"/><circle cx="122" cy="40" r="4"/><circle cx="190" cy="48" r="7"/><circle cx="204" cy="36" r="4"/></g><g fill="none" stroke="#12a9c6" stroke-width="1.5" opacity=".6"><path d="M122 34V14M204 30V10"/></g></svg><h3>Green hydrogen catalysts</h3><p>DFT screening of catalyst surfaces for water splitting, and degradation of electrolyzer membranes and electrodes.</p><p class="why"><b>Why now:</b> cheaper electrolyzers depend on catalysts that use less iridium and platinum.</p></article>
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2"><polygon points="88.0,60.0 74.0,84.2 46.0,84.2 32.0,60.0 46.0,35.8 74.0,35.8"/><polygon points="178.0,60.0 164.0,84.2 136.0,84.2 122.0,60.0 136.0,35.8 164.0,35.8"/><polygon points="268.0,60.0 254.0,84.2 226.0,84.2 212.0,60.0 226.0,35.8 254.0,35.8"/><path d="M88 60H122M178 60H212"/></g><g fill="#12a9c6"><circle cx="105" cy="60" r="5"/><circle cx="195" cy="60" r="5"/><circle cx="150" cy="35" r="5"/><circle cx="150" cy="85" r="5"/></g></svg><h3>Carbon capture and storage</h3><p>ML screening of sorbents for CO₂ uptake and regeneration, and flow and trapping of CO₂ in subsurface reservoirs.</p><p class="why"><b>Why now:</b> direct air capture and geological storage need cheaper materials and reliable models.</p></article>
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><line x1="50" y1="30" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="35" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="60" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="85" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><circle cx="50" cy="30" r="7" fill="#4e9bff"/><circle cx="50" cy="60" r="7" fill="#4e9bff"/><circle cx="50" cy="90" r="7" fill="#4e9bff"/><circle cx="130" cy="20" r="7" fill="#4e9bff"/><circle cx="130" cy="47" r="7" fill="#4e9bff"/><circle cx="130" cy="74" r="7" fill="#4e9bff"/><circle cx="130" cy="101" r="7" fill="#4e9bff"/><circle cx="210" cy="35" r="7" fill="#4e9bff"/><circle cx="210" cy="60" r="7" fill="#4e9bff"/><circle cx="210" cy="85" r="7" fill="#4e9bff"/><circle cx="260" cy="60" r="9" fill="#12a9c6"/></svg><h3>AI-accelerated materials discovery</h3><p>Fine-tuned foundation models and active learning search thousands of compositions, then DFT confirms the best.</p><p class="why"><b>Why now:</b> AI models for chemistry have made screening far faster than lab trial and error.</p></article>
-    <article class="card fa"><svg viewBox="0 0 300 120" aria-hidden="true"><g stroke="#4e9bff" stroke-width="2"><path d="M30 35H270M30 60H270M30 85H270"/></g><g fill="#0b1d42" stroke="#4e9bff" stroke-width="2"><rect x="70" y="23" width="26" height="24" rx="4"/><rect x="140" y="48" width="26" height="24" rx="4"/><rect x="200" y="23" width="26" height="62" rx="4"/></g><g fill="#12a9c6"><circle cx="118" cy="35" r="5"/><circle cx="118" cy="85" r="5"/></g><path d="M118 35V85" stroke="#12a9c6" stroke-width="2"/></svg><h3>Quantum computing for chemistry</h3><p>Algorithm prototypes, hardware benchmarks and resource estimates that show when quantum computers will pay off for your molecules.</p><p class="why"><b>Why now:</b> R&amp;D leaders need a credible quantum road-map, not hype.</p></article>
-  </div>
-</div></section>
-
-<section class="band" id="pipeline"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Our approach</span><h2>From A to Z, in one pipeline</h2></div><p>Our name is an integral: AI applied across the whole problem, from the first atom to the final decision. Each stage feeds the next, so nothing is lost between contractors.</p></div>
-  <div class="route">
+  <div class="route" id="pipeline" style="margin-top:64px">
     <svg class="curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#1e6fd9"/><stop offset="1" stop-color="#12a9c6"/></linearGradient></defs><path d="M20 65 H980" fill="none" stroke="url(#rg)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <div class="stage"><span class="dot lim">A</span><h3>Atoms and structures</h3><p>Realistic crystals, interfaces, defects, molecules and pore geometries.</p><p class="out">→ configurations</p></div>
-    <div class="stage"><span class="dot">∂</span><h3>Physics and quantum chemistry</h3><p>DFT, molecular dynamics, CFD and transport models give accurate, physical results.</p><p class="out">→ trusted data</p></div>
-    <div class="stage"><span class="dot">ML</span><h3>Machine learning</h3><p>ML potentials, surrogates and physics-informed networks make that accuracy fast and scalable.</p><p class="out">→ fast, validated models</p></div>
-    <div class="stage"><span class="dot lim">Z</span><h3>Decision</h3><p>Conductivity, voltage, lifetime, recovery, flow and stability, tied to the choice you face.</p><p class="out">→ ranked options, go / no-go</p></div>
+    <div class="stage"><span class="dot lim">A</span><h3>Atoms and structures</h3><p>Automated generation of crystals, interfaces, defects, molecules and pore geometries.</p><p class="out">→ candidate set</p></div>
+    <div class="stage"><span class="dot">∂</span><h3>Quantum chemistry</h3><p>Targeted DFT calculations provide reference data where they add the most information.</p><p class="out">→ reference data</p></div>
+    <div class="stage"><span class="dot">ML</span><h3>Active-learning models</h3><p>ML potentials and surrogates trained, tested and retrained until their error is within bounds.</p><p class="out">→ validated, fast models</p></div>
+    <div class="stage"><span class="dot lim">Z</span><h3>Decision</h3><p>Conductivity, stability, activity, storage capacity and lifetime, ranked with uncertainty.</p><p class="out">→ go / no-go for the lab</p></div>
   </div>
+  <p class="note">The A–Z Platform is under development. Results are validated against published and partner experimental data before use.</p>
 </div></section>
 
-<section class="band alt" id="services"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Capabilities</span><h2>What ArazAILab delivers</h2></div><p>Every engagement ends with a clear answer, the data behind it, and code your team can rerun.</p></div>
-  <div class="bento">
-    <article class="card feat"><div class="ico" style="background:rgba(255,255,255,.1);color:#9cd2ff">∫</div><h3>Multiscale modeling, atom to device</h3><p>We connect electronic structure, atomistic dynamics, mesoscale transport and continuum models in one validated workflow, so a change at the atomic scale is traced to its effect on the product.</p><div class="tags"><span>DFT</span><span>MD</span><span>Lattice Boltzmann</span><span>CFD</span><span>Cell models</span></div></article>
-    <article class="card"><div class="ico">Ψ</div><h3>Quantum chemistry</h3><p>Voltages, stability, defects, reaction and migration barriers.</p></article>
-    <article class="card"><div class="ico">ML</div><h3>ML interatomic potentials</h3><p>Near-DFT accuracy for million-atom molecular dynamics.</p></article>
-    <article class="card"><div class="ico">AI</div><h3>AI materials screening</h3><p>Active learning across thousands of candidates, verified from first principles.</p></article>
-    <article class="card"><div class="ico">φ</div><h3>Porous media and reservoirs</h3><p>Pore-scale to field-scale flow, transport and recovery.</p></article>
-    <article class="card wide"><div class="ico">∇</div><h3>CFD, heat transfer and nanofluids</h3><p>Turbulent and multiphase flow, combustion, thermal management and nanofluid heat transfer.</p></article>
-    <article class="card wide"><div class="ico">|q⟩</div><h3>Quantum computing readiness</h3><p>VQE and phase-estimation prototypes, benchmarks and honest resource estimates for chemistry.</p></article>
+<section class="band alt" id="programs"><div class="wrap">
+  <div class="intro"><div><span class="kicker">R&amp;D programs</span><h2>Four programs on national energy priorities</h2></div><p>Each program has a defined technical objective, a measurable target and a path to a commercial product. Together they share one platform, so progress in one strengthens the others.</p></div>
+  <div class="progs">
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff"><circle cx="30" cy="30" r="7"/><circle cx="30" cy="90" r="7"/><circle cx="70" cy="30" r="7"/><circle cx="70" cy="90" r="7"/><circle cx="110" cy="30" r="7"/><circle cx="110" cy="90" r="7"/><circle cx="150" cy="30" r="7"/><circle cx="150" cy="90" r="7"/><circle cx="190" cy="30" r="7"/><circle cx="190" cy="90" r="7"/><circle cx="230" cy="30" r="7"/><circle cx="230" cy="90" r="7"/><circle cx="270" cy="30" r="7"/><circle cx="270" cy="90" r="7"/></g><g fill="#12a9c6"><circle cx="70" cy="60" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="230" cy="60" r="6"/></g><path d="M70 60 Q110 40 150 60 T230 60" fill="none" stroke="#12a9c6" stroke-width="2" stroke-dasharray="4 4"/></svg>
+      <div class="pbody">
+        <span class="pid">Program 1 · Energy storage</span>
+        <h3>Solid electrolytes for safer batteries</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Predict ionic conductivity and interface stability of solid-state and sodium-ion electrolytes with ML potentials at near-DFT accuracy.</dd></div>
+          <div><dt>Innovation</dt><dd>Active-learning potentials that model grain boundaries and electrode interfaces, not only perfect crystals.</dd></div>
+          <div><dt>Commercial use</dt><dd>Screening service and model library for cell makers and electrolyte suppliers.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → lab-validated model (TRL 2 → 4)</b></div>
+        <div class="tags"><span>DOE EERE</span><span>DOE BES</span><span>DoD energy</span><span>NSF</span></div>
+      </div>
+    </article>
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="30" y="80" width="240" height="14" rx="3" fill="#4e9bff" fill-opacity=".45"/><g fill="#4e9bff"><circle cx="40" cy="72" r="8"/><circle cx="62" cy="72" r="8"/><circle cx="84" cy="72" r="8"/><circle cx="106" cy="72" r="8"/><circle cx="128" cy="72" r="8"/><circle cx="150" cy="72" r="8"/><circle cx="172" cy="72" r="8"/><circle cx="194" cy="72" r="8"/><circle cx="216" cy="72" r="8"/><circle cx="238" cy="72" r="8"/><circle cx="260" cy="72" r="8"/></g><g fill="#12a9c6"><circle cx="110" cy="52" r="7"/><circle cx="122" cy="40" r="4"/><circle cx="190" cy="48" r="7"/><circle cx="204" cy="36" r="4"/></g><g fill="none" stroke="#12a9c6" stroke-width="1.5" opacity=".6"><path d="M122 34V14M204 30V10"/></g></svg>
+      <div class="pbody">
+        <span class="pid">Program 2 · Clean hydrogen</span>
+        <h3>Low-iridium electrocatalysts</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Screen oxide and alloy catalysts for the oxygen evolution reaction that cut iridium and platinum loading while staying stable.</dd></div>
+          <div><dt>Innovation</dt><dd>Joint prediction of activity and dissolution stability, the property most screening studies ignore.</dd></div>
+          <div><dt>Commercial use</dt><dd>Ranked candidate lists and licensed models for electrolyzer and catalyst makers.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → lab-validated model (TRL 2 → 4)</b></div>
+        <div class="tags"><span>DOE HFTO</span><span>DOE BES</span><span>NSF CBET</span></div>
+      </div>
+    </article>
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2"><polygon points="88.0,60.0 74.0,84.2 46.0,84.2 32.0,60.0 46.0,35.8 74.0,35.8"/><polygon points="178.0,60.0 164.0,84.2 136.0,84.2 122.0,60.0 136.0,35.8 164.0,35.8"/><polygon points="268.0,60.0 254.0,84.2 226.0,84.2 212.0,60.0 226.0,35.8 254.0,35.8"/><path d="M88 60H122M178 60H212"/></g><g fill="#12a9c6"><circle cx="105" cy="60" r="5"/><circle cx="195" cy="60" r="5"/><circle cx="150" cy="35" r="5"/><circle cx="150" cy="85" r="5"/></g></svg>
+      <div class="pbody">
+        <span class="pid">Program 3 · Subsurface energy</span>
+        <h3>Fast models for CO₂ and hydrogen storage</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Physics-informed ML surrogates of multiphase flow in porous rock that run in seconds instead of hours, for CO₂ sequestration and underground hydrogen storage.</dd></div>
+          <div><dt>Innovation</dt><dd>Pore-scale physics and percolation theory built into the surrogate, so it stays reliable outside its training data.</dd></div>
+          <div><dt>Commercial use</dt><dd>Site-screening and risk tools for storage developers and operators.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:3"></i><b>Proof of concept → validated surrogate (TRL 3 → 5)</b></div>
+        <div class="tags"><span>DOE FECM</span><span>NETL</span><span>NSF</span></div>
+      </div>
+    </article>
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><line x1="50" y1="30" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="30" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="60" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="20" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="47" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="74" stroke="#4e9bff" stroke-opacity=".35"/><line x1="50" y1="90" x2="130" y2="101" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="20" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="47" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="74" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="35" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="130" y1="101" x2="210" y2="85" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="35" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="60" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><line x1="210" y1="85" x2="260" y2="60" stroke="#4e9bff" stroke-opacity=".35"/><circle cx="50" cy="30" r="7" fill="#4e9bff"/><circle cx="50" cy="60" r="7" fill="#4e9bff"/><circle cx="50" cy="90" r="7" fill="#4e9bff"/><circle cx="130" cy="20" r="7" fill="#4e9bff"/><circle cx="130" cy="47" r="7" fill="#4e9bff"/><circle cx="130" cy="74" r="7" fill="#4e9bff"/><circle cx="130" cy="101" r="7" fill="#4e9bff"/><circle cx="210" cy="35" r="7" fill="#4e9bff"/><circle cx="210" cy="60" r="7" fill="#4e9bff"/><circle cx="210" cy="85" r="7" fill="#4e9bff"/><circle cx="260" cy="60" r="9" fill="#12a9c6"/></svg>
+      <div class="pbody">
+        <span class="pid">Program 4 · Thermal management</span>
+        <h3>Nanofluid cooling for batteries and AI data centers</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Design nanofluid coolants and cold-plate geometries for high heat flux, using CFD and neural-network surrogates.</dd></div>
+          <div><dt>Innovation</dt><dd>ML models trained on CFD data that optimize coolant and channel design together.</dd></div>
+          <div><dt>Commercial use</dt><dd>Design studies and software for cooling-system and battery-pack makers.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:3"></i><b>Proof of concept → validated design tool (TRL 3 → 5)</b></div>
+        <div class="tags"><span>DOE AMMTO</span><span>DoD</span><span>NSF</span></div>
+      </div>
+    </article>
   </div>
+  <div class="explore"><span class="ico">|q⟩</span><p><b>Exploratory: quantum algorithms for chemistry.</b> Resource estimates and hybrid-algorithm prototypes that test when quantum computers could beat classical methods for battery and catalyst chemistry.</p></div>
+  <p class="note">Agency tags show where each program fits public research priorities. They do not mean an award has been made. Technology readiness levels (TRL) follow the DOE scale.</p>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Engagement models</span><h2>Support, conduct or advise</h2></div><p>Every project is scoped individually. Tell us the question and we propose the right model and timeline.</p></div>
-  <div class="g4">
-    <article class="card"><div class="ico">01</div><h3>Research support</h3><p>We join your team for specific computational tasks, under your direction.</p></article>
-    <article class="card"><div class="ico">02</div><h3>Conducted projects</h3><p>We run the whole study, from method choice to final report, data and code.</p></article>
-    <article class="card"><div class="ico">03</div><h3>Consulting</h3><p>Expert advice on methods, technology assessment, proposals and results.</p></article>
-    <article class="card"><div class="ico">04</div><h3>Long-term partnership</h3><p>A standing computational research team with a rolling road-map.</p></article>
+<section class="band" id="commercial"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Commercialization</span><h2>From research to products people buy</h2></div><p>Grant-funded research builds the platform; paying customers carry it to market. Our plan connects each stage to revenue.</p></div>
+  <div class="phases">
+    <div class="phase"><span>Phase I</span><h3>Feasibility</h3><p>Show that the method reaches the accuracy target on benchmark materials, against experimental data.</p></div>
+    <div class="phase"><span>Phase II</span><h3>Prototype</h3><p>Build the validated model library and screening workflow, tested with industry pilot partners.</p></div>
+    <div class="phase"><span>Phase III</span><h3>Market</h3><p>Sell screening services and software licenses, funded by customers and private investment.</p></div>
   </div>
+  <div class="g3" style="margin-top:22px">
+    <article class="card"><div class="ico">01</div><h3>Research contracts</h3><p>Computational R&amp;D for companies, which brings revenue and real-world validation from the start. <a class="more" href="industrial.html">Industrial projects</a></p></article>
+    <article class="card"><div class="ico">02</div><h3>Software and model licenses</h3><p>Validated ML potentials, surrogate models and screening workflows licensed to R&amp;D teams.</p></article>
+    <article class="card"><div class="ico">03</div><h3>Research collaborations</h3><p>Joint projects with universities and laboratories that keep the science at the frontier. <a class="more" href="academic.html">Academic projects</a></p></article>
+  </div>
+  <div class="markets"><b>Target customers</b><span>Battery cell and materials makers</span><span>Electrolyzer and catalyst companies</span><span>CO₂ and hydrogen storage developers</span><span>Energy and chemical companies</span><span>Thermal-management suppliers</span><span>University and national-lab research groups</span></div>
 </div></section>
 
 <section class="band alt" id="team"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Leadership</span><h2>Founders</h2></div><p>ArazAILab is led by two researchers with long publication records in chemical engineering, porous media, fluid dynamics and materials.</p></div>
+  <div class="intro"><div><span class="kicker">Key personnel</span><h2>Founders</h2></div><p>Two researchers with long publication records in chemical engineering, porous media, fluid dynamics, heat transfer and materials, combining industry-facing R&amp;D with academic depth.</p></div>
   <div class="team">
     <article class="person">
       <img class="photo" src="assets/moradi.jpg" alt="Dr. Rasoul Moradi" width="112" height="112">
       <div>
-        <h3>Dr. Rasoul Moradi</h3><span class="role">Founder</span>
+        <h3>Dr. Rasoul Moradi</h3><span class="role">Founder · Technical lead</span>
         <p class="bio">Dr. Moradi is a chemical engineer and computational scientist working across nanotechnology, fluid dynamics, and heat and mass transfer. He earned his Ph.D. in Chemical Engineering–Nanotechnology at the University of Tehran and completed a postdoctorate in Chemical Engineering and Materials Science at the University of Southern California. He has served as Head of Department at Khazar University and Adjunct Professor at Korea University, and is a Project Scientist in Mechanical and Aerospace Engineering at UCLA.</p>
         <div class="metrics"><div><b>6,500</b><small>Citations</small></div><div><b>53</b><small>h-index</small></div><div><b>93</b><small>i10-index</small></div><div><b>165</b><small>Works</small></div></div>
-        <div class="tags"><span>Nanofluids</span><span>CFD</span><span>Porous media</span><span>Heat transfer</span><span>Combustion</span><span>Membranes</span><span>Catalysis</span></div>
+        <div class="pubs"><b>Selected publications</b><ul>
+          <li>Application of neural network for estimation of heat transfer treatment of Al₂O₃–H₂O nanofluid through a channel. <i>Computer Methods in Applied Mechanics and Engineering</i>, 2018.</li>
+          <li>Shape effect of cavity flameholder on mixing zone of hydrogen jet at supersonic flow. <i>International Journal of Hydrogen Energy</i>, 2018.</li>
+          <li>Preparation and characterization of polyvinylidene fluoride/graphene superhydrophobic fibrous films. <i>Polymers</i>, 2015.</li>
+        </ul></div>
         <div class="links"><a href="https://orcid.org/0000-0001-8652-9738">ORCID</a><a href="https://openalex.org/A5090358980">OpenAlex</a><a href="https://globaljournals.org/moradir/">Profile</a></div>
       </div>
     </article>
     <article class="person">
       <img class="photo" src="assets/sahimi.jpg" alt="Prof. Muhammad Sahimi" width="112" height="112">
       <div>
-        <h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder</span>
+        <h3>Prof. Muhammad Sahimi</h3><span class="role">Co-Founder · Scientific lead</span>
         <p class="bio">Prof. Sahimi holds the N.I.O.C. Chair in Petroleum Engineering and is Professor of Chemical Engineering and Materials Science at the University of Southern California. He earned his Ph.D. in Chemical Engineering at the University of Minnesota and his bachelor’s degree in Chemical Engineering at the University of Tehran. His research covers flow and transport in porous media, enhanced oil recovery, groundwater flow, and the statistical physics of disordered materials.</p>
         <div class="metrics"><div><b>27,400</b><small>Citations</small></div><div><b>80</b><small>h-index</small></div><div><b>413</b><small>i10-index</small></div><div><b>648</b><small>Works</small></div></div>
-        <div class="tags"><span>Porous media</span><span>Reservoirs</span><span>EOR</span><span>Groundwater</span><span>Statistical physics</span><span>Multiscale modeling</span></div>
+        <div class="pubs"><b>Selected publications</b><ul>
+          <li>Flow phenomena in rocks: from continuum models to fractals, percolation, cellular automata, and simulated annealing. <i>Reviews of Modern Physics</i>, 1993.</li>
+          <li><i>Flow and Transport in Porous Media and Fractured Rock: From Classical Methods to Modern Approaches.</i> Wiley, 2011.</li>
+          <li>Tortuosity in porous media: a critical review. <i>Soil Science Society of America Journal</i>, 2013.</li>
+        </ul></div>
         <div class="links"><a href="https://sites.usc.edu/sahimiresearch/">USC research site</a><a href="https://openalex.org/A5087150520">OpenAlex</a></div>
       </div>
     </article>
@@ -325,29 +419,61 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
   <p class="note">Citation metrics from OpenAlex, December 2026. Google Scholar counts are usually higher because it indexes more sources.</p>
 </div></section>
 
+<section class="band" id="partners"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Partnerships and resources</span><h2>Built to collaborate</h2></div><p>Our work is designed for joint proposals: we bring the computational platform and modeling team, partners bring experiments, facilities and markets.</p></div>
+  <div class="g3">
+    <article class="card"><div class="ico">U</div><h3>Research institutions</h3><p>We welcome universities and national laboratories as STTR research partners and as collaborators on federal and foundation proposals.</p></article>
+    <article class="card"><div class="ico">I</div><h3>Industry partners</h3><p>We seek pilot customers who test our models on their own materials and data, and who can provide letters of support and experimental validation for proposals.</p></article>
+    <article class="card"><div class="ico">⌘</div><h3>Computing and software</h3><p>Cloud high-performance computing with GPU nodes, and established open-source codes: Quantum ESPRESSO, CP2K, LAMMPS, OpenFOAM, PyTorch and Qiskit.</p></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="company"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Company information</span><h2>Araz AI LLC at a glance</h2></div><p>Registration details for program officers, contracting staff and partners. <a class="more" href="capability.html">Capability statement</a></p></div>
+  <div class="facts">
+    <div><dt>Legal name</dt><dd>Araz AI LLC</dd></div>
+    <div><dt>Doing business as</dt><dd>ArazAILab (Advanced Research A–Z AI Lab)</dd></div>
+    <div><dt>Business type</dt><dd>Limited liability company · U.S. small business</dd></div>
+    <div><dt>Founded</dt><dd>2026</dd></div>
+    <div><dt>UEI (SAM.gov)</dt><dd class="pend">Registration in progress</dd></div>
+    <div><dt>CAGE code</dt><dd class="pend">Registration in progress</dd></div>
+    <div><dt>Primary NAICS</dt><dd>541715 · R&amp;D in the physical, engineering and life sciences</dd></div>
+    <div><dt>Other NAICS</dt><dd>541713 · R&amp;D in nanotechnology<br>541690 · Scientific and technical consulting<br>541511 · Custom computer programming</dd></div>
+  </div>
+  <div class="integrity">
+    <h3>Research integrity and security</h3>
+    <div class="g4">
+      <div><b>Research security</b><p>All personnel disclose current and past appointments, funding and foreign affiliations as federal research-security rules require.</p></div>
+      <div><b>Export control</b><p>Projects are screened for export-control (EAR and ITAR) requirements before work begins.</p></div>
+      <div><b>Data management</b><p>Data and code are versioned and documented, and shared under each award’s data-management plan.</p></div>
+      <div><b>Conflicts of interest</b><p>University appointments and company roles are disclosed and managed under each institution’s policies.</p></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band" id="faq"><div class="wrap faq">
-  <div><span class="kicker">FAQ</span><h2>Questions clients ask</h2></div>
+  <div><span class="kicker">FAQ</span><h2>Questions partners ask</h2></div>
   <div>
-    <details open><summary>Will a simulation really match our experiments?</summary><p>Every study is checked against published or your own measurements, and we state the uncertainty with each result. Simulation tells you which experiments are worth running; it does not replace them.</p></details>
-    <details><summary>Do you work with both companies and universities?</summary><p>Yes. See the <a href="industrial.html">industrial projects</a> and <a href="academic.html">academic projects</a> pages for how each works.</p></details>
-    <details><summary>Is quantum computing useful for us today?</summary><p>For most industrial chemistry, not yet; classical methods still win. We help you prepare: test algorithms, benchmark hardware and estimate when the crossover may arrive for your problems.</p></details>
-    <details><summary>Who owns the results?</summary><p>For industrial projects, results, data and models made for you are assigned to you. For academic work, authorship and ownership follow your institution’s rules and are agreed in writing at the start.</p></details>
-    <details><summary>How do you protect our data?</summary><p>Work runs under an NDA, on encrypted storage, and on your own cluster or cloud account if you prefer.</p></details>
+    <details open><summary>Do you partner on SBIR, STTR and other grant proposals?</summary><p>Yes. We lead proposals on our own R&amp;D programs and join others as a computational partner or subcontractor. Universities and national laboratories can partner with us as the research institution on STTR proposals.</p></details>
+    <details><summary>Is the company eligible for small business programs?</summary><p>Araz AI LLC is a U.S. small business. Federal registration (SAM.gov UEI and CAGE code) is in progress, and eligibility for each program is confirmed before every application.</p></details>
+    <details><summary>Will a simulation really match experiments?</summary><p>Every model is validated against published or partner measurements, and we report its uncertainty. Simulation decides which experiments are worth running; it does not replace them.</p></details>
+    <details><summary>Who owns the results?</summary><p>For industry contracts, results made for the client are assigned to the client. For grant-funded work, rights follow the award terms, and the company keeps the platform technology it develops. Academic work follows the institution’s rules, agreed in writing.</p></details>
+    <details><summary>Do you also work for companies and universities directly?</summary><p>Yes. See <a href="industrial.html">industrial projects</a> and <a href="academic.html">academic projects</a>.</p></details>
   </div>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <span class="kicker" style="color:#9cd2ff">Contact</span>
-    <h2>Tell us the question</h2>
-    <p class="lead">Describe the material, system or decision you face. We reply within two business days.</p>
-    <div class="csteps"><div><span>01</span>A short scoping call</div><div><span>02</span>A written proposal with scope, method and timeline</div><div><span>03</span>Results, data and code on the agreed date</div></div>
+    <h2>Partner with ArazAILab</h2>
+    <p class="lead">Research institutions, industry partners and program managers: tell us about your project, solicitation or collaboration. We reply within two business days.</p>
+    <div class="csteps"><div><span>01</span>A short call on goals and fit</div><div><span>02</span>A joint work plan with roles, milestones and IP terms</div><div><span>03</span>Proposal or project start</div></div>
   </div>
   <form id="f">
     <label for="name">Name<input id="name" required autocomplete="name"></label>
     <label for="email">Email<input id="email" type="email" required autocomplete="email"></label>
     <label for="org">Company, university or lab<input id="org" autocomplete="organization"></label>
-    <label for="kind">Project type<select id="kind"><option>Industrial project</option><option>Academic research collaboration</option><option>Student mentorship</option><option>Consulting</option><option>Training or workshop</option></select></label>
+    <label for="kind">Project type<select id="kind"><option>SBIR/STTR or grant partnership</option><option>Research institution collaboration</option><option>Industry R&amp;D project</option><option>Letter of support or pilot customer</option><option>Academic project or mentorship</option><option>Other</option></select></label>
     <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
     <div class="full"><button class="btn grad" type="submit">Send request</button></div>
     <p class="ok full" id="ok" hidden>Thanks. This prototype form is not connected yet, so nothing was sent.</p>
@@ -360,11 +486,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 <linearGradient id="cdarko" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6a85"/><stop offset=".5" stop-color="#c9d2e3"/><stop offset="1" stop-color="#5d6a85" stop-opacity=".2"/></linearGradient>
 <radialGradient id="cdarkb1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1e84e0"/></radialGradient>
 <radialGradient id="cdarkb2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#a6f0fa"/><stop offset="1" stop-color="#139fbd"/></radialGradient></defs><ellipse cx="150" cy="128" rx="142" ry="36" transform="rotate(-13 150 128)" fill="none" stroke="url(#cdarko)" stroke-width="3.2"/><path d="M153.3 45.1 L151.1 41.7 L148.7 38.7 L146.4 36.1 L143.9 33.8 L141.3 32.0 L138.7 30.5 L136.0 29.5 L133.2 28.8 L130.3 28.7 L127.5 28.9 L124.6 29.6 L121.9 30.7 L119.2 32.2 L116.6 34.1 L114.2 36.3 L111.9 38.8 L109.8 41.7 L107.8 44.9 L106.0 48.3 L104.4 52.0 L103.0 56.0 L101.8 60.2 L100.8 64.6 L100.0 69.2 L99.3 72.9 L98.7 76.6 L98.0 80.3 L97.3 84.0 L96.7 87.6 L96.0 91.3 L95.3 94.9 L94.7 98.6 L94.0 102.2 L93.4 105.7 L92.7 109.3 L92.1 112.8 L91.5 116.2 L90.9 119.7 L90.3 123.0 L89.7 126.4 L89.2 129.7 L88.7 132.9 L88.2 136.1 L87.7 139.2 L87.2 142.2 L86.8 145.2 L86.4 148.1 L86.0 150.9 L85.6 154.0 L85.1 156.7 L84.5 159.4 L83.9 161.8 L83.1 164.2 L82.2 166.4 L81.2 168.4 L80.1 170.4 L79.0 172.1 L77.7 173.8 L76.4 175.3 L75.0 176.7 L73.6 177.9 L72.0 179.0 L70.4 179.9 L68.7 180.7 L66.9 181.4 L65.0 181.8 L63.1 182.1 L61.1 182.2 L59.1 182.1 L57.0 181.8 L54.8 181.3 L52.6 180.5 L51.4 183.5 L53.7 184.5 L56.0 185.4 L58.4 186.0 L60.8 186.5 L63.1 186.8 L65.5 186.9 L67.9 186.7 L70.3 186.4 L72.6 185.8 L75.0 185.0 L77.2 184.0 L79.5 182.8 L81.6 181.4 L83.7 179.8 L85.7 177.9 L87.6 175.9 L89.4 173.6 L91.0 171.2 L92.6 168.6 L93.9 165.8 L95.2 162.8 L96.3 159.7 L97.2 156.4 L98.0 153.1 L98.6 150.3 L99.3 147.5 L99.9 144.6 L100.6 141.6 L101.3 138.5 L102.0 135.4 L102.6 132.2 L103.3 128.9 L104.0 125.6 L104.6 122.2 L105.3 118.7 L105.9 115.2 L106.5 111.7 L107.1 108.1 L107.7 104.5 L108.3 100.8 L108.8 97.2 L109.4 93.4 L109.9 89.7 L110.4 86.0 L110.8 82.2 L111.2 78.4 L111.7 74.6 L112.0 70.8 L112.5 66.6 L113.0 62.7 L113.8 59.0 L114.7 55.6 L115.7 52.3 L116.8 49.4 L118.1 46.7 L119.5 44.3 L120.9 42.1 L122.4 40.2 L124.0 38.6 L125.6 37.3 L127.3 36.2 L129.0 35.4 L130.9 34.9 L132.8 34.7 L134.8 34.8 L136.9 35.2 L139.1 36.1 L141.4 37.3 L143.7 39.0 L146.0 41.1 L148.4 43.7 L150.7 46.9Z" fill="url(#cdarki)"/><circle cx="152" cy="46" r="10" fill="url(#cdarkb1)"/><circle cx="52" cy="182" r="10.5" fill="url(#cdarkb2)"/><path fill="#ffffff" d="M169.748 46.0V43.074L184.72 22.478H178.488Q177.424 22.478 176.702 22.725Q175.98 22.972 175.46699999999998 23.618000000000002Q174.954 24.264 174.517 25.384999999999998Q174.08 26.506 173.548 28.216L170.052 28.444L170.508 19.362000000000002H191.978V22.326L177.158 42.808H182.972Q184.188 42.808 185.043 42.561Q185.898 42.314 186.54399999999998 41.687Q187.19 41.06 187.76 39.882000000000005Q188.32999999999998 38.704 188.976 36.842H192.358L191.598 46.0Z"/><path fill="#ffffff" d="M56.266 232.0V229.226L57.786 228.922Q58.508 228.77 58.888000000000005 228.352Q59.268 227.934 59.647999999999996 226.87L67.4 205.362H73.518L81.27 227.022Q81.688 228.086 81.99199999999999 228.466Q82.29599999999999 228.846 83.056 228.998L84.386 229.264V232.0H72.112V229.226L73.898 228.998Q74.582 228.884 74.753 228.428Q74.924 227.972 74.62 227.06L73.594 223.944H64.588L63.562 226.908Q63.296 227.706 63.372 228.276Q63.448 228.846 64.512 229.036L66.184 229.302V232.0ZM65.614 220.86599999999999H72.682L69.338 210.302H69.186Z"/><path fill="#ffffff" d="M128.854 182.0V173.094L133.734 172.118Q136.052 171.63 137.272 170.288Q138.492 168.946 139.712 165.53L164.6 96.47800000000001H184.242L209.13 166.018Q210.47199999999998 169.434 211.44799999999998 170.654Q212.42399999999998 171.874 214.864 172.362L219.13400000000001 173.216V182.0H179.728V173.094L185.462 172.362Q187.65800000000002 171.996 188.207 170.532Q188.756 169.068 187.78 166.14L184.486 156.136H155.572L152.278 165.652Q151.424 168.214 151.668 170.04399999999998Q151.912 171.874 155.328 172.484L160.696 173.338V182.0ZM158.86599999999999 146.254H181.558L170.822 112.33800000000001H170.334Z M224.08800000000002 182.0V173.338L229.578 172.362Q232.018 171.874 232.68900000000002 170.654Q233.36 169.434 233.36 166.262V111.85000000000001Q233.36 108.678 232.567 107.519Q231.774 106.36 229.21200000000002 105.994L224.08800000000002 105.14V96.47800000000001H263.00600000000003V105.14L257.394 106.116Q255.32000000000002 106.482 254.52700000000002 107.702Q253.734 108.922 253.734 112.21600000000001V166.628Q253.734 169.8 254.466 170.837Q255.198 171.874 257.63800000000003 172.362L263.00600000000003 173.338V182.0Z"/><path fill="#ffffff" d="M303.76800000000003 178.0V169.824L308.24800000000005 168.928Q310.37600000000003 168.48 311.49600000000004 167.248Q312.61600000000004 166.016 313.73600000000005 162.88L336.58400000000006 99.488H354.61600000000004L377.46400000000006 163.328Q378.696 166.464 379.59200000000004 167.584Q380.48800000000006 168.704 382.72800000000007 169.152L386.648 169.936V178.0H350.47200000000004V169.824L355.73600000000005 169.152Q357.75200000000007 168.816 358.2560000000001 167.47199999999998Q358.76000000000005 166.128 357.86400000000003 163.44L354.84000000000003 154.256H328.29600000000005L325.27200000000005 162.992Q324.48800000000006 165.344 324.71200000000005 167.024Q324.93600000000004 168.704 328.07200000000006 169.264L333.00000000000006 170.048V178.0ZM331.32000000000005 145.184H352.15200000000004L342.29600000000005 114.048H341.84800000000007Z M391.36 178.0V170.16L395.95200000000006 169.376Q397.744 169.04 398.24800000000005 167.92000000000002Q398.75200000000007 166.8 398.75200000000007 163.888V137.12Q398.75200000000007 133.424 398.19200000000006 132.024Q397.63200000000006 130.624 395.05600000000004 130.176L390.46400000000006 129.504L391.36 121.21600000000001L412.08000000000004 119.75999999999999L413.872 120.768L414.88000000000005 131.072H415.32800000000003Q418.016 125.47200000000001 422.664 122.28Q427.312 119.088 433.02400000000006 119.088Q439.07200000000006 119.088 442.6 122.392Q446.12800000000004 125.696 446.12800000000004 131.296Q446.12800000000004 134.992 445.0640000000001 137.45600000000002Q444.00000000000006 139.92000000000002 441.81600000000003 141.264Q439.63200000000006 142.608 436.49600000000004 142.608Q432.35200000000003 142.608 430.336 140.872Q428.32000000000005 139.136 428.32000000000005 136.672Q428.32000000000005 135.776 428.48800000000006 134.936Q428.65600000000006 134.096 429.10400000000004 132.92000000000002Q429.552 131.744 430.22400000000005 130.064Q427.87200000000007 129.168 425.46400000000006 129.89600000000002Q423.05600000000004 130.624 421.0400000000001 132.64Q419.02400000000006 134.656 417.79200000000003 137.68Q416.56000000000006 140.704 416.56000000000006 144.4V164.112Q416.56000000000006 166.8 417.17600000000004 167.864Q417.79200000000003 168.928 419.696 169.152L427.87200000000007 170.272V178.0Z M467.41600000000005 179.568Q459.35200000000003 179.568 454.81600000000003 175.424Q450.28000000000003 171.28 450.28000000000003 164.336Q450.28000000000003 157.61599999999999 453.696 153.808Q457.112 150.0 464.28000000000003 148.264Q471.44800000000004 146.528 482.76000000000005 146.07999999999998V138.464Q482.76000000000005 134.32 481.86400000000003 131.688Q480.968 129.05599999999998 478.952 127.76799999999999Q476.93600000000004 126.47999999999999 473.24 126.47999999999999Q470.776 126.47999999999999 468.25600000000003 127.208Q465.73600000000005 127.936 464.168 129.05599999999998Q465.288 130.736 465.904 132.07999999999998Q466.52000000000004 133.424 466.856 134.32Q467.192 135.216 467.192 135.888Q467.192 138.352 465.00800000000004 140.03199999999998Q462.824 141.712 458.79200000000003 141.712Q454.98400000000004 141.712 453.08000000000004 139.86399999999998Q451.17600000000004 138.016 451.17600000000004 134.992Q451.17600000000004 130.512 454.36800000000005 126.928Q457.56 123.344 463.216 121.216Q468.872 119.088 476.264 119.088Q484.66400000000004 119.088 489.98400000000004 121.384Q495.30400000000003 123.68 497.93600000000004 128.44Q500.56800000000004 133.2 500.56800000000004 140.48V164.0Q500.56800000000004 166.576 501.576 167.808Q502.584 169.04 504.824 169.04Q505.944 169.04 507.064 168.816Q508.184 168.592 509.30400000000003 168.256L510.76 174.528Q508.52000000000004 176.544 504.82400000000007 178.056Q501.12800000000004 179.568 497.208 179.568Q491.832 179.568 488.64 176.99200000000002Q485.44800000000004 174.416 484.66400000000004 170.272Q483.096 172.848 480.744 174.976Q478.39200000000005 177.104 475.144 178.336Q471.896 179.568 467.41600000000005 179.568ZM474.36 169.824Q476.93600000000004 169.824 478.784 168.76Q480.632 167.696 481.696 165.736Q482.76000000000005 163.776 482.76000000000005 161.2V153.36Q477.72 153.36 474.36 154.312Q471.0 155.264 469.432 157.28Q467.86400000000003 159.296 467.86400000000003 162.432Q467.86400000000003 165.792 469.48800000000006 167.808Q471.112 169.824 474.36 169.824Z M514.016 178.0V170.72L544.816 129.504H534.736Q530.928 129.504 528.856 130.39999999999998Q526.784 131.296 525.44 134.096Q524.096 136.89600000000002 522.528 142.38400000000001L514.24 142.94400000000002L515.5840000000001 120.656H564.7520000000001V127.824L534.5120000000001 168.928H544.928Q547.952 168.928 549.912 168.42399999999998Q551.8720000000001 167.92 553.272 166.464Q554.672 165.008 555.848 162.376Q557.024 159.744 558.592 155.488H566.544L564.976 178.0Z  M590.752 178.0V169.824L595.232 168.928Q597.36 168.48 598.48 167.248Q599.5999999999999 166.016 600.7199999999999 162.88L623.568 99.488H641.5999999999999L664.448 163.328Q665.68 166.464 666.576 167.584Q667.472 168.704 669.712 169.152L673.632 169.936V178.0H637.4559999999999V169.824L642.7199999999999 169.152Q644.736 168.816 645.24 167.47199999999998Q645.7439999999999 166.128 644.848 163.44L641.824 154.256H615.28L612.256 162.992Q611.472 165.344 611.6959999999999 167.024Q611.92 168.704 615.0559999999999 169.264L619.9839999999999 170.048V178.0ZM618.304 145.184H639.136L629.28 114.048H628.832Z M679.0160000000001 178.0V170.048L684.056 169.152Q686.296 168.704 686.912 167.584Q687.528 166.464 687.528 163.552V113.6Q687.528 110.688 686.8 109.624Q686.072 108.56 683.72 108.224L679.0160000000001 107.44V99.488H714.744V107.44L709.592 108.336Q707.688 108.672 706.96 109.792Q706.232 110.91199999999999 706.232 113.93599999999999V163.888Q706.232 166.8 706.904 167.752Q707.576 168.704 709.816 169.152L714.744 170.048V178.0Z"/></svg>
-</a><p style="margin-top:14px;max-width:40ch">ArazAILab, the Advanced Research A–Z AI Lab, is the research practice of Araz AI LLC: quantum chemistry, machine learning and multiscale simulation for industry and academia.</p></div>
-  <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Start a project</a></div>
-  <div><h4>Capabilities</h4><a href="./#services">Services</a><a href="./#pipeline">A-to-Z approach</a><a href="./#focus">Focus areas</a></div>
-  <div><h4>Company</h4><a href="./#team">Founders</a><a href="./#faq">FAQ</a><span style="display:block;padding:3px 0">hello@araz.ai (sample)</span></div>
-  <div class="legal"><span>© 2026 Araz AI LLC. All rights reserved.</span><span>Advanced Research, A to Z</span></div>
+</a><p style="margin-top:14px;max-width:42ch">ArazAILab, the Advanced Research A–Z AI Lab, is the research and development lab of Araz AI LLC, a U.S. small business developing machine-learning and quantum-chemistry methods for energy materials.</p></div>
+  <div><h4>Research</h4><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
+  <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
+  <div><h4>Company</h4><a href="./#team">Team</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><span style="display:block;padding:3px 0">hello@araz.ai (sample)</span></div>
+  <div class="legal"><span>© 2026 Araz AI LLC. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
 </div></footer>
 
 

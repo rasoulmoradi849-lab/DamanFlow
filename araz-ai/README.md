@@ -3,8 +3,8 @@
 Araz AI LLC; research practice: ArazAILab, the Advanced Research A–Z AI Lab.
 
 ## Website
-- `index.html` (home), `industrial.html` (Industrial projects), `academic.html` (Academic projects): standalone static pages
-- `src/`: sources (`base.css`, `header.html`, `footer.html`, `home.html`, `industrial.html`, `academic.html`)
+- `index.html` (home), `industrial.html` (Industrial projects), `academic.html`, `capability.html` (printable one-page capability statement) (Academic projects): standalone static pages
+- `src/`: sources (`base.css`, `header.html`, `footer.html`, `home.html`, `industrial.html`, `academic.html`, `capability.html` (printable one-page capability statement))
 - `build.py`: run `python3 build.py` to rebuild the pages (and `dist/`, the artifact preview copy)
 
 Prototype notes: the contact form is not connected, and hello@araz.ai is a sample address.
