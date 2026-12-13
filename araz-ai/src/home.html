@@ -1,5 +1,5 @@
 <!--TITLE ArazAILab | Araz AI LLC -->
-<!--SEARCH Website for Araz AI LLC and its R&D lab ArazAILab, the Advanced Research A–Z AI Lab: a U.S. small business developing machine-learning and quantum-chemistry methods for energy materials. Shows the innovation (the A–Z Platform), four R&D programs with objectives, readiness levels and agency fit, a commercialization path, founders with publications and citation metrics, partnerships, company registration data (NAICS, UEI), research integrity, FAQ and a partner contact form. Like a deep-tech startup or SBIR applicant site. -->
+<!--SEARCH Website for Araz AI LLC and its R&D lab ArazAILab, the Advanced Research A–Z AI Lab: a U.S. small business developing machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media, oil and gas reservoirs, groundwater and aquifers, biomedical drug delivery and biomaterials, and thermal systems. Shows the A–Z Platform, five research domains, six R&D programs with readiness levels and agency fit, commercialization, founders with publications, partnerships, company registration data, research integrity, FAQ and a partner contact form. -->
 <style>
 .sim{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;border-radius:24px;background:radial-gradient(80% 80% at 70% 20%,#0d2a5a,#04112a);border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 .sim canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -23,10 +23,10 @@
 <section class="band hero"><div class="wrap">
   <div>
     <span class="kicker">ArazAILab · R&amp;D lab of Araz AI LLC</span>
-    <h1>Discover energy materials before you make them.</h1>
-    <p class="sub"><span class="lab">ArazAILab</span> is a U.S. research and development company building machine-learning and quantum-chemistry methods that cut the time and cost of discovering battery, hydrogen and carbon-capture materials, from the first atom to a go / no-go decision.</p>
+    <h1>Simulate it before you build, drill or test it.</h1>
+    <p class="sub"><span class="lab">ArazAILab</span> is a U.S. research and development company building machine-learning, quantum-chemistry and multiscale simulation methods for energy and advanced materials, porous media and the subsurface, water resources and biomedical systems: from atoms and pores to devices, reservoirs, aquifers and the human body.</p>
     <div class="ctas"><a class="btn grad" href="#programs">Our R&amp;D programs</a><a class="btn line" href="#contact">Partner with us</a></div>
-    <div class="chips"><span class="chip">ML interatomic potentials</span><span class="chip">Quantum chemistry</span><span class="chip">Active learning</span><span class="chip">Porous-media flow</span><span class="chip">Quantum algorithms</span></div>
+    <div class="chips"><span class="chip">Advanced materials</span><span class="chip">Porous-media flow</span><span class="chip">Reservoirs and aquifers</span><span class="chip">Biomedical transport</span><span class="chip">ML and quantum chemistry</span></div>
   </div>
   <div class="sim" aria-label="Animation of ions moving through a crystal lattice">
     <canvas id="sim"></canvas>
@@ -37,30 +37,41 @@
 </div></section>
 <div class="strip"><div class="wrap">
   <div><b>U.S. small business</b><span>Research and development company, founded 2026</span></div>
-  <div><b>4 R&amp;D programs</b><span>Batteries, hydrogen, subsurface storage, thermal management</span></div>
+  <div><b>6 R&amp;D programs</b><span>Materials, subsurface, water, biomedical and thermal systems</span></div>
   <div><b>33,900+ citations</b><span>Combined founders’ research record (OpenAlex)</span></div>
   <div><b>Open to STTR partners</b><span>Universities, national laboratories and industry</span></div>
 </div></div>
 
 <section class="band" id="technology"><div class="wrap">
-  <div class="intro"><div><span class="kicker">The innovation</span><h2>Quantum accuracy at machine-learning speed</h2></div><p>New energy materials are still found mostly by trial and error. Accurate quantum simulations are too slow to test thousands of candidates, and fast empirical models are often wrong. ArazAILab is developing the A–Z Platform to close that gap.</p></div>
+  <div class="intro"><div><span class="kicker">The innovation</span><h2>Physical accuracy at machine-learning speed</h2></div><p>Materials, reservoirs, aquifers and drug carriers are still designed largely by trial and error. Accurate simulations at the atomic or pore scale are too slow to explore many options, and fast empirical models are often wrong. ArazAILab is developing the A–Z Platform to close that gap.</p></div>
   <div class="pse">
-    <article><span class="lbl">Problem</span><h3>Discovery is slow and costly</h3><p>A new battery electrolyte or catalyst can take a decade from idea to product. Density functional theory (DFT) is accurate but limited to hundreds of atoms and picoseconds, so most candidates are never screened.</p></article>
-    <article><span class="lbl">Innovation</span><h3>Self-improving multiscale models</h3><p>Our platform trains machine-learned interatomic potentials on targeted DFT data, uses active learning to request new calculations only where the model is uncertain, and passes validated properties up to device- and reservoir-scale models with stated uncertainty.</p></article>
-    <article><span class="lbl">Impact</span><h3>Fewer failed experiments</h3><p>The goal is to screen thousands of candidates computationally and send only the few most promising to the laboratory, shortening development cycles and reducing the use of critical minerals.</p></article>
+    <article><span class="lbl">Problem</span><h3>Design is slow and costly</h3><p>A new battery material can take a decade to reach the market, a reservoir or aquifer study needs hours of simulation per scenario, and drug carriers are tuned one experiment at a time. The accurate models (quantum chemistry, molecular dynamics, pore-scale flow) are too slow to test enough options.</p></article>
+    <article><span class="lbl">Innovation</span><h3>Self-improving multiscale models</h3><p>Our platform trains machine-learning models on targeted high-fidelity simulations, uses active learning to request new simulations only where the model is uncertain, and passes validated properties up to device, reservoir, aquifer and tissue scale, with stated uncertainty.</p></article>
+    <article><span class="lbl">Impact</span><h3>Fewer failed experiments</h3><p>The goal is to test thousands of materials, scenarios or designs computationally and send only the most promising to the laboratory, the field or the clinic, cutting cost, time and risk.</p></article>
   </div>
   <div class="route" id="pipeline" style="margin-top:64px">
     <svg class="curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#1e6fd9"/><stop offset="1" stop-color="#12a9c6"/></linearGradient></defs><path d="M20 65 H980" fill="none" stroke="url(#rg)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <div class="stage"><span class="dot lim">A</span><h3>Atoms and structures</h3><p>Automated generation of crystals, interfaces, defects, molecules and pore geometries.</p><p class="out">→ candidate set</p></div>
-    <div class="stage"><span class="dot">∂</span><h3>Quantum chemistry</h3><p>Targeted DFT calculations provide reference data where they add the most information.</p><p class="out">→ reference data</p></div>
+    <div class="stage"><span class="dot lim">A</span><h3>Atoms, pores and geometries</h3><p>Crystals, interfaces, molecules, rock and tissue pore structures, built from data or images.</p><p class="out">→ candidate set</p></div>
+    <div class="stage"><span class="dot">∂</span><h3>High-fidelity physics</h3><p>DFT, molecular dynamics, pore-scale flow and CFD provide reference data where it adds the most information.</p><p class="out">→ reference data</p></div>
     <div class="stage"><span class="dot">ML</span><h3>Active-learning models</h3><p>ML potentials and surrogates trained, tested and retrained until their error is within bounds.</p><p class="out">→ validated, fast models</p></div>
-    <div class="stage"><span class="dot lim">Z</span><h3>Decision</h3><p>Conductivity, stability, activity, storage capacity and lifetime, ranked with uncertainty.</p><p class="out">→ go / no-go for the lab</p></div>
+    <div class="stage"><span class="dot lim">Z</span><h3>Decision</h3><p>Conductivity, permeability, storage capacity, contaminant spread, drug release and lifetime, ranked with uncertainty.</p><p class="out">→ go / no-go decision</p></div>
   </div>
   <p class="note">The A–Z Platform is under development. Results are validated against published and partner experimental data before use.</p>
 </div></section>
 
+<section class="band" id="domains"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Research domains</span><h2>One platform, five fields</h2></div><p>The same physics and machine-learning methods apply wherever matter, fluids and transport meet. Our founders’ research spans all five fields.</p></div>
+  <div class="doms">
+    <article class="dom"><span class="ico">Li</span><h3>Energy and advanced materials</h3><p>Batteries, hydrogen, catalysts, solar cells, membranes, polymers and functional materials.</p></article>
+    <article class="dom"><span class="ico">φ</span><h3>Porous media and the subsurface</h3><p>Oil and gas reservoirs, enhanced recovery, geothermal, CO₂ and hydrogen storage, fractured rock.</p></article>
+    <article class="dom"><span class="ico">H₂O</span><h3>Groundwater and the environment</h3><p>Aquifer flow, contaminant and PFAS transport, remediation, soil and water resources.</p></article>
+    <article class="dom"><span class="ico">Rx</span><h3>Biomedical systems</h3><p>Drug delivery and discovery, nanocarriers, biomaterials, tissue scaffolds and transport in the body.</p></article>
+    <article class="dom"><span class="ico">∇</span><h3>Fluids and thermal systems</h3><p>CFD, multiphase flow, nanofluids, combustion, and cooling for batteries and data centers.</p></article>
+  </div>
+</div></section>
+
 <section class="band alt" id="programs"><div class="wrap">
-  <div class="intro"><div><span class="kicker">R&amp;D programs</span><h2>Four programs on national energy priorities</h2></div><p>Each program has a defined technical objective, a measurable target and a path to a commercial product. Together they share one platform, so progress in one strengthens the others.</p></div>
+  <div class="intro"><div><span class="kicker">R&amp;D programs</span><h2>Six programs on national priorities</h2></div><p>Energy, water, health and climate. Each program has a defined technical objective, a measurable target and a path to a commercial product. All share one platform, so progress in one strengthens the others.</p></div>
   <div class="progs">
     <article class="prog">
       <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff">{{GRIDA}}</g><g fill="#12a9c6"><circle cx="70" cy="60" r="6"/><circle cx="150" cy="60" r="6"/><circle cx="230" cy="60" r="6"/></g><path d="M70 60 Q110 40 150 60 T230 60" fill="none" stroke="#12a9c6" stroke-width="2" stroke-dasharray="4 4"/></svg>
@@ -93,21 +104,49 @@
     <article class="prog">
       <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="#4e9bff" stroke-width="2">{{MOF}}</g><g fill="#12a9c6"><circle cx="105" cy="60" r="5"/><circle cx="195" cy="60" r="5"/><circle cx="150" cy="35" r="5"/><circle cx="150" cy="85" r="5"/></g></svg>
       <div class="pbody">
-        <span class="pid">Program 3 · Subsurface energy</span>
-        <h3>Fast models for CO₂ and hydrogen storage</h3>
+        <span class="pid">Program 3 · Reservoirs and subsurface energy</span>
+        <h3>Fast models for reservoirs and underground storage</h3>
         <dl>
-          <div><dt>Objective</dt><dd>Physics-informed ML surrogates of multiphase flow in porous rock that run in seconds instead of hours, for CO₂ sequestration and underground hydrogen storage.</dd></div>
+          <div><dt>Objective</dt><dd>Physics-informed ML surrogates of multiphase flow in porous and fractured rock that run in seconds instead of hours, for enhanced oil recovery, geothermal energy, CO₂ sequestration and underground hydrogen storage.</dd></div>
           <div><dt>Innovation</dt><dd>Pore-scale physics and percolation theory built into the surrogate, so it stays reliable outside its training data.</dd></div>
-          <div><dt>Commercial use</dt><dd>Site-screening and risk tools for storage developers and operators.</dd></div>
+          <div><dt>Commercial use</dt><dd>Reservoir-screening, recovery-optimization and storage-risk tools for operators and developers.</dd></div>
         </dl>
         <div class="trl"><span>Stage</span><i style="--v:3"></i><b>Proof of concept → validated surrogate (TRL 3 → 5)</b></div>
-        <div class="tags"><span>DOE FECM</span><span>NETL</span><span>NSF</span></div>
+        <div class="tags"><span>DOE FECM</span><span>DOE GTO</span><span>NETL</span><span>NSF</span></div>
+      </div>
+    </article>
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#4e9bff" fill-opacity=".22"><rect x="0" y="20" width="300" height="26"/><rect x="0" y="74" width="300" height="26"/></g><g fill="#4e9bff" fill-opacity=".5"><rect x="0" y="46" width="300" height="28"/></g><path d="M30 18V58" stroke="#12a9c6" stroke-width="3"/><ellipse cx="120" cy="60" rx="80" ry="11" fill="#12a9c6" fill-opacity=".35"/><ellipse cx="90" cy="60" rx="45" ry="7" fill="#12a9c6" fill-opacity=".6"/><g fill="none" stroke="#9cd2ff" stroke-width="1.5"><path d="M210 60h50M250 55l10 5-10 5"/></g></svg>
+      <div class="pbody">
+        <span class="pid">Program 4 · Groundwater and environment</span>
+        <h3>Contaminant transport in aquifers</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Predict how PFAS and other contaminants spread through heterogeneous aquifers and soils, and test remediation options, with uncertainty.</dd></div>
+          <div><dt>Innovation</dt><dd>ML surrogates built on pore-scale and percolation physics that capture the uneven, channelled flow of real aquifers.</dd></div>
+          <div><dt>Commercial use</dt><dd>Plume-forecasting and remediation-design tools for environmental consultancies, water utilities and site owners.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:3"></i><b>Proof of concept → validated field model (TRL 3 → 5)</b></div>
+        <div class="tags"><span>EPA</span><span>DoD SERDP</span><span>DOE EM</span><span>NSF</span></div>
+      </div>
+    </article>
+    <article class="prog">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><circle cx="110" cy="60" r="36" fill="none" stroke="#4e9bff" stroke-width="3"/><circle cx="110" cy="60" r="26" fill="#4e9bff" fill-opacity=".18"/><g fill="#12a9c6"><circle cx="100" cy="52" r="5"/><circle cx="118" cy="66" r="5"/><circle cx="112" cy="48" r="4"/><circle cx="98" cy="70" r="4"/></g><g fill="#12a9c6" fill-opacity=".7"><circle cx="170" cy="44" r="4"/><circle cx="192" cy="62" r="3.5"/><circle cx="214" cy="50" r="3"/><circle cx="236" cy="70" r="2.5"/></g><path d="M40 98 Q150 84 270 98" fill="none" stroke="#9cd2ff" stroke-width="2" stroke-dasharray="3 5"/></svg>
+      <div class="pbody">
+        <span class="pid">Program 5 · Biomedical systems</span>
+        <h3>Drug delivery and biomaterials by design</h3>
+        <dl>
+          <div><dt>Objective</dt><dd>Model drug loading and release from nanocarriers and porous biomaterials, and transport through tissue, to design carriers before synthesis.</dd></div>
+          <div><dt>Innovation</dt><dd>Molecular simulation of drug–carrier binding joined to porous-media transport models of tissue and scaffolds.</dd></div>
+          <div><dt>Commercial use</dt><dd>Formulation-screening studies and models for pharmaceutical, drug-delivery and medical-device companies.</dd></div>
+        </dl>
+        <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → lab-validated model (TRL 2 → 4)</b></div>
+        <div class="tags"><span>NIH NIBIB</span><span>NIH NCI</span><span>NSF</span></div>
       </div>
     </article>
     <article class="prog">
       <svg viewBox="0 0 300 120" aria-hidden="true">{{NETFA}}</svg>
       <div class="pbody">
-        <span class="pid">Program 4 · Thermal management</span>
+        <span class="pid">Program 6 · Thermal management</span>
         <h3>Nanofluid cooling for batteries and AI data centers</h3>
         <dl>
           <div><dt>Objective</dt><dd>Design nanofluid coolants and cold-plate geometries for high heat flux, using CFD and neural-network surrogates.</dd></div>
@@ -119,7 +158,7 @@
       </div>
     </article>
   </div>
-  <div class="explore"><span class="ico">|q⟩</span><p><b>Exploratory: quantum algorithms for chemistry.</b> Resource estimates and hybrid-algorithm prototypes that test when quantum computers could beat classical methods for battery and catalyst chemistry.</p></div>
+  <div class="explore"><span class="ico">|q⟩</span><p><b>Exploratory: quantum algorithms for chemistry.</b> Resource estimates and hybrid-algorithm prototypes that test when quantum computers could beat classical methods for materials, catalyst and drug chemistry.</p></div>
   <p class="note">Agency tags show where each program fits public research priorities. They do not mean an award has been made. Technology readiness levels (TRL) follow the DOE scale.</p>
 </div></section>
 
@@ -135,11 +174,11 @@
     <article class="card"><div class="ico">02</div><h3>Software and model licenses</h3><p>Validated ML potentials, surrogate models and screening workflows licensed to R&amp;D teams.</p></article>
     <article class="card"><div class="ico">03</div><h3>Research collaborations</h3><p>Joint projects with universities and laboratories that keep the science at the frontier. <a class="more" href="academic.html">Academic projects</a></p></article>
   </div>
-  <div class="markets"><b>Target customers</b><span>Battery cell and materials makers</span><span>Electrolyzer and catalyst companies</span><span>CO₂ and hydrogen storage developers</span><span>Energy and chemical companies</span><span>Thermal-management suppliers</span><span>University and national-lab research groups</span></div>
+  <div class="markets"><b>Target customers</b><span>Battery, catalyst and materials makers</span><span>Oil, gas and geothermal operators</span><span>CO₂ and hydrogen storage developers</span><span>Environmental consultancies and water utilities</span><span>Pharmaceutical and medical-device companies</span><span>Thermal-management suppliers</span><span>University and national-lab research groups</span></div>
 </div></section>
 
 <section class="band alt" id="team"><div class="wrap">
-  <div class="intro"><div><span class="kicker">Key personnel</span><h2>Founders</h2></div><p>Two researchers with long publication records in chemical engineering, porous media, fluid dynamics, heat transfer and materials, combining industry-facing R&amp;D with academic depth.</p></div>
+  <div class="intro"><div><span class="kicker">Key personnel</span><h2>Founders</h2></div><p>Two researchers with long publication records in porous media, reservoirs, groundwater, fluid dynamics, heat transfer, nanotechnology and materials, combining industry-facing R&amp;D with academic depth.</p></div>
   <div class="team">
     <article class="person">
       <img class="photo" src="assets/moradi.jpg" alt="Dr. Rasoul Moradi" width="112" height="112">
