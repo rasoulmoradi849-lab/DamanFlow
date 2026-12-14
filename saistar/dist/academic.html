@@ -222,6 +222,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding
 .mile p{color:var(--muted);font-size:14.5px;margin-top:4px}
 @media(max-width:980px){.branches{grid-template-columns:minmax(0,1fr);padding-top:24px}.branches::before,.branches::after,.branches>.node::before{display:none}.mile ol{grid-template-columns:repeat(2,minmax(0,1fr))}.mile ol::before{display:none}}
 @media(max-width:600px){.mile ol{grid-template-columns:minmax(0,1fr)}}
+/* careers */
+.careers .card ul{list-style:none;padding:0;gap:10px;font-size:15.5px}
+.careers .card li{padding-left:22px;position:relative}
+.careers .card li::before{content:"★";position:absolute;left:0;color:var(--gold);font-size:13px;top:2px}
+.careers .card li b{color:var(--ink);font-weight:600}
+.apply{margin-top:18px;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:26px 28px;border-radius:22px;background:var(--navy);color:#fff}
+.apply p{color:rgba(255,255,255,.8);margin-top:8px;max-width:70ch;font-size:15.5px}
+.apply a:not(.btn){color:#ffcf6e;font-weight:600}
+.apply .btn{flex:none}
+@media(max-width:720px){.apply{flex-direction:column;align-items:flex-start}}
 /* grant-ready components */
 .doms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .dom{border:1px solid var(--rule);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
@@ -299,7 +309,7 @@ a.more::after{content:" →"}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-lockup-dark.png" alt="SaiStar" width="900" height="270"></a>
-  <nav aria-label="Main"><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html" aria-current="page">Academic</a><a href="./#team">Team</a><a href="capability.html">Company</a></nav>
+  <nav aria-label="Main"><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html" aria-current="page">Academic</a><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Company</a></nav>
   <a class="btn sm grad" href="./#contact">Partner with us</a>
 </div></header>
 
@@ -395,7 +405,7 @@ a.more::after{content:" →"}
   <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar), Scientific AI in Science-Technology Advanced Research, is a U.S. small business. Its R&amp;D division <span class="psi"><i>ψ</i><sup>*</sup>lab</span> develops machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
   <div><h4>Research</h4><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
   <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
-  <div><h4>Company</h4><a href="./#team">Team</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><a href="mailto:contact@saistars.com">contact@saistars.com</a><a href="https://saistars.com">saistars.com</a></div>
+  <div><h4>Company</h4><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><a href="mailto:contact@saistars.com">contact@saistars.com</a><a href="https://saistars.com">saistars.com</a></div>
   <div class="legal"><span>© 2026 SaiStar Solutions Inc. · saistars.com. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
 </div></footer>
 
