@@ -1,0 +1,20 @@
+# Contact-form Worker for saistars.com.
+# It runs on the same domain as the website, so the form posts to /api/contact (no CORS).
+name = "saistars-contact"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+routes = [
+  { pattern = "saistars.com/api/*", zone_name = "saistars.com" },
+  { pattern = "www.saistars.com/api/*", zone_name = "saistars.com" },
+]
+
+[vars]
+FROM_ADDRESS = "website@saistars.com"   # any address on saistars.com (Email Routing must be on for the zone)
+FROM_NAME = "SaiStar website"
+TO_ADDRESS = "REPLACE_WITH_VERIFIED_ADDRESS"   # must equal destination_address below
+
+# Email Routing: the destination must be a verified address in Cloudflare > Email > Email Routing.
+[[send_email]]
+name = "SEND"
+destination_address = "REPLACE_WITH_VERIFIED_ADDRESS"

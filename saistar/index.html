@@ -172,6 +172,9 @@ label{display:grid;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255
 form .full{grid-column:1/-1}
 input,select,textarea{font:16px Geist,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(3,12,32,.55);color:#fff;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok a{color:#ffcf6e}
+button:disabled{opacity:.7;cursor:default;transform:none}
 .ok{padding:14px 16px;border-radius:12px;background:rgba(255,207,110,.12);border:1px solid rgba(255,207,110,.35);font-size:15px}
 footer.band{background:#06122e;color:rgba(255,255,255,.6);font-size:14px;padding-block:40px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
@@ -589,9 +592,10 @@ a.more::after{content:" →"}
     <label for="email">Email<input id="email" type="email" required autocomplete="email"></label>
     <label for="org">Company, university or lab<input id="org" autocomplete="organization"></label>
     <label for="kind">Project type<select id="kind"><option>SBIR/STTR or grant partnership</option><option>Research institution collaboration</option><option>Industry R&amp;D project</option><option>Letter of support or pilot customer</option><option>Academic project or mentorship</option><option>Other</option></select></label>
-    <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
+    <label for="msg" class="full">Your question<textarea id="msg" rows="4" required maxlength="5000"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
     <div class="full"><button class="btn grad" type="submit">Send request</button></div>
-    <p class="ok full" id="ok" hidden>Your email app should open with the message ready to send. If it does not, write to <a href="mailto:contact@saistars.com">contact@saistars.com</a>.</p>
+    <p class="ok full" id="ok" role="status" hidden></p>
   </form>
 </div></section>
 </main>
@@ -608,7 +612,24 @@ a.more::after{content:" →"}
 <script>
 {
 const f=document.getElementById('f');
-f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const body=`Name: ${v('name')}\nEmail: ${v('email')}\nOrganization: ${v('org')}\nProject type: ${v('kind')}\n\n${v('msg')}`;location.href='mailto:contact@saistars.com?subject='+encodeURIComponent('SaiStar inquiry: '+v('kind'))+'&body='+encodeURIComponent(body);document.getElementById('ok').hidden=false;});
+const opened=Date.now(),ok=document.getElementById('ok'),btn=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const d={name:v('name'),email:v('email'),org:v('org'),kind:v('kind'),msg:v('msg'),website:v('website'),elapsed:Date.now()-opened};
+  const say=(m)=>{ok.innerHTML=m;ok.hidden=false;};
+  btn.disabled=true;btn.textContent='Sending…';
+  try{const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){f.reset();say('Thank you. Your message was sent, and we will reply within two business days.');btn.textContent='Sent';return;}
+    if(j.error==='invalid_fields'){say('Please check your name, email address and message.');btn.disabled=false;btn.textContent='Send request';return;}
+    throw new Error(j.error||r.status);
+  }catch(err){
+    const body=`Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.org}\nProject type: ${d.kind}\n\n${d.msg}`;
+    const href='mailto:contact@saistars.com?subject='+encodeURIComponent('SaiStar inquiry: '+d.kind)+'&body='+encodeURIComponent(body);
+    say('The form could not send your message. <a href="'+href+'">Send it by email instead</a>, or write to <a href="mailto:contact@saistars.com">contact@saistars.com</a>.');
+    btn.disabled=false;btn.textContent='Send request';
+  }
+});
 const cv=document.getElementById('sim'),ctx=cv.getContext('2d'),tEl=document.getElementById('t'),hEl=document.getElementById('hops');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,sites=[],host=[],ions=[],used=new Set(),step=50,hops=0,ps=0,seed=7;
