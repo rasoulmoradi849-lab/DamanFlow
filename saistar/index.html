@@ -272,6 +272,7 @@ a.more::after{content:" →"}
 .facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--card);padding:16px 20px}
 .facts dt{font-size:14px;font-weight:600}
 .facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd a{color:var(--blue);text-decoration:none;font-weight:600}.facts dd small{font-size:13px}
 .facts dd.pend{color:var(--gold);font-family:'Geist Mono',monospace;font-size:13.5px}
 .integrity{margin-top:28px;border-radius:22px;padding:28px;background:var(--navy);color:#fff}
 .integrity h3{font-size:22px;margin-bottom:18px}
@@ -550,7 +551,9 @@ a.more::after{content:" →"}
     <div><dt>CAGE code</dt><dd class="pend">Registration in progress</dd></div>
     <div><dt>Primary NAICS</dt><dd>541715 · R&amp;D in the physical, engineering and life sciences</dd></div>
     <div><dt>Other NAICS</dt><dd>541713 · R&amp;D in nanotechnology<br>541690 · Scientific and technical consulting<br>541511 · Custom computer programming</dd></div>
-    <div><dt>Contact</dt><dd>hello@saistar.ai (sample)</dd></div>
+    <div><dt>Website</dt><dd><a class="more nolink" href="https://saistars.com">saistars.com</a><br><small>SaiStar Solutions · Scientific AI in Science and Technology Advanced Research Solutions</small></dd></div>
+    <div><dt>Location</dt><dd>United States</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:contact@saistars.com">contact@saistars.com</a></dd></div>
   </div>
   <div class="integrity">
     <h3>Research integrity and security</h3>
@@ -588,7 +591,7 @@ a.more::after{content:" →"}
     <label for="kind">Project type<select id="kind"><option>SBIR/STTR or grant partnership</option><option>Research institution collaboration</option><option>Industry R&amp;D project</option><option>Letter of support or pilot customer</option><option>Academic project or mentorship</option><option>Other</option></select></label>
     <label for="msg" class="full">Your question<textarea id="msg" rows="4" required></textarea></label>
     <div class="full"><button class="btn grad" type="submit">Send request</button></div>
-    <p class="ok full" id="ok" hidden>Thanks. This prototype form is not connected yet, so nothing was sent.</p>
+    <p class="ok full" id="ok" hidden>Your email app should open with the message ready to send. If it does not, write to <a href="mailto:contact@saistars.com">contact@saistars.com</a>.</p>
   </form>
 </div></section>
 </main>
@@ -597,15 +600,15 @@ a.more::after{content:" →"}
   <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar), Scientific AI in Science-Technology Advanced Research, is a U.S. small business. Its R&amp;D division <span class="psi"><i>ψ</i><sup>*</sup>lab</span> develops machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
   <div><h4>Research</h4><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
   <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
-  <div><h4>Company</h4><a href="./#team">Team</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><span style="display:block;padding:3px 0">hello@saistar.ai (sample)</span></div>
-  <div class="legal"><span>© 2026 SaiStar LLC. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
+  <div><h4>Company</h4><a href="./#team">Team</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><a href="mailto:contact@saistars.com">contact@saistars.com</a><a href="https://saistars.com">saistars.com</a></div>
+  <div class="legal"><span>© 2026 SaiStar LLC · SaiStar Solutions at saistars.com. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
 </div></footer>
 
 
 <script>
 {
 const f=document.getElementById('f');
-f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
+f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const body=`Name: ${v('name')}\nEmail: ${v('email')}\nOrganization: ${v('org')}\nProject type: ${v('kind')}\n\n${v('msg')}`;location.href='mailto:contact@saistars.com?subject='+encodeURIComponent('SaiStar inquiry: '+v('kind'))+'&body='+encodeURIComponent(body);document.getElementById('ok').hidden=false;});
 const cv=document.getElementById('sim'),ctx=cv.getContext('2d'),tEl=document.getElementById('t'),hEl=document.getElementById('hops');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,sites=[],host=[],ions=[],used=new Set(),step=50,hops=0,ps=0,seed=7;

@@ -260,6 +260,7 @@ a.more::after{content:" →"}
 .facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--card);padding:16px 20px}
 .facts dt{font-size:14px;font-weight:600}
 .facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd a{color:var(--blue);text-decoration:none;font-weight:600}.facts dd small{font-size:13px}
 .facts dd.pend{color:var(--gold);font-family:'Geist Mono',monospace;font-size:13.5px}
 .integrity{margin-top:28px;border-radius:22px;padding:28px;background:var(--navy);color:#fff}
 .integrity h3{font-size:22px;margin-bottom:18px}

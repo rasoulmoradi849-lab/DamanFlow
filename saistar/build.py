@@ -27,9 +27,23 @@ for k, (x, ys) in enumerate(L):
 art = {"GRIDA": grida, "LAYERS": layers, "SURF": surf, "MOF": mof, "NETFA": "".join(nf)}
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">'
+SITE = "https://saistars.com"
+DESC = {
+ "home": "SaiStar (ψ*) is a U.S. research and development company. Its R&D division ψ*lab builds machine-learning, quantum-chemistry and multiscale simulation methods for materials, porous media, reservoirs, groundwater and biomedical systems.",
+ "industrial": "Computational R&D for industry from SaiStar: research support, conducted projects and consulting in energy, materials, subsurface, water and life sciences.",
+ "academic": "SaiStar academic projects: research collaborations, computational work packages, grant support, graduate mentorship and methods training.",
+ "capability": "Capability statement of SaiStar LLC: core competencies, R&D programs, key personnel, NAICS codes and contact.",
+}
 pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
+import shutil
+site = root / "site"
+shutil.rmtree(site, ignore_errors=True); (site / "assets").mkdir(parents=True)
+for a in ["moradi.jpg", "sahimi.jpg", "saistar-lockup-dark.png", "saistar-logo-dark.png", "saistar-logo.png", "saistar-icon.svg"]:
+    shutil.copy(root / "assets" / a, site / "assets" / a)
+(site / "CNAME").write_text("saistars.com\n")
+(site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 for key, out in pages.items():
     body = (src / f"{key}.html").read_text()
     title = re.search(r"<!--TITLE (.*?) -->", body).group(1)
@@ -46,6 +60,15 @@ for key, out in pages.items():
     meta = f'<title>{title}</title>\n<meta name="claude:search" content="{search}">\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n<style>\n{css}\n{page_css}</style>\n'
     full = f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">\n{meta}</head>\n<body>\n{body}\n</body>\n</html>\n'
     (root / out).write_text(full)
+    # public site: no preview-only meta, plus SEO and social tags
+    url = SITE + "/" + ("" if out == "index.html" else out)
+    pub = (f'<title>{title}</title>\n<meta name="description" content="{DESC[key]}">\n<link rel="canonical" href="{url}">\n'
+           f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="SaiStar">\n<meta property="og:title" content="{title}">\n'
+           f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
+           f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
+    (site / out).write_text(full.replace(meta, pub))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
-print("built", ", ".join(pages.values()))
+(site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
+shutil.make_archive(str(root / "saistars-site"), "zip", site)
+print("built", ", ".join(pages.values()), "+ site/ and saistars-site.zip")
