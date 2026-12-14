@@ -32,7 +32,7 @@ DESC = {
  "home": "SaiStar (ψ*) is a U.S. research and development company. Its R&D division ψ*lab builds machine-learning, quantum-chemistry and multiscale simulation methods for materials, porous media, reservoirs, groundwater and biomedical systems.",
  "industrial": "Computational R&D for industry from SaiStar: research support, conducted projects and consulting in energy, materials, subsurface, water and life sciences.",
  "academic": "SaiStar academic projects: research collaborations, computational work packages, grant support, graduate mentorship and methods training.",
- "capability": "Capability statement of SaiStar LLC: core competencies, R&D programs, key personnel, NAICS codes and contact.",
+ "capability": "Capability statement of SaiStar Solutions Inc.: core competencies, R&D programs, key personnel, NAICS codes and contact.",
 }
 pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}

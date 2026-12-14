@@ -1,6 +1,6 @@
 # SaiStar / SaiStar — brand and website
 
-SaiStar LLC; research practice: SaiStar, the Advanced Research A–Z AI Lab.
+SaiStar Solutions Inc. (brand ψ* SaiStar); R&D division: ψ*lab. Website: saistars.com.
 
 ## Website
 - `index.html` (home), `industrial.html` (Industrial projects), `academic.html`, `capability.html` (printable one-page capability statement) (Academic projects): standalone static pages
