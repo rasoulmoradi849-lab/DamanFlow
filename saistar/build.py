@@ -61,14 +61,15 @@ for key, out in pages.items():
     full = f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">\n{meta}</head>\n<body>\n{body}\n</body>\n</html>\n'
     (root / out).write_text(full)
     # public site: no preview-only meta, plus SEO and social tags
-    url = SITE + "/" + ("" if out == "index.html" else out)
+    url = SITE + "/" + ("" if out == "index.html" else out[:-5])  # clean URLs: the host serves /page for page.html
     pub = (f'<title>{title}</title>\n<meta name="description" content="{DESC[key]}">\n<link rel="canonical" href="{url}">\n'
            f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="SaiStar">\n<meta property="og:title" content="{title}">\n'
            f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
            f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
-    (site / out).write_text(full.replace(meta, pub))
+    # internal links use clean URLs too, so no link points at an address that redirects
+    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
-(site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
+(site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
 shutil.make_archive(str(root / "saistars-site"), "zip", site)
 print("built", ", ".join(pages.values()), "+ site/ and saistars-site.zip")
