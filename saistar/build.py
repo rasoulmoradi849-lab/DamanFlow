@@ -50,14 +50,15 @@ for a in ["moradi.jpg", "sahimi.jpg", "saistar-lockup-dark.png", "saistar-logo-d
 # research movies: assets/media/<id>.mp4 (+ optional .webm and _poster.png); a placeholder shows until the files exist
 MOVIES = [
  ("Fo010_bare", "Forsterite (010), bare surface", "Mg₂SiO₄ slab freshly cleaved, in contact with water.", ["Mg", "Bare"]),
- ("Fo010_hyd", "Forsterite (010), hydroxylated", "The same surface with its sites capped by hydroxyl groups.", ["Mg", "Hydroxylated"]),
+ ("Fo010_OH", "Forsterite (010), hydroxylated", "The same surface with its sites capped by hydroxyl groups; chloride ions (yellow) in the water.", ["Mg", "Hydroxylated"]),
  ("Fa010_bare", "Fayalite (010), bare surface", "The iron end member Fe₂SiO₄, freshly cleaved, in contact with water.", ["Fe", "Bare"]),
- ("Fa010_hyd", "Fayalite (010), hydroxylated", "The iron surface with its sites capped by hydroxyl groups.", ["Fe", "Hydroxylated"]),
+ ("Fa010_OH", "Fayalite (010), hydroxylated", "The iron surface with its sites capped by hydroxyl groups; chloride ions (yellow) in the water.", ["Fe", "Hydroxylated"]),
 ]
 SLAB = '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="#4e9bff" fill-opacity=".25">' + "".join(C(16 + i*24, y, 5) for i in range(13) for y in (22, 40, 140, 158)) + '</g><rect x="0" y="66" width="320" height="48" fill="#4e9bff" fill-opacity=".45"/><g fill="#f2a516">' + "".join(C(16 + i*24, 90, 6) for i in range(13)) + '</g></svg>'
 def movie(mid, title, text, tags):
     if (media / f"{mid}.mp4").exists():
-        poster = f' poster="media/{mid}_poster.png"' if (media / f"{mid}_poster.png").exists() else ""
+        pf = next((f"{mid}_poster.{e}" for e in ("jpg", "png") if (media / f"{mid}_poster.{e}").exists()), None)
+        poster = f' poster="media/{pf}"' if pf else ""
         webm = f'<source src="media/{mid}.webm" type="video/webm">' if (media / f"{mid}.webm").exists() else ""
         frame = f'<video autoplay muted loop playsinline controls preload="metadata"{poster} aria-label="{title}">{webm}<source src="media/{mid}.mp4" type="video/mp4"></video>'
     else:
