@@ -30,6 +30,30 @@
 @media(min-width:981px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:980px){.sysfacts{margin-top:8px}}
 @media(max-width:720px){.movies,.look{grid-template-columns:1fr}.sysfacts div{grid-template-columns:96px minmax(0,1fr)}}
+.clayco2{--pore:light-dark(#eaf4f7,#132129);--panel-edge:var(--rule);--btn:var(--ink);--btn-ink:var(--bg);max-width:880px;margin:36px auto 0}
+  .clayco2 { background: var(--panel); border: 1px solid var(--panel-edge);
+             border-radius: 12px; padding: 16px; }
+  .clayco2 h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .clayco2 .phase { position: static; padding: 0; background: none; border: 0; border-radius: 0; clip-path: none;
+                   margin: 0 0 12px; color: var(--muted); min-height: 3em; }
+  .clayco2 canvas { display: block; width: 100%; aspect-ratio: 720 / 380;
+                    border-radius: 8px; background: var(--panel); }
+  .clayco2 .bar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+                  margin-top: 12px; font-size: 0.95rem; }
+  .clayco2 .bar b { font-variant-numeric: tabular-nums; }
+  .clayco2 button { margin-left: auto; background: var(--btn); color: var(--btn-ink);
+                    border: 0; border-radius: 6px; padding: 6px 14px; font: inherit; cursor: pointer; }
+  .clayco2 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px;
+                     font-size: 0.85rem; color: var(--muted); padding: 0; list-style: none; }
+  .clayco2 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+                       margin-right: 6px; vertical-align: -1px; }
+  .clayco2 .note { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 520px) {
+    .clayco2 { padding: 12px; }
+    .clayco2 .phase { min-height: 6em; }
+    .clayco2 .bar { font-size: 1rem; }
+    .clayco2 button { margin-left: 0; }
+  }
 </style>
 {{HEADER}}
 
@@ -67,6 +91,29 @@
     <li><i class="bar" style="background:#3c5175"></i>Organic linker</li>
   </ul>
   <p class="disclaim">These are schematic animations computed in your browser to show the processes the simulations resolve. They are not output from the project's simulations.</p>
+  <section class="clayco2" aria-label="Animated illustration: CO2 in clay interlayers before and after iron reduction">
+  <h3>CO₂ in a clay interlayer: what iron reduction does</h3>
+  <p class="phase" aria-live="polite">&nbsp;</p>
+  <canvas role="img" aria-label="Side view of stacked nontronite layers with CO2, water and sodium ions between them, next to a CO2-filled pore. Iron in the layers is reduced, the layers move closer together and CO2 leaves the interlayers."></canvas>
+  <div class="bar">
+    <span>CO₂ held between layers: <b class="n-co2">0</b></span>
+    <span>Na⁺ between layers: <b class="n-na">0</b></span>
+    <span>Fe reduced to Fe²⁺: <b class="n-fe">0 %</b></span>
+    <button type="button" class="toggle">Pause</button>
+  </div>
+  <ul class="legend">
+    <li><i style="background:#e3bd2a"></i>Si (tetrahedral sheet)</li>
+    <li><i style="background:#d8433b"></i>O</li>
+    <li><i style="background:#ee93b8"></i>Fe³⁺</li>
+    <li><i style="background:#7b3fa3"></i>Fe²⁺</li>
+    <li><i style="background:#3d6fd8"></i>Na⁺</li>
+    <li><i style="background:#2bb5c8"></i>CO₂ (C, with two O)</li>
+    <li><i style="background:#f2f2f2;box-shadow:inset 0 0 0 1px #999"></i>H (water)</li>
+  </ul>
+  <p class="note">Illustration drawn in your browser, not simulation output. It shows the trend from our molecular dynamics
+    simulations of nontronite at reservoir conditions: when structural Fe³⁺ is reduced to Fe²⁺ and extra cations
+    balance the charge, the interlayer narrows and holds less CO₂. The change in spacing is exaggerated so it is visible.</p>
+</section>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -198,5 +245,333 @@
     set(!reduce); size();
   }
   document.querySelectorAll('canvas[data-scene]').forEach(Scene);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var W = 720, H = 380, EDGE = 470;               // logical size; clay stack for x < EDGE, CO2 pore to the right
+  var D_OPEN = 150, D_CLOSED = 114;               // layer-to-layer distance (d001), drawn not to scale
+  var HALF = 33;                                  // layer centre to basal-oxygen plane
+  var LOOP = 16;                                  // s
+  var T_RED0 = 4, T_RED1 = 9.5, T_FADE = 15;      // timeline
+  var C = { si: "#e3bd2a", o: "#d8433b", h: "#f2f2f2", fe3: "#ee93b8", fe2: "#7b3fa3",
+            na: "#3d6fd8", c: "#2bb5c8" };
+
+  function rng(seed) {                            // mulberry32
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()); }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  function Anim(root) {
+    this.root = root;
+    this.cv = root.querySelector("canvas");
+    this.ctx = this.cv.getContext("2d");
+    this.out = { phase: root.querySelector(".phase"), co2: root.querySelector(".n-co2"),
+                 na: root.querySelector(".n-na"), fe: root.querySelector(".n-fe") };
+    this.btn = root.querySelector(".toggle");
+    this.sprites = {};
+    this.reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.userPaused = this.reduced;
+    this.visible = false;
+    this.last = null;
+    this.init();
+    this.resize();
+    var self = this;
+    this.btn.textContent = this.userPaused ? "Play" : "Pause";
+    this.btn.addEventListener("click", function () {
+      self.userPaused = !self.userPaused;
+      self.btn.textContent = self.userPaused ? "Play" : "Pause";
+      self.kick();
+    });
+    window.addEventListener("resize", function () { self.resize(); self.draw(); });
+    if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { self.resize(); self.draw(); });
+    document.addEventListener("visibilitychange", function () { self.kick(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); },
+                               { threshold: 0.1 }).observe(this.cv);
+    } else { this.visible = true; }
+    this.draw();
+    this.kick();
+  }
+
+  Anim.prototype.init = function () {
+    var r = rng(7), i, k, x;
+    this.t = 0;
+    this.r = r;
+    // ---- clay layers k = -2..2 (centre c = H/2 + (k - 0.5) * D), each a T-O-T sheet ----
+    this.layers = [];
+    this.fe = [];
+    for (k = -2; k <= 2; k++) {
+      var L = { k: k, atoms: [] };
+      for (x = 6; x < EDGE; x += 26) {
+        L.atoms.push({ t: "si", x: x, dy: -21 }); L.atoms.push({ t: "si", x: x + 13, dy: 21 });
+        L.atoms.push({ t: "o", x: x - 6, dy: -HALF }); L.atoms.push({ t: "o", x: x + 7, dy: -HALF });
+        L.atoms.push({ t: "o", x: x + 7, dy: HALF }); L.atoms.push({ t: "o", x: x + 20, dy: HALF });
+        L.atoms.push({ t: "o", x: x, dy: -10 }); L.atoms.push({ t: "o", x: x + 13, dy: 10 });
+        var fe = { t: "fe", x: x + 6.5, dy: 0, flip: Infinity, k: k };
+        L.atoms.push(fe);
+        this.fe.push(fe);
+      }
+      L.atoms.forEach(function (a) { a.ph = r() * 6.28; });
+      this.layers.push(L);
+    }
+    // 25 % of Fe reduced, at staggered times
+    var order = this.fe.slice().sort(function () { return r() - 0.5; });
+    var nflip = Math.round(0.25 * order.length);
+    for (i = 0; i < nflip; i++) order[i].flip = T_RED0 + 0.3 + (T_RED1 - T_RED0 - 2.2) * (i / nflip) + 0.3 * r();
+    this.nflipTotal = nflip;
+    this.flipLeft = nflip;
+    // ---- particles: 4 interlayers il = -2..1 (between layer il and il+1) ----
+    this.p = [];
+    for (var il = -2; il <= 1; il++) {
+      for (i = 0; i < 7; i++) this.add("co2", il, 20 + r() * (EDGE - 50), i < 4 ? T_RED0 + 1.0 + r() * 3.5 : Infinity);
+      for (i = 0; i < 3; i++) this.add("na", il, 20 + r() * (EDGE - 50));
+      for (i = 0; i < 4; i++) this.add("h2o", il, 20 + r() * (EDGE - 50));
+    }
+    for (i = 0; i < 20; i++) {
+      var q = this.add("co2", null, EDGE + 20 + r() * (W - EDGE - 30));
+      q.y = 10 + r() * (H - 20); q.a = r() * 6.28;
+    }
+    this.fade = 0;
+  };
+
+  Anim.prototype.add = function (kind, il, x, exitAt) {
+    var r = this.r;
+    var q = { kind: kind, il: il, x: x, y: 0, vx: gauss(r) * 20, vy: gauss(r) * 20,
+              a: (r() - 0.5) * 0.4, va: 0, alpha: 1, exitAt: exitAt === undefined ? Infinity : exitAt,
+              u: r() };
+    if (il !== null) { var b = this.band(il, D_OPEN); q.y = b[0] + q.u * (b[1] - b[0]); }
+    this.p.push(q);
+    return q;
+  };
+
+  Anim.prototype.D = function () {
+    return D_OPEN + (D_CLOSED - D_OPEN) * ease((this.t - T_RED0 - 0.6) / (T_RED1 - T_RED0 - 0.6));
+  };
+  Anim.prototype.cy = function (k, D) { return H / 2 + (k - 0.5) * D; };
+  Anim.prototype.band = function (il, D) {          // allowed y range for particle centres
+    return [this.cy(il, D) + HALF + 13, this.cy(il + 1, D) - HALF - 13];
+  };
+
+  Anim.prototype.step = function (dt) {
+    var r = this.r, D = this.D(), i, j, q;
+    this.t += dt;
+    // Fe flips -> spawn a charge-balancing Na+ next to the reduced site
+    var self = this;
+    this.fe.forEach(function (fe) {
+      if (fe.flip <= self.t && !fe.done) {
+        fe.done = true;
+        self.flipLeft--;
+        var il = fe.k === 2 ? 1 : (fe.k === -2 ? -2 : (r() < 0.5 ? fe.k - 1 : fe.k));
+        var n = self.add("na", il, Math.min(EDGE - 25, Math.max(15, fe.x + gauss(r) * 8)));
+        var b = self.band(il, D);
+        n.y = il === fe.k ? b[0] + 2 : b[1] - 2;
+        n.alpha = 0;
+      }
+    });
+    var damp = Math.exp(-2.2 * dt), kick = 46 * Math.sqrt(dt);
+    for (i = 0; i < this.p.length; i++) {
+      q = this.p[i];
+      q.vx = q.vx * damp + gauss(r) * kick;
+      q.vy = q.vy * damp + gauss(r) * kick;
+      if (q.alpha < 1) q.alpha = Math.min(1, q.alpha + dt * 1.5);
+      if (q.kind === "co2") {
+        if (q.il === null) { q.va = q.va * damp + gauss(r) * 1.6 * Math.sqrt(dt); }
+        else { q.va = q.va * damp + gauss(r) * 0.9 * Math.sqrt(dt) - 3.0 * Math.sin(2 * q.a) * dt; }
+        q.a += q.va * dt;
+      }
+      if (q.il !== null && this.t >= q.exitAt) { q.vx += 380 * dt; q.vy *= 0.9; }   // pushed out towards the pore
+    }
+    // soft repulsion inside each interlayer
+    for (i = 0; i < this.p.length; i++) {
+      for (j = i + 1; j < this.p.length; j++) {
+        var a = this.p[i], b2 = this.p[j];
+        if (a.il !== b2.il || a.il === null) continue;
+        if (self.t >= a.exitAt || self.t >= b2.exitAt) continue;   // leaving molecules slip past
+        var dx = b2.x - a.x, dy = b2.y - a.y, d2 = dx * dx + dy * dy;
+        var R = (a.kind === "co2" ? 15 : 10) + (b2.kind === "co2" ? 15 : 10);
+        if (d2 < R * R && d2 > 0.01) {
+          var d = Math.sqrt(d2), f = (R - d) / d * 30 * dt;
+          a.vx -= dx * f; a.vy -= dy * f * 0.5; b2.vx += dx * f; b2.vy += dy * f * 0.5;
+        }
+      }
+    }
+    for (i = 0; i < this.p.length; i++) {
+      q = this.p[i];
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      if (q.il !== null) {
+        var bb = this.band(q.il, D);
+        if (q.y < bb[0]) { q.y = bb[0]; q.vy = Math.abs(q.vy) * 0.5; }
+        if (q.y > bb[1]) { q.y = bb[1]; q.vy = -Math.abs(q.vy) * 0.5; }
+        if (q.x < 8) { q.x = 8; q.vx = Math.abs(q.vx); }
+        var leaving = this.t >= q.exitAt;
+        if (!leaving && q.x > EDGE - 14) { q.x = EDGE - 14; q.vx = -Math.abs(q.vx); }
+        if (leaving && q.x > EDGE + 14) { q.il = null; q.vx *= 0.5; }
+      } else {
+        if (q.x < EDGE + 12) { q.x = EDGE + 12; q.vx = Math.abs(q.vx); }
+        if (q.x > W - 10) { q.x = W - 10; q.vx = -Math.abs(q.vx); }
+        if (q.y < -10) q.y += H + 20;
+        if (q.y > H + 10) q.y -= H + 20;
+      }
+    }
+    if (this.t >= LOOP) { this.init(); this.looped = true; }
+  };
+
+  Anim.prototype.resize = function () {
+    var cssW = this.cv.clientWidth || W;
+    this.css = cssW / W;
+    this.S = this.css * (window.devicePixelRatio || 1);
+    this.cv.width = Math.round(W * this.S);
+    this.cv.height = Math.round(H * this.S);
+    this.sprites = {};
+    var probe = document.createElement("i"), root = this.root;
+    probe.style.display = "none"; root.appendChild(probe);
+    var col = function (v, fb) { probe.style.color = fb; probe.style.color = "var(" + v + ")"; return getComputedStyle(probe).color || fb; };
+    this.bg = col("--panel", "#f4f6f9");
+    this.pore = col("--pore", "#eaf4f7");
+    this.ink = col("--muted", "#5b6573");
+    root.removeChild(probe);
+  };
+
+  Anim.prototype.sprite = function (col, rad) {
+    var key = col + rad, s = this.sprites[key];
+    if (s) return s;
+    var px = Math.ceil(2 * rad * this.S) + 2;
+    s = document.createElement("canvas"); s.width = s.height = px;
+    var g = s.getContext("2d"), c = px / 2, R = rad * this.S;
+    var grd = g.createRadialGradient(c - R * 0.35, c - R * 0.4, R * 0.1, c, c, R);
+    grd.addColorStop(0, "#ffffff");
+    grd.addColorStop(0.25, col);
+    grd.addColorStop(1, shade(col, col === C.h ? 0.55 : 0.45));
+    g.fillStyle = grd; g.beginPath(); g.arc(c, c, R, 0, 6.2832); g.fill();
+    this.sprites[key] = s;
+    return s;
+  };
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) * f | 0, g = (n >> 8 & 255) * f | 0, b = (n & 255) * f | 0;
+    return "rgb(" + r + "," + g + "," + b + ")";
+  }
+  Anim.prototype.ball = function (col, rad, x, y) {
+    this.ctx.drawImage(this.sprite(col, rad), x - rad, y - rad, 2 * rad, 2 * rad);
+  };
+
+  Anim.prototype.draw = function () {
+    var ctx = this.ctx, D = this.D(), t = this.t, self = this, i;
+    ctx.setTransform(this.S, 0, 0, this.S, 0, 0);
+    ctx.fillStyle = this.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = this.pore; ctx.fillRect(EDGE, 0, W - EDGE, H);
+    // bonds of the sheets (thin lines) then atoms
+    this.layers.forEach(function (L) {
+      var c = self.cy(L.k, D);
+      ctx.strokeStyle = "rgba(140,140,140,0.35)"; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, c - 21); ctx.lineTo(EDGE - 4, c - 21);
+      ctx.moveTo(0, c + 21); ctx.lineTo(EDGE - 4, c + 21);
+      ctx.moveTo(0, c); ctx.lineTo(EDGE - 4, c);
+      ctx.stroke();
+      L.atoms.forEach(function (a) {
+        var jx = 0.7 * Math.sin(t * 7 + a.ph), jy = 0.7 * Math.cos(t * 6 + a.ph * 1.3);
+        var x = a.x + jx, y = c + a.dy + jy;
+        if (a.t === "si") self.ball(C.si, 7.5, x, y);
+        else if (a.t === "o") self.ball(C.o, 5.8, x, y);
+        else {
+          var red = a.flip <= t;
+          self.ball(red ? C.fe2 : C.fe3, 8, x, y);
+          var age = t - a.flip;
+          if (age >= 0 && age < 0.8) {
+            ctx.strokeStyle = "rgba(123,63,163," + (1 - age / 0.8).toFixed(3) + ")";
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(x, y, 9 + age * 22, 0, 6.2832); ctx.stroke();
+          }
+        }
+      });
+    });
+    // molecules
+    this.p.forEach(function (q) {
+      ctx.globalAlpha = q.alpha;
+      if (q.kind === "co2") {
+        var ca = Math.cos(q.a) * 11, sa = Math.sin(q.a) * 11;
+        self.ball(C.o, 5.6, q.x - ca, q.y - sa);
+        self.ball(C.c, 5.4, q.x, q.y);
+        self.ball(C.o, 5.6, q.x + ca, q.y + sa);
+      } else if (q.kind === "na") {
+        self.ball(C.na, 6.6, q.x, q.y);
+      } else {
+        var h = 0.9 + q.u;
+        self.ball(C.h, 3.4, q.x + 7 * Math.cos(h), q.y - 7 * Math.sin(h));
+        self.ball(C.h, 3.4, q.x - 7 * Math.cos(h + 0.3), q.y - 7 * Math.sin(h + 0.3));
+        self.ball(C.o, 5.8, q.x, q.y);
+      }
+    });
+    ctx.globalAlpha = 1;
+    // d001 marker between layers 0 and 1 (the middle interlayer)
+    var y0 = this.cy(0, D), y1 = this.cy(1, D), ax = 26, fs = Math.min(22, 12.5 / this.css);
+    ctx.strokeStyle = this.ink; ctx.fillStyle = this.ink; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(ax, y0); ctx.lineTo(ax, y1); ctx.stroke();
+    [[y0, 1], [y1, -1]].forEach(function (e) {
+      ctx.beginPath(); ctx.moveTo(ax, e[0]); ctx.lineTo(ax - 4, e[0] + 7 * e[1]);
+      ctx.lineTo(ax + 4, e[0] + 7 * e[1]); ctx.closePath(); ctx.fill();
+    });
+    ctx.font = "600 " + fs.toFixed(1) + "px system-ui, sans-serif";
+    ctx.textBaseline = "middle";
+    var label = function (txt, x, y, align) {
+      ctx.textAlign = align;
+      var w = ctx.measureText(txt).width, x0 = align === "center" ? x - w / 2 : x;
+      ctx.fillStyle = self.bg; ctx.globalAlpha = 0.9;
+      ctx.fillRect(x0 - 4, y - fs * 0.65, w + 8, fs * 1.3);
+      ctx.globalAlpha = 1; ctx.fillStyle = self.ink;
+      ctx.fillText(txt, x, y);
+      ctx.textAlign = "left";
+    };
+    label("d₀₀₁", ax + 7, (y0 + y1) / 2, "left");
+    label("CO₂-filled pore", (EDGE + W) / 2, fs * 0.9, "center");
+    // loop fade
+    var fade = t > T_FADE ? (t - T_FADE) / (LOOP - T_FADE) : (this.looped && t < 0.4 ? 1 - t / 0.4 : 0);
+    if (fade > 0) { ctx.globalAlpha = Math.min(1, fade); ctx.fillStyle = this.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    // readouts
+    var nc = 0, nn = 0;
+    this.p.forEach(function (q) {
+      if (q.il !== null && q.il >= -1 && q.il <= 0) { if (q.kind === "co2") nc++; else if (q.kind === "na") nn++; }
+    });
+    this.out.co2.textContent = nc;
+    this.out.na.textContent = nn;
+    this.out.fe.textContent = Math.round(25 * (this.nflipTotal - this.flipLeft) / this.nflipTotal) + " %";
+    var ph = t < T_RED0 ? "Oxidised clay (all Fe³⁺): the interlayers stay open and hold CO₂ alongside a little water and Na⁺."
+           : t < T_RED1 ? "Structural Fe³⁺ is reduced to Fe²⁺. Each reduced site adds negative layer charge, and an extra Na⁺ moves in to balance it."
+           : "Reduced clay: the extra cations pull the layers together, the interlayer narrows, and CO₂ is pushed out into the pore.";
+    if (this.out.phase.textContent !== ph) this.out.phase.textContent = ph;
+  };
+
+  Anim.prototype.kick = function () {
+    var run = this.visible && !this.userPaused && !document.hidden;
+    if (run && !this.raf) {
+      var self = this;
+      this.last = null;
+      var loop = function (ts) {
+        if (!(self.visible && !self.userPaused && !document.hidden)) { self.raf = 0; return; }
+        if (self.last !== null) self.step(Math.min(0.05, (ts - self.last) / 1000));
+        self.last = ts;
+        self.draw();
+        self.raf = requestAnimationFrame(loop);
+      };
+      this.raf = requestAnimationFrame(loop);
+    }
+  };
+
+  function start() {
+    Array.prototype.forEach.call(document.querySelectorAll(".clayco2"), function (el) {
+      if (!el.__clayco2) el.__clayco2 = new Anim(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
 </script>
