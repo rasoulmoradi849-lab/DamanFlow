@@ -36,8 +36,9 @@ DESC = {
  "co2": "Molecular-dynamics and Monte Carlo simulation of CO₂ capture from flue gas in porous sorbents such as metal–organic frameworks and zeolites, with animated illustrations of selectivity, water competition, diffusion and regeneration, from ψ*lab Program 3.",
  "subsurface": "Program 3 of ψ*lab: multiphase flow in porous and fractured rock from the pore to the reservoir, for CO₂ storage, hydrogen storage, geothermal energy and enhanced oil recovery, with an animated illustration of CO₂ trapping in a pore network.",
  "olivine": "Molecular-dynamics movies of water at forsterite and fayalite olivine (010) surfaces, bare and hydroxylated, from ψ*lab Program 3 on reservoirs and subsurface energy.",
+ "geo": "Subsurface projects of ψ*lab Program 3 with animated illustrations: CO₂ storage in saline aquifers, underground hydrogen storage, geothermal heat from fractured rock and contaminant plumes in aquifers, modelled with reservoir simulation, fracture networks, percolation theory and ML surrogates.",
 }
-pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html"}
+pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html", "geo": "subsurface.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
 import shutil
@@ -91,7 +92,7 @@ for key, out in pages.items():
            f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
            f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
     # internal links use clean URLs too, so no link points at an address that redirects
-    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
+    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
 (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "</urlset>\n")

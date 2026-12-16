@@ -1,0 +1,393 @@
+<!--TITLE Subsurface flow and storage | SaiStar research -->
+<!--SEARCH Research page of ψ*lab, the R&D division of SaiStar (Scientific AI in Science-Technology Advanced Research), under Program 3, porous media and the subsurface: four subsurface projects with animated illustrations. Geological CO₂ storage in saline aquifers (plume migration under a dipping caprock, residual and dissolution trapping), underground hydrogen storage in an anticline (seasonal injection and withdrawal, cushion gas, trapped gas), geothermal heat from fractured rock (well doublet, flow channelling in fractures, thermal breakthrough) and contaminant transport in a heterogeneous aquifer (plume channelling and breakthrough at a monitoring well), with the methods: reservoir and aquifer simulation, fracture-network models, percolation theory and physics-informed machine-learning surrogates. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:14px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mov{margin:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;scroll-margin-top:90px}
+.mov .frame{position:relative;aspect-ratio:16/9;background:#050b19}
+.mov canvas{display:block;width:100%;height:100%}
+.mov .pp{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,11,25,.6);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.mov .pp:hover{background:rgba(5,11,25,.85)}
+.mov .pp:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.mov .pp svg{width:14px;height:14px;fill:currentColor}
+.mov figcaption{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.mov figcaption b{font-size:17px}
+.mov figcaption span{color:var(--muted);font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.key li{display:flex;align-items:center;gap:7px}
+.key i{width:12px;height:12px;border-radius:50%;flex:none}
+.key i.ln{width:20px;height:4px;border-radius:2px}
+.disclaim{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{border:1px solid var(--rule);border-radius:20px;background:var(--card);padding:24px;display:flex;flex-direction:column;gap:12px}
+.proj .pid{font:600 13px 'Geist Mono',monospace;color:var(--gold);letter-spacing:.02em}
+.proj h3{font-size:21px}
+.proj dl{margin:0;display:grid;gap:10px}
+.proj dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px}
+.proj dt{font-size:14px;font-weight:600}
+.proj dd{margin:0;color:var(--muted);font-size:15px}
+.proj .more{margin-top:auto}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.related a.card{text-decoration:none;color:inherit}
+.related em{font-style:normal;color:var(--blue);font-weight:600;font-size:15px;margin-top:auto}
+@media(min-width:981px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.sysfacts{margin-top:8px}.cross,.related{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.movies,.projs,.cross,.related{grid-template-columns:1fr}.sysfacts div,.proj dl div{grid-template-columns:96px minmax(0,1fr)}.proj{padding:20px}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="porous-media.html">Program 3 · Porous media and the subsurface</a> › Subsurface flow and storage</div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Research projects</span>
+    <h1>Subsurface flow and storage</h1>
+    <p class="sub">The rock beneath our feet can hold CO₂ for millennia, store hydrogen from one season to the next, deliver geothermal heat and supply drinking water. Each use depends on how fluids, heat and dissolved substances move through rock that is layered, fractured and different from metre to metre. <span class="psi"><i>ψ</i><sup>*</sup>lab</span> builds fast, physics-informed models of that flow so operators and regulators can test many scenarios before they drill.</p>
+    <div class="ctas"><a class="btn grad" href="#animations">See the animations</a><a class="btn line" href="#projects">Project aspects</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Settings</dt><dd>Saline aquifers, depleted fields, salt and sandstone structures, fractured hot rock and freshwater aquifers</dd></div>
+    <div><dt>Physics</dt><dd>Buoyant multiphase flow, capillary trapping, heat transport and solute transport</dd></div>
+    <div><dt>Methods</dt><dd>Reservoir and aquifer simulation, fracture networks, percolation theory, ML surrogates</dd></div>
+    <div><dt>Outputs</dt><dd>Plume footprint, trapped fractions, recovery, thermal lifetime and arrival times, with uncertainty</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="animations"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustrations</span><h2>Four subsurface processes</h2></div><p>Each panel is a vertical cross-section through the ground, a few hundred metres to a few kilometres deep. Counters in the corner track what the project would quantify.</p></div>
+  <div class="movies">
+    <figure class="mov" id="co2-storage"><div class="frame"><canvas data-scene="plume" role="img" aria-label="Animation: CO2 is injected through a well into a saline aquifer, rises to the caprock, migrates up the dipping caprock into a structural trap, and is gradually immobilized as residual and dissolved CO2."></canvas></div><figcaption><b>CO₂ storage in a saline aquifer</b><span>CO₂ injected deep below the caprock rises because it is lighter than brine, spreads under the seal and creeps up-dip into a structural trap. Behind the moving plume, droplets are left stuck in the pores, and CO₂ dissolving into the brine makes it denser, so it sinks in fingers.</span>
+      <ul class="key"><li><i style="background:#f7b53a"></i>Mobile CO₂</li><li><i style="background:#d9622b"></i>Residually trapped</li><li><i style="background:#5aaeff"></i>Dissolved in brine</li><li><i class="ln" style="background:#6b7183"></i>Caprock and shale</li></ul>
+      <div class="tags"><span>Plume migration</span><span>Trapping</span></div></figcaption></figure>
+    <figure class="mov" id="hydrogen"><div class="frame"><canvas data-scene="h2" role="img" aria-label="Animation: hydrogen is injected into the crest of a dome-shaped reservoir in summer and withdrawn in winter; cushion gas stays in place and some hydrogen is trapped when water moves back in."></canvas></div><figcaption><b>Underground hydrogen storage</b><span>Surplus electricity is stored as hydrogen in a dome-shaped reservoir and withdrawn when it is needed. Cushion gas keeps the pressure up, and as brine moves back in during withdrawal, some hydrogen is cut off and cannot be recovered.</span>
+      <ul class="key"><li><i style="background:#eef4ff"></i>Working hydrogen</li><li><i style="background:#7f9cc4"></i>Cushion gas</li><li><i style="background:#b77be0"></i>Trapped hydrogen</li></ul>
+      <div class="tags"><span>Cycling</span><span>Recovery</span></div></figcaption></figure>
+    <figure class="mov" id="geothermal"><div class="frame"><canvas data-scene="geo" role="img" aria-label="Animation: cold water is pumped down one well, flows through fractures in hot rock, heats up and returns through a second well; the rock around the main fractures slowly cools and the produced temperature falls."></canvas></div><figcaption><b>Geothermal heat from fractured rock</b><span>A well pair circulates water through fractures in hot rock. Flow concentrates in a few wide fractures, which cool first, so the produced water gets colder long before the rest of the rock is used. Predicting that breakthrough sets well spacing and plant lifetime.</span>
+      <ul class="key"><li><i style="background:linear-gradient(90deg,#2a6fd6,#f7b53a,#e2452f)"></i>Rock temperature, cold to hot</li><li><i class="ln" style="background:#cfd6e4"></i>Fractures</li></ul>
+      <div class="tags"><span>Fracture flow</span><span>Thermal breakthrough</span></div></figcaption></figure>
+    <figure class="mov" id="aquifer"><div class="frame"><canvas data-scene="aquifer" role="img" aria-label="Animation: a contaminant leaks from a surface source into an aquifer and is carried by groundwater through channels of permeable sand; a curve shows when it reaches a monitoring well."></canvas></div><figcaption><b>Contaminant plume in an aquifer</b><span>A leak at the surface seeps down to the water table and is carried by groundwater. Permeable sand channels carry it far ahead of the average flow, so it reaches the monitoring well early and in bursts, as the breakthrough curve shows.</span>
+      <ul class="key"><li><i style="background:#ff4f8b"></i>Contaminant</li><li><i style="background:#3d78a8"></i>Permeable sand</li><li><i style="background:#1a2c44"></i>Silt and clay</li></ul>
+      <div class="tags"><span>Groundwater</span><span>Breakthrough</span></div></figcaption></figure>
+  </div>
+  <p class="disclaim">These are schematic animations computed in your browser to show the processes the project models resolve. They are not output from the project's simulations, and depths and rates are not to scale.</p>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Project aspects</span><h2>What each project answers</h2></div><p>The four projects share one modelling platform: the same heterogeneity models, multiphase and transport physics, and machine-learning surrogates.</p></div>
+  <div class="projs">
+    <article class="proj"><span class="pid">Project 3.1</span><h3>Geological CO₂ storage</h3><dl>
+      <div><dt>Question</dt><dd>How much CO₂ a site can hold, how far the plume travels and how quickly it becomes immobile.</dd></div>
+      <div><dt>We model</dt><dd>Buoyant plume migration under dipping and faulted caprock, residual and dissolution trapping, pressure build-up and leakage pathways.</dd></div>
+      <div><dt>Deliverable</dt><dd>A site-screening surrogate that returns plume footprint and trapped fractions in seconds, with uncertainty ranges.</dd></div>
+    </dl><div class="tags"><span>DOE FECM</span><span>NETL</span><span>NSF</span></div><a class="more" href="#co2-storage">See the animation</a></article>
+    <article class="proj"><span class="pid">Project 3.2</span><h3>Underground hydrogen storage</h3><dl>
+      <div><dt>Question</dt><dd>How much injected hydrogen comes back each cycle, and how much cushion gas a site needs.</dd></div>
+      <div><dt>We model</dt><dd>Cyclic injection and withdrawal, gas trapping as brine re-invades, mixing with cushion gas and hydrogen–brine–rock interactions.</dd></div>
+      <div><dt>Deliverable</dt><dd>A cycle-efficiency and cushion-gas design tool for storage developers and utilities.</dd></div>
+    </dl><div class="tags"><span>DOE HFTO</span><span>DOE FECM</span></div><a class="more" href="#hydrogen">See the animation</a></article>
+    <article class="proj"><span class="pid">Project 3.3</span><h3>Geothermal energy from fractured rock</h3><dl>
+      <div><dt>Question</dt><dd>How long a well pair delivers hot water before the cold front arrives, and where to place the wells.</dd></div>
+      <div><dt>We model</dt><dd>Flow channelling in fracture networks, heat exchange between rock and fluid, and thermal breakthrough in enhanced geothermal systems.</dd></div>
+      <div><dt>Deliverable</dt><dd>Well-spacing and lifetime forecasts that update as monitoring data arrive.</dd></div>
+    </dl><div class="tags"><span>DOE GTO</span><span>NSF</span></div><a class="more" href="#geothermal">See the animation</a></article>
+    <article class="proj"><span class="pid">Project 3.4 · with Program 4</span><h3>Groundwater contamination</h3><dl>
+      <div><dt>Question</dt><dd>When, and at what concentration, a contaminant plume such as PFAS reaches a supply or monitoring well.</dd></div>
+      <div><dt>We model</dt><dd>Transport through heterogeneous aquifers, preferential channels, sorption and dispersion, and remediation scenarios.</dd></div>
+      <div><dt>Deliverable</dt><dd>Plume-forecasting surrogates with breakthrough curves and uncertainty for consultants and site owners.</dd></div>
+    </dl><div class="tags"><span>EPA</span><span>DoD SERDP</span><span>NSF</span></div><a class="more" href="#aquifer">See the animation</a></article>
+  </div>
+  <div class="cross">
+    <article class="card"><div class="ico">φ</div><h3>Heterogeneity</h3><p>Percolation theory and geostatistics describe rock whose properties change at every scale, the main reason simple models mispredict plumes and breakthrough.</p></article>
+    <article class="card"><div class="ico">σ</div><h3>Uncertainty</h3><p>Every forecast comes with a range, from many fast surrogate runs over the plausible geology instead of a single best guess.</p></article>
+    <article class="card"><div class="ico">↺</div><h3>Monitoring data</h3><p>Pressure, temperature and concentration data are used to update the models during operation, so forecasts improve over time.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Methods</span><h2>From site data to decisions</h2></div><p>High-fidelity simulation is run where it adds the most information; machine learning makes it fast enough to explore every scenario.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Characterize</h3><p>Well logs, cores and rock images become heterogeneity and fracture-network models, with pore-scale properties from Program 3.</p></div>
+    <div class="step"><h3>Simulate</h3><p>Reservoir, aquifer and fracture-flow simulations of multiphase flow, heat and solute transport supply training cases.</p></div>
+    <div class="step"><h3>Learn</h3><p>Physics-informed surrogates are trained with active learning, adding simulations only where the model is uncertain.</p></div>
+    <div class="step"><h3>Decide</h3><p>Sites are screened and operations designed over thousands of scenarios, each result with its uncertainty.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Related research</span><h2>More from Program 3</h2></div><p>The same physics at smaller scales: pores, mineral surfaces and porous sorbents.</p></div>
+  <div class="related">
+    <a class="card" href="porous-media.html"><div class="ico">φ</div><h3>Porous media and the subsurface</h3><p>Program overview, with CO₂ injection and trapping animated in a pore network.</p><em>Program overview →</em></a>
+    <a class="card" href="olivine-water.html"><div class="ico">MD</div><h3>Water at olivine surfaces</h3><p>Molecular-dynamics movies of the first step of mineral carbonation.</p><em>Watch the simulations →</em></a>
+    <a class="card" href="co2-capture.html"><div class="ico">CO₂</div><h3>CO₂ capture by molecular dynamics</h3><p>CO₂ in porous sorbents and in clay interlayers, animated.</p><em>See the animations →</em></a>
+  </div>
+  <p class="note">Planning a storage, geothermal or groundwater project? <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(() => {
+  const W = 640, H = 360;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  function layer(c, top, bot, col, R, speck) {      // fill between two depth functions, with sand speckle
+    c.fillStyle = col; c.beginPath(); c.moveTo(0, top(0));
+    for (let x = 0; x <= W; x += 8) c.lineTo(x, top(x));
+    for (let x = W; x >= 0; x -= 8) c.lineTo(x, bot(x));
+    c.closePath(); c.fill();
+    if (speck) { c.fillStyle = speck; for (let i = 0; i < 1400; i++) { const x = R() * W, y = top(x) + R() * (bot(x) - top(x)); c.fillRect(x, y, 1.3, 1.3); } }
+  }
+  function strata(c, top, bot, col) { c.strokeStyle = col; c.lineWidth = 1; for (let k = 1; k < 4; k++) { c.beginPath(); for (let x = 0; x <= W; x += 8) { const y = top(x) + (bot(x) - top(x)) * k / 4; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } }
+  function ground(c) { c.fillStyle = '#0a1427'; c.fillRect(0, 0, W, 26); c.fillStyle = '#2f4a2c'; c.fillRect(0, 24, W, 4); }
+  function well(c, x, y0, y1, perf) {
+    c.strokeStyle = '#cfd6e4'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+    c.fillStyle = '#cfd6e4'; c.fillRect(x - 6, y0 - 8, 12, 8);
+    if (perf) { c.lineWidth = 1.5; c.strokeStyle = '#f7b53a'; for (let y = perf[0]; y <= perf[1]; y += 5) { c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x + 6, y); c.stroke(); } }
+  }
+  function background(paint) { const o = document.createElement('canvas'); o.width = W * 2; o.height = H * 2; const c = o.getContext('2d'); c.scale(2, 2); paint(c); return o; }
+
+  // 1. CO2 plume in a saline aquifer with a dipping caprock and a structural trap at the left
+  function plume() {
+    const R = rng(11), CY = 1700, INJ = 640, WX = 440;
+    const cap = x => x < 110 ? 132 + (110 - x) * .55 : 132 + (x - 110) * .085;
+    const base = x => 300 + x * .02;
+    const lenses = [[280, 395, 232], [470, 590, 210], [150, 250, 255]];
+    const bg = background(c => {
+      ground(c);
+      layer(c, () => 28, x => cap(x) - 30, '#1b2438', R, 'rgba(255,255,255,.05)'); strata(c, () => 28, x => cap(x) - 30, 'rgba(255,255,255,.06)');
+      layer(c, x => cap(x) - 30, cap, '#4b5163', R); strata(c, x => cap(x) - 30, cap, 'rgba(0,0,0,.25)');
+      layer(c, cap, base, '#17324f', R, 'rgba(160,200,255,.14)');
+      layer(c, base, () => H, '#3b4150', R); strata(c, base, () => H, 'rgba(0,0,0,.25)');
+      c.fillStyle = '#5a6074'; for (const [a, b, y] of lenses) { c.beginPath(); c.roundRect(a, y - 4, b - a, 8, 4); c.fill(); }
+      well(c, WX, 26, 292, [262, 290]);
+    });
+    let P = [], t = 0;
+    function step() {
+      const k = t % CY; if (!k) P = [];
+      const inj = k < INJ; t++;
+      if (inj) P.push({ x: WX + gauss() * 2, y: 262 + R() * 28, s: 0 });
+      for (const p of P) {
+        if (p.s === 0) {
+          const c = cap(p.x), slope = (cap(p.x + 2) - cap(p.x - 2)) / 4;
+          let vx = .35 * gauss(), vy = -1.1 + .35 * gauss();
+          if (inj) { const dx = p.x - WX; vx += Math.sign(dx) * .9 * Math.exp(-Math.abs(dx) / 90); }
+          if (p.y < c + 16) vx -= slope * 9;
+          p.x = clamp(p.x + vx, 4, W - 4); p.y += vy;
+          for (const [a, b, y] of lenses) if (p.x > a && p.x < b && p.y < y + 6 && p.y > y - 6) { p.y = y + 6; p.x += Math.sign(p.x - (a + b) / 2) * 1.2; }
+          const c2 = cap(p.x); if (p.y < c2 + 3) p.y = c2 + 3 + Math.abs(gauss()) * 9;
+          if (!inj && p.y > c2 + 22 && Math.random() < .012) p.s = 1;
+          else if (p.y < c2 + 16 && Math.abs(slope) > .02 && Math.random() < .0012) p.s = 1;
+          else if (p.y < c2 + 16 && Math.random() < (inj ? .0003 : .0014)) { p.s = 2; p.y += 10; }
+        } else if (p.s === 2) {
+          const fx = Math.round(p.x / 34) * 34 + 8;
+          p.x += (fx - p.x) * .02 + .15 * gauss(); p.y = Math.min(p.y + .32 + .1 * gauss(), base(p.x) - 4);
+        }
+      }
+    }
+    function draw(c, hud) {
+      c.drawImage(bg, 0, 0, W, H);
+      for (const p of P) dot(c, p.x, p.y, p.s ? 2.1 : 2.6, p.s === 0 ? '#f7b53a' : p.s === 1 ? '#d9622b' : '#5aaeff');
+      const k = t % CY, n = [0, 0, 0]; for (const p of P) n[p.s]++;
+      hud([k < INJ ? 'Injection: CO₂ rises to the caprock' : 'After injection: plume migrates up-dip'], [`Mobile ${n[0]}`, `Trapped ${n[1]}`, `Dissolved ${n[2]}`]);
+    }
+    return { step, draw, warm: 260 };
+  }
+
+  // 2. Underground hydrogen storage in an anticline, seasonal cycling
+  function h2() {
+    const R = rng(5), TOP = 128, A = .0011, CX = 320, CY = 1100, N0 = 150;
+    const cap = x => TOP + A * (x - CX) ** 2, base = x => cap(x) + 150;
+    const bg = background(c => {
+      ground(c);
+      layer(c, () => 28, x => cap(x) - 34, '#1b2438', R, 'rgba(255,255,255,.05)'); strata(c, () => 28, x => cap(x) - 34, 'rgba(255,255,255,.06)');
+      layer(c, x => cap(x) - 34, cap, '#4b5163', R); strata(c, x => cap(x) - 34, cap, 'rgba(0,0,0,.25)');
+      layer(c, cap, base, '#17324f', R, 'rgba(160,200,255,.14)');
+      layer(c, base, () => H, '#3b4150', R);
+      well(c, CX, 26, TOP + 14, [TOP + 4, TOP + 14]);
+    });
+    let P, t = 0, cyc = 0, injected = 0, recovered = 0;
+    const depth = () => 6 + .14 * P.filter(p => p.s !== 'out' && p.s !== 'tr').length;
+    function target(p, D) { const ty = TOP + Math.max(3, D - R() * 10), w = Math.sqrt((ty - TOP) / A) * .92; p.tx = CX + (2 * R() - 1) * w; p.ty = Math.max(ty, cap(p.tx) + 3); }
+    function reset() { P = []; injected = recovered = 0; for (let i = 0; i < N0; i++) { const p = { s: 'cu' }; target(p, 6 + .14 * i); p.x = p.tx; p.y = p.ty; P.push(p); } }
+    reset();
+    function step() {
+      const k = t % CY; if (!k && t) { cyc++; if (cyc % 3 === 0) reset(); }
+      t++;
+      const ph = k < 440 ? 'in' : k < 520 ? 'hold' : k < 980 ? 'out' : 'hold';
+      if (ph === 'in') { const p = { s: 'st', x: CX, y: TOP + 10 }; target(p, depth()); P.push(p); injected++; }
+      if (ph === 'out' && k % 3) {
+        let best = null; for (let i = 0; i < 6; i++) { const q = P[R() * P.length | 0]; if (q.s === 'st' && (!best || q.y < best.y)) best = q; }
+        if (best) { best.s = 'out'; best.tx = CX; best.ty = TOP + 8; }
+        const D = depth();
+        for (const p of P) if (p.s === 'st' && p.ty > TOP + D + 6) { if (Math.random() < .25) p.s = 'tr'; else { p.s = 'out'; p.tx = CX; p.ty = TOP + 8; } }
+      }
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i];
+        if (p.s === 'up') { p.y -= 3; if (p.y < 24) { P.splice(i, 1); recovered++; } continue; }
+        const f = p.s === 'out' ? .05 : .03;
+        p.x += (p.tx - p.x) * f + gauss() * .25; p.y += (p.ty - p.y) * f + gauss() * .25;
+        if (p.s === 'out' && Math.abs(p.x - CX) < 4 && Math.abs(p.y - p.ty) < 4) { p.s = 'up'; p.x = CX; }
+      }
+    }
+    function draw(c, hud) {
+      c.drawImage(bg, 0, 0, W, H);
+      const D = depth();
+      c.strokeStyle = 'rgba(160,200,255,.45)'; c.setLineDash([4, 5]); c.lineWidth = 1.2;
+      const w = Math.sqrt(Math.max(D, 0) / A); c.beginPath(); c.moveTo(CX - w, TOP + D); c.lineTo(CX + w, TOP + D); c.stroke(); c.setLineDash([]);
+      for (const p of P) dot(c, p.x, p.y, 2.4, p.s === 'cu' ? '#7f9cc4' : p.s === 'tr' ? '#b77be0' : '#eef4ff');
+      const k = t % CY, lab = k < 440 ? 'Summer: surplus power stored as H₂' : k < 520 ? 'Shut-in' : k < 980 ? 'Winter: H₂ withdrawn' : 'Shut-in';
+      const tr = P.filter(p => p.s === 'tr').length;
+      hud([lab], [`Recovered ${injected ? Math.round(100 * recovered / injected) : 0}%`, `Trapped ${tr}`]);
+    }
+    return { step, draw, warm: 0 };
+  }
+
+  // 3. Geothermal doublet in fractured hot rock
+  function geo() {
+    const R = rng(23), GX = 64, GY = 36, CY = 3000, IX = 165, PX = 475, ZB = 250;
+    const T0 = y => clamp(.12 + .95 * (y - 30) / 250, .05, 1);
+    const paths = [];
+    for (let i = 0; i < 9; i++) {
+      const pts = [[IX, ZB - 10 + R() * 30]]; let y = pts[0][1];
+      for (let j = 1; j < 7; j++) { y = clamp(y + (R() - .5) * 60, 200, 330); pts.push([IX + (PX - IX) * j / 7 + (R() - .5) * 18, y]); }
+      pts.push([PX, ZB - 10 + R() * 30]);
+      const segs = []; let L = 0; for (let j = 1; j < pts.length; j++) { const l = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); segs.push(l); L += l; }
+      paths.push({ pts, segs, L, ap: i < 2 ? 3 : 1 + R() * 1.2, w: i < 2 ? 5 : 1 });
+    }
+    const extra = Array.from({ length: 26 }, () => { const x = 60 + R() * 520, y = 190 + R() * 150, a = R() * 3.14, l = 20 + R() * 50; return [x, y, x + Math.cos(a) * l, y + Math.sin(a) * l]; });
+    const wsum = paths.reduce((s, p) => s + p.w, 0);
+    const T = new Float32Array(GX * GY), img = document.createElement('canvas'); img.width = GX; img.height = GY;
+    const ic = img.getContext('2d'), id = ic.createImageData(GX, GY);
+    let P = [], t = 0, prodT = 1;
+    function reset() { for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) T[j * GX + i] = T0(j * 10 + 5); P = []; prodT = 1; }
+    reset();
+    const at = (p, s) => { let d = s * p.L; for (let j = 0; j < p.segs.length; j++) { if (d <= p.segs[j]) { const f = d / p.segs[j], a = p.pts[j], b = p.pts[j + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } d -= p.segs[j]; } return p.pts[p.pts.length - 1]; };
+    function step() {
+      if (t % CY === 0) reset();
+      t++;
+      if (t % 2) { let r = R() * wsum, k = 0; while ((r -= paths[k].w) > 0) k++; P.push({ ph: 0, x: IX, y: 30, tp: .08, path: paths[k], s: 0 }); }
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i];
+        if (p.ph === 0) { p.y += 3; const y0 = p.path.pts[0][1]; if (p.y >= y0) { p.y = y0; p.ph = 1; } continue; }
+        if (p.ph === 1) {
+          p.s += 1.6 * p.path.ap / p.path.L; if (p.s >= 1) { p.ph = 2; p.x = PX; prodT += (p.tp - prodT) * .03; continue; }
+          [p.x, p.y] = at(p.path, p.s);
+          const c = clamp(p.y / 10 | 0, 0, GY - 1) * GX + clamp(p.x / 10 | 0, 0, GX - 1), d = (T[c] - p.tp) * .07;
+          p.tp += d; T[c] -= d * .15; continue;
+        }
+        p.y -= 3; if (p.y < 26) P.splice(i, 1);
+      }
+      if (t % 4 === 0) {
+        const N = T.slice();
+        for (let j = 1; j < GY - 1; j++) for (let i = 1; i < GX - 1; i++) { const c = j * GX + i; T[c] = N[c] + .08 * (N[c - 1] + N[c + 1] + N[c - GX] + N[c + GX] - 4 * N[c]) + (T0(j * 10 + 5) - N[c]) * .0006; }
+      }
+    }
+    const cmap = v => { v = clamp(v, 0, 1); const s = [[0, 42, 111, 214], [.45, 70, 80, 120], [.7, 247, 181, 58], [1, 226, 69, 47]]; let k = 1; while (v > s[k][0]) k++; const [a, b] = [s[k - 1], s[k]], f = (v - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(j => a[j + 1] + (b[j + 1] - a[j + 1]) * f); };
+    function draw(c, hud) {
+      for (let i = 0; i < GX * GY; i++) { const [r, g, b] = cmap(T[i]); id.data[i * 4] = r * .55; id.data[i * 4 + 1] = g * .55; id.data[i * 4 + 2] = b * .55; id.data[i * 4 + 3] = 255; }
+      ic.putImageData(id, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(img, 0, 0, W, H);
+      ground(c);
+      c.strokeStyle = 'rgba(207,214,228,.35)'; c.lineWidth = 1; for (const [a, b, x2, y2] of extra) { c.beginPath(); c.moveTo(a, b); c.lineTo(x2, y2); c.stroke(); }
+      for (const p of paths) { c.strokeStyle = 'rgba(207,214,228,.6)'; c.lineWidth = p.ap * .9; c.beginPath(); p.pts.forEach(([x, y], j) => j ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+      well(c, IX, 26, 282); well(c, PX, 26, 282);
+      c.fillStyle = '#26324a'; c.fillRect(IX + 30, 4, PX - IX - 60, 18); c.strokeStyle = '#cfd6e4'; c.lineWidth = 2; c.beginPath(); c.moveTo(IX, 12); c.lineTo(IX + 30, 12); c.moveTo(PX - 30, 12); c.lineTo(PX, 12); c.stroke();
+      for (const p of P) { const [r, g, b] = cmap(p.tp); dot(c, p.x, p.y, 2.3, `rgb(${r | 0},${g | 0},${b | 0})`); }
+      const yrs = (t % CY) / CY * 30 | 0;
+      hud([`Operating year ${yrs}`], [`Produced ${Math.round(40 + 160 * prodT)} °C`, 'Injected 40 °C'], [IX, PX]);
+    }
+    return { step, draw, warm: 120 };
+  }
+
+  // 4. Contaminant plume in a heterogeneous aquifer with a monitoring well
+  function aquifer() {
+    const R = rng(3), YT = 78, YB = 318, HA = YB - YT, U = .6, CY = 1500, SRC = 100, MW = 470;
+    const modes = Array.from({ length: 8 }, (_, i) => { const n = 2 + (i % 6); return { k: 2 * Math.PI / (260 + R() * 600), ph: R() * 7, n, a: (R() - .5) * 2 * .32 * U * HA / (n * Math.PI) }; });
+    const psi = (x, y) => { const e = (y - YT) / HA; let s = U * (y - YT); for (const m of modes) s += m.a * Math.sin(m.k * x + m.ph) * Math.sin(m.n * Math.PI * e) * (1 - Math.abs(2 * e - 1) ** 6); return s; };
+    const vel = (x, y) => [(psi(x, y + .5) - psi(x, y - .5)), -(psi(x + .5, y) - psi(x - .5, y))];
+    const bg = background(c => {
+      ground(c);
+      c.fillStyle = '#2b2a2f'; c.fillRect(0, 28, W, YT - 28);
+      c.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 500; i++) c.fillRect(R() * W, 28 + R() * (YT - 28), 1.3, 1.3);
+      for (let y = YT; y < YB; y += 4) for (let x = 0; x < W; x += 4) { const [vx, vy] = vel(x + 2, y + 2), s = clamp((Math.hypot(vx, vy) / U - .4) / 1.4, 0, 1); c.fillStyle = `rgb(${26 + 35 * s | 0},${44 + 76 * s | 0},${68 + 100 * s | 0})`; c.fillRect(x, y, 4, 4); }
+      c.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 1400; i++) c.fillRect(R() * W, YT + R() * HA, 1.3, 1.3);
+      c.fillStyle = '#3b4150'; c.fillRect(0, YB, W, H - YB);
+      c.strokeStyle = '#5aaeff'; c.lineWidth = 1.5; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(0, YT); c.lineTo(W, YT); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#5aaeff'; c.beginPath(); c.moveTo(W - 40, YT - 9); c.lineTo(W - 32, YT - 9); c.lineTo(W - 36, YT - 2); c.fill();
+      c.fillStyle = '#6b5a3a'; c.fillRect(SRC - 14, 12, 28, 14); c.fillStyle = '#ff4f8b'; c.fillRect(SRC - 10, 24, 20, 4);
+      c.strokeStyle = '#cfd6e4'; c.lineWidth = 3; c.beginPath(); c.moveTo(MW, 18); c.lineTo(MW, 300); c.stroke();
+      c.strokeStyle = '#f7b53a'; c.lineWidth = 1.5; for (let y = 120; y <= 296; y += 6) { c.beginPath(); c.moveTo(MW - 5, y); c.lineTo(MW + 5, y); c.stroke(); }
+    });
+    let P = [], t = 0, curve = new Float32Array(CY / 10), hits = 0;
+    function step() {
+      const k = t % CY; if (!k) { P = []; curve.fill(0); }
+      t++;
+      if (k < 520) P.push({ x: SRC + gauss() * 6, y: 28, d: YT + 12 + Math.random() * 130 });
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i];
+        if (p.d) { p.y += .9; p.x += gauss() * .25; if (p.y >= p.d) p.d = 0; continue; }
+        const [vx, vy] = vel(p.x, p.y);
+        p.x += vx + gauss() * .12; p.y = clamp(p.y + vy + gauss() * .06, YT + 2, YB - 2);
+        if (Math.abs(p.x - MW) < 1.2 * vx + 1) hits++;
+        if (p.x > W + 4) P.splice(i, 1);
+      }
+      if (k % 10 === 9) { curve[k / 10 | 0] = hits; hits = 0; }
+    }
+    function draw(c, hud) {
+      c.drawImage(bg, 0, 0, W, H);
+      c.globalCompositeOperation = 'lighter';
+      for (const p of P) dot(c, p.x, p.y, 2, 'rgba(255,79,139,.55)');
+      c.globalCompositeOperation = 'source-over';
+      const k = t % CY;
+      hud([k < 520 ? 'Leak active: contaminant enters the aquifer' : 'Source stopped: plume moves down-gradient'], ['Groundwater flow →']);
+      const bx = 382, by = 328, bw = 236, bh = 26; c.fillStyle = 'rgba(5,11,25,.75)'; c.fillRect(bx - 8, by - 6, bw + 16, bh + 12);
+      let mx = 4; for (const v of curve) mx = Math.max(mx, v);
+      c.strokeStyle = '#ff4f8b'; c.lineWidth = 1.5; c.beginPath();
+      for (let i = 0; i <= k / 10; i++) { const x = bx + bw * i / curve.length, y = by + bh - (bh - 10) * curve[i] / mx; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke(); c.fillStyle = '#a6b2c8'; c.font = '500 10px system-ui, sans-serif'; c.textBaseline = 'top'; c.fillText('Concentration at monitoring well', bx, by - 4);
+    }
+    return { step, draw, warm: 0 };
+  }
+
+  const SCENES = { plume, h2, geo, aquifer };
+  function mount(canvas) {
+    const S = SCENES[canvas.dataset.scene](), ctx = canvas.getContext('2d');
+    let cssW = W, playing = false, visible = false, raf = 0, last = 0, acc = 0;
+    function draw() {
+      const k = canvas.width / W; ctx.setTransform(k, 0, 0, k, 0, 0);
+      S.draw(ctx, (left, right) => {
+        const u = Math.max(1, 470 / cssW), Wu = W / u; ctx.save(); ctx.setTransform(k * u, 0, 0, k * u, 0, 0);
+        ctx.font = '600 14px system-ui, sans-serif'; ctx.textBaseline = 'top';
+        let y = 34; for (const s of left) { const w = ctx.measureText(s).width; ctx.fillStyle = 'rgba(5,11,25,.75)'; ctx.fillRect(10, y - 5, w + 20, 25); ctx.fillStyle = '#e9eef7'; ctx.fillText(s, 20, y); y += 30; }
+        y = 34; for (const s of right) { const w = ctx.measureText(s).width; ctx.fillStyle = 'rgba(5,11,25,.75)'; ctx.fillRect(Wu - w - 30, y - 5, w + 20, 25); ctx.fillStyle = '#e9eef7'; ctx.fillText(s, Wu - w - 20, y); y += 30; }
+        ctx.restore();
+      });
+    }
+    function frame(now) {
+      if (!playing || !visible) { raf = 0; return; }
+      acc += Math.min(now - (last || now), 100); last = now;
+      while (acc >= 1000 / 60) { S.step(); acc -= 1000 / 60; }
+      draw(); raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (playing && visible && !raf) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
+    function size() { const r = canvas.getBoundingClientRect(); cssW = r.width || W; const d = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(cssW * d); canvas.height = Math.round(cssW * d * H / W); draw(); }
+    for (let i = 0; i < (reduce ? 900 : S.warm); i++) S.step();
+    const btn = document.createElement('button'); btn.className = 'pp'; btn.type = 'button';
+    const set = p => { playing = p; btn.setAttribute('aria-label', p ? 'Pause animation' : 'Play animation'); btn.innerHTML = p ? '<svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>' : '<svg viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg>'; wake(); };
+    btn.onclick = () => set(!playing); canvas.parentNode.appendChild(btn);
+    new ResizeObserver(size).observe(canvas);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; wake(); }).observe(canvas);
+    set(!reduce); size();
+  }
+  document.querySelectorAll('canvas[data-scene]').forEach(mount);
+})();
+</script>
