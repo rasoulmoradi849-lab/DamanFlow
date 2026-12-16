@@ -1,0 +1,202 @@
+<!--TITLE CO₂ capture by molecular dynamics | SaiStar research -->
+<!--SEARCH Research page of ψ*lab, the R&D division of SaiStar (Scientific AI in Science-Technology Advanced Research), under Program 3, reservoirs and subsurface energy: molecular-dynamics and grand-canonical Monte Carlo simulation of CO₂ capture from flue gas in porous sorbents such as metal–organic frameworks (MOFs) and zeolites, covering CO₂/N₂ selectivity, competition with water vapour, diffusion in the pores and temperature-swing regeneration, with machine-learning screening of sorbents. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:14px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mov{margin:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.mov .frame{position:relative;aspect-ratio:16/9;background:#050b19}
+.mov canvas{display:block;width:100%;height:100%}
+.mov .pp{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,11,25,.6);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.mov .pp:hover{background:rgba(5,11,25,.85)}
+.mov .pp:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.mov .pp svg{width:14px;height:14px;fill:currentColor}
+.mov figcaption{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.mov figcaption b{font-size:17px}
+.mov figcaption span{color:var(--muted);font-size:15px}
+.mov figcaption .tags{margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:50%;border:1px solid var(--rule)}
+.legend i.sq{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.legend i.bar{width:22px;height:6px;border-radius:3px}
+.disclaim{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(min-width:981px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.sysfacts{margin-top:8px}}
+@media(max-width:720px){.movies,.look{grid-template-columns:1fr}.sysfacts div{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 3 · Reservoirs and subsurface energy</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Research project</span>
+    <h1>CO₂ capture by molecular dynamics</h1>
+    <p class="sub">Porous sorbents such as metal–organic frameworks and zeolites can pull CO₂ out of flue gas before it reaches the atmosphere. Whether a sorbent works in practice is decided at the molecular scale: where CO₂ binds, how strongly, how quickly it moves through the pores, how water vapour competes for the same sites, and how much heat it takes to release the captured CO₂ again. Molecular simulation answers these questions before a material is ever made.</p>
+    <div class="ctas"><a class="btn grad" href="#movies">See the animations</a><a class="btn line" href="./#contact">Discuss a project</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Sorbents</dt><dd>Metal–organic frameworks and zeolites</dd></div>
+    <div><dt>Gas</dt><dd>Flue gas: CO₂, N₂ and water vapour</dd></div>
+    <div><dt>Method</dt><dd>Molecular dynamics and grand-canonical Monte Carlo</dd></div>
+    <div><dt>Outputs</dt><dd>Uptake, CO₂/N₂ selectivity, diffusivity and regeneration heat</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="movies"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustrations</span><h2>Four steps of CO₂ capture</h2></div><p>Each panel is a periodic slice of a porous framework: metal sites joined by organic linkers, with gas molecules moving through the pores. Molecules bind to the metal sites and leave again at rates set by their binding strength and the temperature.</p></div>
+  <div class="movies">
+    <figure class="mov"><div class="frame"><canvas data-scene="select" role="img" aria-label="Animation: CO₂ and N₂ molecules moving through a porous framework; CO₂ binds to the metal sites while N₂ passes through."></canvas></div><figcaption><b>Selective adsorption</b><span>A CO₂/N₂ mixture moves through the pores. CO₂ binds to the open metal sites; N₂ binds weakly and keeps moving.</span><div class="tags"><span>CO₂/N₂</span><span>Selectivity</span></div></figcaption></figure>
+    <figure class="mov"><div class="frame"><canvas data-scene="humid" role="img" aria-label="Animation: humid flue gas in a porous framework; water molecules gradually take over binding sites from CO₂."></canvas></div><figcaption><b>Humid flue gas</b><span>Water vapour binds more strongly than CO₂ and slowly takes over the sites, the main reason many sorbents lose capacity in real flue gas.</span><div class="tags"><span>H₂O</span><span>Competition</span></div></figcaption></figure>
+    <figure class="mov"><div class="frame"><canvas data-scene="diffuse" role="img" aria-label="Animation: one tagged CO₂ molecule leaves a yellow trail as it hops from site to site through the pores."></canvas></div><figcaption><b>Diffusion through the pores</b><span>One CO₂ molecule (yellow trail) is followed as it hops between binding sites. Its path gives the diffusion coefficient, which sets how fast a sorbent bed can be loaded.</span><div class="tags"><span>Transport</span><span>Diffusivity</span></div></figcaption></figure>
+    <figure class="mov"><div class="frame"><canvas data-scene="regen" role="img" aria-label="Animation: a temperature-swing cycle; CO₂ binds at low temperature and is released when the framework is heated."></canvas></div><figcaption><b>Temperature-swing regeneration</b><span>CO₂ loads at flue-gas temperature and is released when the sorbent is heated. The heat needed for each cycle drives the energy cost of capture.</span><div class="tags"><span>Cycling</span><span>Energy cost</span></div></figcaption></figure>
+  </div>
+  <ul class="legend" aria-label="Colours">
+    <li><i style="background:#b8c2cc"></i>C carbon</li>
+    <li><i style="background:#e6194b"></i>O oxygen</li>
+    <li><i style="background:#4f7bff"></i>N nitrogen</li>
+    <li><i style="background:#ffffff"></i>H hydrogen</li>
+    <li><i class="sq" style="background:#2ec4b6"></i>Metal site</li>
+    <li><i class="bar" style="background:#3c5175"></i>Organic linker</li>
+  </ul>
+  <p class="disclaim">These are schematic animations computed in your browser to show the processes the simulations resolve. They are not output from the project's simulations.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">What the simulations measure</span><h2>From molecules to sorbent performance</h2></div><p>Each animated process corresponds to a number that decides whether a sorbent is worth making.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">CO₂/N₂</div><h3>Uptake and selectivity</h3><p>How much CO₂ a framework holds at flue-gas conditions, and how strongly it prefers CO₂ over the nitrogen that makes up most of the gas.</p></article>
+    <article class="card"><div class="ico">H₂O</div><h3>Tolerance to water</h3><p>How water vapour competes for binding sites and whether CO₂ capacity survives in humid gas, a test many promising sorbents fail.</p></article>
+    <article class="card"><div class="ico">ΔT</div><h3>Transport and regeneration</h3><p>Diffusion rates through the pores and the binding energies that set the heat, and therefore the cost, of releasing CO₂ in each cycle.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Methods</span><h2>The simulation workflow</h2></div><p>Atomistic simulation of a few candidate structures feeds machine-learning models that screen many more.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Build</h3><p>Framework structures from crystal databases, with force-field parameters and partial charges for the framework and gases.</p></div>
+    <div class="step"><h3>Load</h3><p>Grand-canonical Monte Carlo gives adsorption isotherms for CO₂, N₂ and water at flue-gas conditions.</p></div>
+    <div class="step"><h3>Simulate</h3><p>Molecular dynamics resolves binding sites, residence times and diffusion through the pores.</p></div>
+    <div class="step"><h3>Screen</h3><p>ML surrogates trained on the simulations rank large libraries of candidate sorbents.</p></div>
+  </div>
+  <p class="note">Simulation movies of specific sorbents will be added here as results are released. Working on sorbents or capture processes? <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(() => {
+  const W = 640, H = 360, COL = { C: '#b8c2cc', O: '#e6194b', N: '#4f7bff', H: '#ffffff', M: '#2ec4b6', L: '#3c5175' };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // species: sticking probability per frame near a free site, binding energy (reduced units), colour key for the HUD
+  const SP = { CO2: { stick: .35, E: 5.2, label: 'CO₂' }, N2: { stick: .015, E: 1.6, label: 'N₂' }, H2O: { stick: .5, E: 7.0, label: 'H₂O' } };
+  const SCENES = {
+    select: { mix: { CO2: 40, N2: 55 }, hud: ['CO2', 'N2'] },
+    humid: { mix: { CO2: 36, N2: 34, H2O: 34 }, hud: ['CO2', 'H2O'] },
+    diffuse: { mix: { CO2: 50 }, E: { CO2: 3.4 }, tag: true, hud: ['CO2'] },
+    regen: { mix: { CO2: 48, N2: 40 }, cycle: 900, hud: ['CO2'] },
+  };
+  function ball(ctx, x, y, r, c) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = c; ctx.fill();
+    ctx.beginPath(); ctx.arc(x - r * .35, y - r * .35, r * .38, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+  }
+  function drawMol(ctx, m) {
+    const c = Math.cos(m.a), s = Math.sin(m.a);
+    if (m.sp === 'CO2') { ball(ctx, m.x - 7.5 * c, m.y - 7.5 * s, 4.6, COL.O); ball(ctx, m.x + 7.5 * c, m.y + 7.5 * s, 4.6, COL.O); ball(ctx, m.x, m.y, 4.2, COL.C); }
+    else if (m.sp === 'N2') { ball(ctx, m.x - 3.6 * c, m.y - 3.6 * s, 4.3, COL.N); ball(ctx, m.x + 3.6 * c, m.y + 3.6 * s, 4.3, COL.N); }
+    else { for (const d of [-.92, .92]) ball(ctx, m.x + 6.2 * Math.cos(m.a + d), m.y + 6.2 * Math.sin(m.a + d), 2.7, COL.H); ball(ctx, m.x, m.y, 4.9, COL.O); }
+  }
+  function Scene(canvas) {
+    const cfg = SCENES[canvas.dataset.scene], ctx = canvas.getContext('2d');
+    const nodes = [], sites = [];
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 5; j++) {
+      const n = { x: 32 + 64 * i, y: 36 + 72 * j }; nodes.push(n);
+      for (const [dx, dy] of [[12, -12], [-12, 12]]) sites.push({ x: n.x + dx, y: n.y + dy, a: Math.atan2(dy, dx), mol: null });
+    }
+    const mols = [];
+    for (const sp in cfg.mix) for (let k = 0; k < cfg.mix[sp]; k++) {
+      mols.push({ sp, x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, a: Math.random() * 7, w: 0, site: null });
+    }
+    const tagged = cfg.tag ? mols[0] : null, trail = [];
+    let cssW = W, t = 0, T = 1, playing = false, visible = false, raf = 0, last = 0, acc = 0;
+    const E = sp => (cfg.E && cfg.E[sp]) || SP[sp].E;
+    function step() {
+      t++;
+      if (cfg.cycle) { const p = (t % cfg.cycle) / cfg.cycle; T = p < .4 ? 1 : p < .5 ? 1 + 1.4 * (p - .4) / .1 : p < .8 ? 2.4 : 2.4 - 1.4 * (p - .8) / .2; }
+      const g = .06, kick = 1.25 * Math.sqrt(T) * Math.sqrt(2 * g - g * g);
+      for (const m of mols) {
+        if (m.site) {
+          if (Math.random() < .5 * Math.exp(-E(m.sp) / T)) { const s = m.site; s.mol = null; m.site = null; m.vx = 2 * Math.cos(s.a); m.vy = 2 * Math.sin(s.a); }
+          else { m.x = m.site.x + 6 * Math.cos(m.site.a) + gauss() * .5; m.y = m.site.y + 6 * Math.sin(m.site.a) + gauss() * .5; m.a = m.site.a + gauss() * .08; continue; }
+        }
+        m.vx = m.vx * (1 - g) + kick * gauss(); m.vy = m.vy * (1 - g) + kick * gauss();
+        m.w = m.w * .9 + .03 * gauss() * Math.sqrt(T); m.a += m.w;
+        m.x = (m.x + m.vx + W) % W; m.y = (m.y + m.vy + H) % H;
+        for (const n of nodes) { const dx = m.x - n.x, dy = m.y - n.y, d2 = dx * dx + dy * dy; if (d2 < 196 && d2 > 0) { const d = Math.sqrt(d2), f = (14 - d) / d; m.x += dx * f; m.y += dy * f; m.vx += dx / d * .4; m.vy += dy / d * .4; } }
+        const stick = SP[m.sp].stick * Math.exp(-(T - 1) * 1.6);
+        for (const s of sites) if (!s.mol) { const dx = m.x - s.x, dy = m.y - s.y; if (dx * dx + dy * dy < 110 && Math.random() < stick) { s.mol = m; m.site = s; break; } }
+      }
+      if (tagged) { trail.push([tagged.x, tagged.y]); if (trail.length > 420) trail.shift(); }
+    }
+    function draw() {
+      const k = canvas.width / W; ctx.setTransform(k, 0, 0, k, 0, 0);
+      ctx.fillStyle = '#050b19'; ctx.fillRect(0, 0, W, H);
+      if (cfg.cycle && T > 1) { ctx.fillStyle = `rgba(242,120,40,${.16 * (T - 1) / 1.4})`; ctx.fillRect(0, 0, W, H); }
+      ctx.lineCap = 'round'; ctx.strokeStyle = COL.L; ctx.lineWidth = 6;
+      ctx.fillStyle = COL.L;
+      for (let i = -1; i < 10; i++) for (let j = -1; j < 5; j++) {
+        const x = 32 + 64 * i, y = 36 + 72 * j;
+        ctx.beginPath(); ctx.moveTo(x + 10, y); ctx.lineTo(x + 54, y); ctx.moveTo(x, y + 10); ctx.lineTo(x, y + 62); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x + 32, y, 7, 0, 7); ctx.arc(x, y + 36, 7, 0, 7); ctx.fill();
+      }
+      for (const n of nodes) { ctx.save(); ctx.translate(n.x, n.y); ctx.rotate(Math.PI / 4); ctx.fillStyle = COL.M; ctx.fillRect(-8, -8, 16, 16); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(-8, -8, 16, 5); ctx.restore(); }
+      if (trail.length > 1) {
+        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,225,25,.75)'; ctx.beginPath(); ctx.moveTo(trail[0][0], trail[0][1]);
+        for (let i = 1; i < trail.length; i++) { const [x, y] = trail[i], [px, py] = trail[i - 1]; if (Math.abs(x - px) > 60 || Math.abs(y - py) > 60) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+        ctx.stroke();
+      }
+      for (const m of mols) drawMol(ctx, m);
+      if (tagged) { ctx.lineWidth = 2; ctx.strokeStyle = '#ffe119'; ctx.beginPath(); ctx.arc(tagged.x, tagged.y, 13, 0, 7); ctx.stroke(); }
+      const u = Math.max(1, 470 / cssW), Wu = W / u; ctx.setTransform(k * u, 0, 0, k * u, 0, 0);
+      ctx.font = '600 15px system-ui, sans-serif'; ctx.textBaseline = 'top';
+      let y = 14;
+      for (const sp of cfg.hud) {
+        const n = sites.filter(s => s.mol && s.mol.sp === sp).length, txt = `${SP[sp].label} bound  ${n} / ${sites.length}`;
+        ctx.fillStyle = 'rgba(5,11,25,.72)'; ctx.fillRect(Wu - 196, y - 5, 182, 26); ctx.fillStyle = '#e9eef7'; ctx.fillText(txt, Wu - 186, y); y += 30;
+      }
+      if (cfg.cycle) {
+        const hot = T > 1.05, label = T >= 2.39 ? 'Heated: CO₂ released' : hot ? (t % cfg.cycle) / cfg.cycle < .6 ? 'Heating' : 'Cooling' : 'Cool: CO₂ loading';
+        ctx.fillStyle = 'rgba(5,11,25,.72)'; ctx.fillRect(14, 9, 220, 46);
+        ctx.fillStyle = '#e9eef7'; ctx.fillText(label, 24, 14);
+        ctx.fillStyle = '#26324a'; ctx.fillRect(24, 38, 200, 8);
+        ctx.fillStyle = `rgb(${80 + 162 * (T - 1) / 1.4 | 0},${150 - 30 * (T - 1) / 1.4 | 0},${255 - 215 * (T - 1) / 1.4 | 0})`; ctx.fillRect(24, 38, 200 * (.15 + .85 * (T - 1) / 1.4), 8);
+      }
+    }
+    function frame(now) {
+      if (!playing || !visible) { raf = 0; return; }
+      acc += Math.min(now - (last || now), 100); last = now;
+      while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; }
+      draw(); raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (playing && visible && !raf) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
+    function size() { const r = canvas.getBoundingClientRect(); cssW = r.width || W; const d = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.width * d * H / W); draw(); }
+    for (let i = 0; i < (cfg.cycle ? 300 : 500); i++) step();
+    if (tagged) trail.length = 0;
+    const btn = document.createElement('button'); btn.className = 'pp'; btn.type = 'button';
+    const set = p => { playing = p; btn.setAttribute('aria-label', p ? 'Pause animation' : 'Play animation'); btn.innerHTML = p ? '<svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>' : '<svg viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg>'; wake(); };
+    btn.onclick = () => set(!playing); canvas.parentNode.appendChild(btn);
+    new ResizeObserver(size).observe(canvas);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; wake(); }).observe(canvas);
+    set(!reduce); size();
+  }
+  document.querySelectorAll('canvas[data-scene]').forEach(Scene);
+})();
+</script>
