@@ -33,17 +33,38 @@ DESC = {
  "industrial": "Computational R&D for industry from SaiStar: research support, conducted projects and consulting in energy, materials, subsurface, water and life sciences.",
  "academic": "SaiStar academic projects: research collaborations, computational work packages, grant support, graduate mentorship and methods training.",
  "capability": "Capability statement of SaiStar Solutions Inc.: core competencies, R&D programs, key personnel, NAICS codes and contact.",
+ "olivine": "Molecular-dynamics movies of water at forsterite and fayalite olivine (010) surfaces, bare and hydroxylated, from ψ*lab Program 3 on reservoirs and subsurface energy.",
 }
-pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html"}
+pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
 import shutil
 site = root / "site"
 shutil.rmtree(site, ignore_errors=True); (site / "assets").mkdir(parents=True)
+media = root / "assets" / "media"
+if media.exists(): shutil.copytree(media, site / "media")
 for a in ["moradi.jpg", "sahimi.jpg", "saistar-lockup-dark.png", "saistar-logo-dark.png", "saistar-logo.png", "saistar-icon.svg"]:
     shutil.copy(root / "assets" / a, site / "assets" / a)
 (site / "CNAME").write_text("saistars.com\n")
 (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+# research movies: assets/media/<id>.mp4 (+ optional .webm and _poster.png); a placeholder shows until the files exist
+MOVIES = [
+ ("Fo010_bare", "Forsterite (010), bare surface", "Mg₂SiO₄ slab freshly cleaved, in contact with water.", ["Mg", "Bare"]),
+ ("Fo010_hyd", "Forsterite (010), hydroxylated", "The same surface with its sites capped by hydroxyl groups.", ["Mg", "Hydroxylated"]),
+ ("Fa010_bare", "Fayalite (010), bare surface", "The iron end member Fe₂SiO₄, freshly cleaved, in contact with water.", ["Fe", "Bare"]),
+ ("Fa010_hyd", "Fayalite (010), hydroxylated", "The iron surface with its sites capped by hydroxyl groups.", ["Fe", "Hydroxylated"]),
+]
+SLAB = '<svg viewBox="0 0 320 180" aria-hidden="true"><g fill="#4e9bff" fill-opacity=".25">' + "".join(C(16 + i*24, y, 5) for i in range(13) for y in (22, 40, 140, 158)) + '</g><rect x="0" y="66" width="320" height="48" fill="#4e9bff" fill-opacity=".45"/><g fill="#f2a516">' + "".join(C(16 + i*24, 90, 6) for i in range(13)) + '</g></svg>'
+def movie(mid, title, text, tags):
+    if (media / f"{mid}.mp4").exists():
+        poster = f' poster="media/{mid}_poster.png"' if (media / f"{mid}_poster.png").exists() else ""
+        webm = f'<source src="media/{mid}.webm" type="video/webm">' if (media / f"{mid}.webm").exists() else ""
+        frame = f'<video autoplay muted loop playsinline controls preload="metadata"{poster} aria-label="{title}">{webm}<source src="media/{mid}.mp4" type="video/mp4"></video>'
+    else:
+        frame = f'<div class="pending">{SLAB}<span>Movie in preparation</span></div>'
+    t = "".join(f"<span>{x}</span>" for x in tags)
+    return f'    <figure class="mov"><div class="frame">{frame}</div><figcaption><b>{title}</b><span>{text}</span><div class="tags">{t}</div></figcaption></figure>'
+art["MOVIES"] = "\n".join(movie(*m) for m in MOVIES)
 for key, out in pages.items():
     body = (src / f"{key}.html").read_text()
     title = re.search(r"<!--TITLE (.*?) -->", body).group(1)
@@ -67,7 +88,7 @@ for key, out in pages.items():
            f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
            f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
     # internal links use clean URLs too, so no link points at an address that redirects
-    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
+    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
 (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
