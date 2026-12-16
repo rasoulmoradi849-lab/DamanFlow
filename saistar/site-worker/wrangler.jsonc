@@ -1,0 +1,14 @@
+{
+  "name": "broad-sun-6df4",
+  "main": "index.js",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/media/*"]
+  },
+  "workers_dev": false,
+  "preview_urls": false
+}
