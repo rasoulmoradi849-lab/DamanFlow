@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">
+<title>Reactive transport PINN models | SaiStar Program 3</title>
+<meta name="claude:search" content="Project page of ψ*lab Program 3 (reservoirs and subsurface energy, fast models for reservoirs and underground storage): reactive transport PINN models. Physics-informed neural networks trained on CrunchFlow reactive-transport simulations of olivine (Fo90) serpentinization to lizardite, magnetite and brucite in a 2-D porous domain, with inputs x, y, time and temperature (200–400 °C, up to 2400 h) and outputs of aqueous concentrations and mineral volume fractions. The trained model runs in the browser with ONNX Runtime Web in the DamarFlow model lab at rasoulmoradi849-lab.github.io/DamanFlow. Relevant to geologic hydrogen, mineral CO₂ storage and geothermal systems.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: SaiStar, a scientific-AI R&D company's site, confident, exact, current
+   IDEA a star on an orbit: the logo's blue orbit ending in a gold spark; quantum state |ψ⟩ to a starred decision
+   PICTURE a live crystal with gold ions hopping between blue sites (home); orbit arc behind the hero
+   COLOUR deep navy #0b1f4d fields, white ground, logo blue #1560b8, logo gold #f2a516 as the one accent
+   TYPE Geist 600/700 display + Geist text, Geist Mono for small data
+   LAYOUT laptop: hero split title / picture, then full-width bands; phone: stacked, picture inside the first screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f22);--ink:light-dark(#0b1f4d,#ecf1f8);--muted:light-dark(#4a5876,#a6b2c8);--rule:light-dark(#e1e6ef,#1c2944);--panel:light-dark(#f3f6fb,#0d1830);--card:light-dark(#ffffff,#0b152b);--blue:light-dark(#1560b8,#5aaeff);--gold:light-dark(#a86200,#f7b53a);--navy:#0b1f4d;--navy2:#123274;--sky:#ffcf6e;--grad:linear-gradient(100deg,#ffc33d,#ee8f0c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.028em;line-height:1.05}
+h1{font-size:clamp(40px,5.6vw,72px);font-weight:700}
+h2{font-size:clamp(30px,3.7vw,48px);font-weight:650;max-width:20ch}
+h3{font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.intro p{color:var(--muted);font-size:18px;max-width:54ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);margin-bottom:16px}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--navy) 82%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid rgba(255,255,255,.08)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:54px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:rgba(255,255,255,.75);padding:8px 12px;border-radius:999px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--navy);font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.grad{background:var(--grad);color:#0b1f4d;box-shadow:0 8px 24px -10px rgba(242,165,22,.7)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.arrow::after{content:"→";transition:transform .15s}
+.arrow:hover::after{transform:translateX(3px)}
+/* hero */
+.hero{position:relative;background:radial-gradient(90% 80% at 85% 0%,#1a4a9c 0%,transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(242,165,22,.35),transparent 70%),var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{max-width:14ch}
+.hero .sub{font-size:19px;color:rgba(255,255,255,.8);max-width:48ch;margin-top:22px}
+.hero .kicker{color:var(--sky)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.12)}
+.lab{font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lab{background:linear-gradient(100deg,#9fd0ff,#ffc861);-webkit-background-clip:text;background-clip:text}
+/* sub-hero */
+.subhero{padding-block:clamp(56px,7vw,96px)}
+.subhero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mode b{display:block;font-weight:600}
+.mode span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font:600 14px 'Geist Mono',monospace;color:#0b1f4d}
+/* proof strip */
+.strip{background:var(--navy);color:#fff;padding-block:0 clamp(40px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.strip div{padding:22px 20px 0 0}
+.strip b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.strip span{font-size:14.5px;color:rgba(255,255,255,.65)}
+/* cards */
+.card{position:relative;border:1px solid var(--rule);border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font:600 15px 'Geist Mono',monospace}
+.ico svg{width:24px;height:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:500 12.5px 'Geist Mono',monospace;padding:4px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
+/* doors */
+.door{position:relative;overflow:hidden;border-radius:24px;padding:clamp(26px,3vw,40px);color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:340px;background:var(--navy);isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(30,111,217,.75),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(242,165,22,.45),transparent 70%)}
+.door.acad::before{background:radial-gradient(70% 90% at 100% 0%,rgba(242,165,22,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(30,111,217,.5),transparent 70%)}
+.door h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em}
+.door p{color:rgba(255,255,255,.8);max-width:46ch}
+.door ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.door li{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.door .go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.door:hover .go::after{transform:translateX(4px)}
+.door .go::after{content:"→";transition:transform .15s}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento .card{grid-column:span 2}
+.bento .wide{grid-column:span 3}
+.bento .feat{grid-column:span 4;background:var(--navy);color:#fff;border-color:var(--navy)}
+.bento .feat p,.bento .feat li{color:rgba(255,255,255,.78)}
+.bento .feat .tags span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+/* pipeline */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.route .curve{position:absolute;inset:-10px 0 auto 0;width:100%;height:120px;pointer-events:none}
+.stage{position:relative;padding-top:96px}
+.dot{position:absolute;top:44px;left:0;width:42px;height:42px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font:600 15px 'Geist Mono',monospace;color:var(--blue)}
+.dot.lim{border:0;background:var(--grad);color:#0b1f4d;font-size:13px}
+.stage p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.stage .out{margin-top:14px;font-size:13.5px;color:var(--ink);font-family:'Geist Mono',monospace}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--rule);padding-top:16px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 13px 'Geist Mono',monospace;color:var(--gold);display:block;margin-bottom:8px}
+.step::after{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--grad)}
+.step p{color:var(--muted);font-size:15px;margin-top:6px}
+/* field cards */
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.field{border:1px solid var(--rule);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.field header{display:flex;gap:12px;align-items:center}
+.field ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.field .tags{padding-top:4px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-radius:22px;padding:28px;background:var(--card)}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--card),0 0 0 5px #f2a516}
+.person h3{font-size:24px}
+.role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--gold)}
+.bio{color:var(--muted);font-size:15.5px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.metrics div{background:var(--card);padding:10px 12px}
+.metrics b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:12.5px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.links a{color:var(--blue);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--blue)}
+.person .tags{margin-top:14px;padding-top:0}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-weight:400;font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;font-size:16px}
+/* callout */
+.callout{background:linear-gradient(110deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,165,22,.45),transparent);pointer-events:none}
+.callout p{color:rgba(255,255,255,.8);margin-top:14px}
+.callout ol,.callout ul{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.9)}
+.callout .ctas{margin-top:22px}
+.ethic{margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.ethic b{color:var(--ink)}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact .lead{color:rgba(255,255,255,.75);margin-top:16px;font-size:18px}
+.csteps{margin-top:28px;display:grid;gap:12px;font-size:15.5px;color:rgba(255,255,255,.82)}
+.csteps span{font-family:'Geist Mono',monospace;color:var(--sky);margin-right:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+form .full{grid-column:1/-1}
+input,select,textarea{font:16px Geist,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(3,12,32,.55);color:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok a{color:#ffcf6e}
+button:disabled{opacity:.7;cursor:default;transform:none}
+.ok{padding:14px 16px;border-radius:12px;background:rgba(255,207,110,.12);border:1px solid rgba(255,207,110,.35);font-size:15px}
+footer.band{background:#06122e;color:rgba(255,255,255,.6);font-size:14px;padding-block:40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .brand img{height:96px}
+footer h4{margin:0 0 10px;color:#fff;font-size:14px;font-weight:600}
+footer a{display:block;text-decoration:none;color:rgba(255,255,255,.65);padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* psi-star mark */
+.psi{white-space:nowrap;font-weight:inherit}
+.psi i{font-family:Literata,Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;letter-spacing:0;padding-right:.04em}
+.psi sup{font:700 .62em Geist,system-ui,sans-serif;color:var(--gold);vertical-align:.62em;line-height:0;margin-right:.04em}
+.hero .psi sup,.contact .psi sup,footer .psi sup,.top .psi sup,.door .psi sup,.integrity .psi sup,.org .lab .psi sup{color:#ffc33d}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab .psi sup{color:#ffc33d}
+/* organization */
+.org{display:grid;gap:0;justify-items:center}
+.org .node{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:20px;padding:22px 24px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.org a.node:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.org .root{background:var(--navy);color:#fff;border-color:var(--navy);text-align:center;min-width:min(420px,100%)}
+.org .root b{font-size:24px;letter-spacing:-.02em}
+.org .root span:last-child{color:rgba(255,255,255,.7);font-size:14.5px}
+.org .tag{font:600 12px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.org .root .tag{color:#ffcf6e}
+.org .node b{font-size:20px;font-weight:650}
+.org ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.branches{position:relative;width:100%;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;padding-top:44px;margin-top:0}
+.branches::before{content:"";position:absolute;top:0;left:50%;width:2px;height:22px;background:var(--rule)}
+.branches::after{content:"";position:absolute;top:22px;left:calc(100%*1.25/6.5);right:calc(100%/6.5);height:2px;background:var(--rule)}
+.branches>.node{position:relative}
+.branches>.node::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--rule)}
+.org .lab{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border-color:transparent;box-shadow:0 24px 50px -30px rgba(242,165,22,.55),inset 0 0 0 1.5px rgba(255,195,61,.55)}
+.org .lab b{font-size:26px}
+.org .lab ul{color:rgba(255,255,255,.82)}
+.org .lab .tag{color:#ffcf6e}
+/* milestones */
+.mile{margin-top:44px}
+.mile h3{font-size:22px;margin-bottom:20px}
+.mile ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.mile ol::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:linear-gradient(90deg,#1e6fd9,#f2a516)}
+.mile li{position:relative;padding-top:28px}
+.mile li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid #f2a516}
+.mile span{font:600 13px 'Geist Mono',monospace;color:var(--gold)}
+.mile b{display:block;margin-top:4px;font-size:17px}
+.mile p{color:var(--muted);font-size:14.5px;margin-top:4px}
+@media(max-width:980px){.branches{grid-template-columns:minmax(0,1fr);padding-top:24px}.branches::before,.branches::after,.branches>.node::before{display:none}.mile ol{grid-template-columns:repeat(2,minmax(0,1fr))}.mile ol::before{display:none}}
+@media(max-width:600px){.mile ol{grid-template-columns:minmax(0,1fr)}}
+/* careers */
+.careers .card ul{list-style:none;padding:0;gap:10px;font-size:15.5px}
+.careers .card li{padding-left:22px;position:relative}
+.careers .card li::before{content:"★";position:absolute;left:0;color:var(--gold);font-size:13px;top:2px}
+.careers .card li b{color:var(--ink);font-weight:600}
+.apply{margin-top:18px;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:26px 28px;border-radius:22px;background:var(--navy);color:#fff}
+.apply p{color:rgba(255,255,255,.8);margin-top:8px;max-width:70ch;font-size:15.5px}
+.apply a:not(.btn){color:#ffcf6e;font-weight:600}
+.apply .btn{flex:none}
+@media(max-width:720px){.apply{flex-direction:column;align-items:flex-start}}
+/* grant-ready components */
+.doms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dom{border:1px solid var(--rule);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.dom::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad)}
+.dom p{color:var(--muted);font-size:14.5px}
+.dom .ico{font-size:13px}
+a.more{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+a.more::after{content:" →"}
+.pse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+.pse article{background:var(--card);padding:28px;display:flex;flex-direction:column;gap:10px}
+.pse article:nth-child(2){background:var(--navy);color:#fff}
+.pse article:nth-child(2) p{color:rgba(255,255,255,.8)}
+.pse article:nth-child(2) .lbl{color:var(--sky)}
+.pse p{color:var(--muted);font-size:15.5px}
+.lbl{font:600 12.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prog{border:1px solid var(--rule);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.prog:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.prog svg{width:100%;height:120px;background:var(--navy);display:block}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pid{font:500 13px 'Geist Mono',monospace;color:var(--gold)}
+.prog h3{font-size:22px}
+.prog dl{margin:0;display:grid;gap:10px}
+.prog dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.prog dt{font-size:13.5px;font-weight:600}
+.prog dd{margin:0;font-size:15px;color:var(--muted)}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:13.5px;margin-top:4px}
+.trl span{font-weight:600}
+.trl i{height:8px;border-radius:99px;background:linear-gradient(90deg,#1e6fd9,#f2a516) 0/calc(var(--v)*11.1%) 100% no-repeat,var(--panel);box-shadow:inset 0 0 0 1px var(--rule)}
+.trl b{grid-column:2;font-weight:500;color:var(--muted);font-family:'Geist Mono',monospace;font-size:12.5px}
+.prog .tags{margin-top:auto}
+.explore{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--rule));border-radius:18px;background:var(--card)}
+.explore p{font-size:15.5px;color:var(--muted)}.explore b{color:var(--ink)}
+.explore .ico{flex:none}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:ph}
+.phase{position:relative;padding:26px 28px 26px 28px;background:var(--panel);border:1px solid var(--rule);margin-right:-1px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.phase:first-child{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);border-radius:18px 0 0 18px}
+.phase:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phase:last-child p{color:rgba(255,255,255,.78)}.phase:last-child span{color:var(--sky)}
+.phase>*{padding-left:12px}
+.phase span{font:600 13px 'Geist Mono',monospace;color:var(--gold)}
+.phase h3{margin-top:4px}
+.phase p{color:var(--muted);font-size:15px;margin-top:6px;padding-right:18px}
+.markets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font-size:14px}
+.markets b{margin-right:6px}
+.markets span{padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.pubs{margin-top:16px;font-size:14px}
+.pubs b{font-size:13.5px}
+.pubs ul{margin:6px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:5px;line-height:1.45}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin:0}
+.facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--card);padding:16px 20px}
+.facts dt{font-size:14px;font-weight:600}
+.facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd a{color:var(--blue);text-decoration:none;font-weight:600}.facts dd small{font-size:13px}
+.facts dd.pend{color:var(--gold);font-family:'Geist Mono',monospace;font-size:13.5px}
+.integrity{margin-top:28px;border-radius:22px;padding:28px;background:var(--navy);color:#fff}
+.integrity h3{font-size:22px;margin-bottom:18px}
+.integrity .g4>div{border-top:2px solid rgba(255,207,110,.35);padding-top:12px}
+.integrity b{font-size:15.5px}
+.integrity p{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:6px}
+@media(max-width:1100px){.doms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.doms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.pse,.phases{grid-template-columns:minmax(0,1fr)}.phase,.phase:first-child{clip-path:none;border-radius:16px;margin:0 0 8px}.progs{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.prog dl div,.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.explore{flex-direction:column;align-items:flex-start}.integrity .g4{grid-template-columns:minmax(0,1fr)}.doms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.hero .wrap,.contact .wrap,.faq,.callout,.intro{grid-template-columns:minmax(0,1fr)}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .card,.bento .wide,.bento .feat{grid-column:span 1}.bento .feat{grid-column:1/-1}nav{display:none}.top .btn{margin-left:auto}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route .curve{display:none}.stage{padding:0 0 26px 60px}.dot{top:0}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g3,.g4,.fields,.bento{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:minmax(0,1fr);padding:22px}.photo{width:88px;height:88px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .chips{display:none}.hero .sub{font-size:17px}footer .wrap{grid-template-columns:minmax(0,1fr)}.brand img{height:38px}.door{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+.orbit{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+@media(max-width:980px){.orbit{opacity:.3}}
+
+
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:13px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.rtp{border:1px solid var(--rule);border-radius:20px;background:var(--card);padding:20px}
+.rtp h3{font-size:20px}
+.rtp .cap{margin:6px 0 14px;color:var(--muted);font-size:16px;min-height:3.2em}
+.rtp canvas{display:block;width:100%;aspect-ratio:720/380;border-radius:12px;background:#06101f}
+.rtp .bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px;font-size:15.5px}
+.rtp .bar b{font-variant-numeric:tabular-nums}
+.rtp .bar button{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:7px 16px;font:inherit;font-size:15px;cursor:pointer}
+.rtp .bar button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rtp .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.rtp .legend li{display:flex;align-items:center;gap:8px}
+.rtp .legend i{width:13px;height:13px;border-radius:50%}
+.rtp .legend i.ramp{width:44px;height:10px;border-radius:5px;background:linear-gradient(90deg,#0d2350,#1f7a8c,#6cc0a8,#f2d16b)}
+.rtp .fine{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.eqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eqs .card code{display:block;font:500 15px 'Geist Mono',monospace;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px;border-radius:24px;background:var(--navy);color:#fff}
+.lab h2{color:#fff}
+.lab p{color:rgba(255,255,255,.8);margin-top:10px}
+.lab ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lab li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:15px;color:#d8e2f2;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+.lab li b{color:var(--sky);font-weight:600}
+.lab .ctas{margin-top:20px}
+@media(min-width:981px){.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:980px){.sysfacts{margin-top:8px}.eqs,.look{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.rtp{padding:14px}.rtp .cap{min-height:5em}.rtp .bar button{margin-left:0}.lab{padding:22px}.lab li{grid-template-columns:90px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-lockup-dark.png" alt="SaiStar" width="900" height="270"></a>
+  <nav aria-label="Main"><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html">Academic</a><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Company</a></nav>
+  <a class="btn sm grad" href="./#contact">Partner with us</a>
+</div></header>
+
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="porous-media.html">Program 3 · Reservoirs and subsurface energy</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 3 project</span>
+    <h1>Reactive transport PINN models</h1>
+    <p class="sub">Physics-informed neural networks that learn how fluids, dissolved species and minerals evolve together in rock. The first model is trained on reactive-transport simulations of olivine serpentinization, the water–rock reaction behind natural hydrogen and mineral CO₂ storage, and answers in milliseconds what a full simulation takes hours to compute.</p>
+    <div class="ctas"><a class="btn grad" href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">Run the model in your browser ↗</a><a class="btn line" href="#flow">How it works</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>System</dt><dd>Olivine (Fo90) reacting to lizardite, magnetite and brucite</dd></div>
+    <div><dt>Domain</dt><dd>2-D porous medium, 5.17 × 5.17 cm</dd></div>
+    <div><dt>Inputs</dt><dd>x, y, time and temperature</dd></div>
+    <div><dt>Outputs</dt><dd>9 aqueous species and 4 mineral volume fractions</dd></div>
+    <div><dt>Training</dt><dd>CrunchFlow simulations, 200–400 °C, 0.013–2400 h</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustration</span><h2>From the reaction front to the network</h2></div><p>On the left, hot fluid enters a porous olivine rock and a reaction front sweeps through it. On the right, the trained network takes a point in space and time and returns the chemistry and mineralogy there, without running the simulation again.</p></div>
+  <section class="rtp" aria-label="Animated illustration: olivine serpentinization in a porous domain and a PINN evaluating it">
+    <h3>Serpentinization, learned by a PINN</h3>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas role="img" aria-label="Left: green olivine grains in a porous rock; fluid enters from the left and the grains grow pale lizardite rims with black magnetite and white brucite as a front of dissolved magnesium moves across. Right: a neural network with inputs x, y, t and T sends signals through two hidden layers to outputs for Mg2+, lizardite, magnetite and brucite at the query point marked in the rock."></canvas>
+    <div class="bar">
+      <span>Reaction time: <b class="n-t">0 h</b></span>
+      <span>Temperature: <b>300 °C</b></span>
+      <span>Query point: <b class="n-q">x = 0, y = 0 cm</b></span>
+      <button type="button" class="toggle">Pause</button>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#5f9e3a"></i>Olivine</li>
+      <li><i style="background:#cfd98c"></i>Lizardite (serpentine)</li>
+      <li><i style="background:#1b1b1b;box-shadow:inset 0 0 0 1px #888"></i>Magnetite</li>
+      <li><i style="background:#f1ecf7;box-shadow:inset 0 0 0 1px #999"></i>Brucite</li>
+      <li><i class="ramp"></i>Dissolved Mg²⁺, low to high</li>
+    </ul>
+    <p class="fine">Illustration drawn in your browser: a schematic of the reaction and of how the network is queried, not output from the trained model. The real model runs in the <a href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">DamarFlow model lab</a>.</p>
+  </section>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Physics in the loss</span><h2>Trained on the data and on the rules</h2></div><p>A PINN is penalised not only for missing the simulated fields but also for breaking the equations that govern them, so its predictions stay physically consistent between and beyond the training points.</p></div>
+  <div class="eqs">
+    <article class="card"><div class="ico">∂c</div><h3>Reactive transport</h3><code>∂c/∂t + ∇·(uc − D∇c) = R(c,T)</code><p>Advection, diffusion and reaction of each dissolved species; the residual is driven towards zero over space, time and temperature.</p></article>
+    <article class="card"><div class="ico">K</div><h3>Reaction equilibrium</h3><code>ln Q − ln K(T) → 0</code><p>Temperature-dependent equilibrium links fluid chemistry to the minerals that dissolve and precipitate.</p></article>
+    <article class="card"><div class="ico">Σ</div><h3>Conservation</h3><code>ℛ<sub>mass</sub> → 0</code><p>Mass balance, initial and boundary conditions enter the loss alongside the simulation data.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Workflow</span><h2>From numerical physics to a deployable model</h2></div><p>The same five steps carry over from this benchmark to reservoir and storage problems in Program 3.</p></div>
+  <div class="steps five">
+    <div class="step"><h3>Define</h3><p>Geometry, mineralogy, fluid chemistry, initial state and boundary conditions.</p></div>
+    <div class="step"><h3>Simulate</h3><p>High-fidelity CrunchFlow runs across space, time and temperature.</p></div>
+    <div class="step"><h3>Learn</h3><p>PINNs, neural operators or hybrid models trained on data and physics.</p></div>
+    <div class="step"><h3>Validate</h3><p>Fields and minerals compared with held-out simulations and conservation residuals.</p></div>
+    <div class="step"><h3>Deploy</h3><p>The validated surrogate served in an interactive interface or API.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Applications</span><h2>Where fast reactive-transport models matter</h2></div><p>Wherever water, rock and heat react, a surrogate turns a single slow simulation into a scenario tool.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">H₂</div><h3>Geologic hydrogen</h3><p>Serpentinization of iron-bearing olivine is a natural source of hydrogen. Fast models help map where and how quickly it forms.</p></article>
+    <article class="card"><div class="ico">CO₂</div><h3>Mineral CO₂ storage</h3><p>The same olivine-rich rocks can lock CO₂ into carbonates. See the related <a class="more" href="olivine-water.html">olivine–water simulations</a></p></article>
+    <article class="card"><div class="ico">ΔT</div><h3>Geothermal systems</h3><p>Temperature-sensitive dissolution and precipitation change porosity and flow paths in hot reservoirs.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="lab">
+    <div>
+      <span class="kicker">DamarFlow model lab</span>
+      <h2>Run the trained model</h2>
+      <p>The trained network runs directly in your browser with ONNX Runtime Web, with no server involved. Pick a dissolved species or mineral, a temperature and a reaction time, and see the predicted field across the domain.</p>
+      <div class="ctas"><a class="btn grad" href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">Open the model lab ↗</a><a class="btn line" href="https://rasoulmoradi849-lab.github.io/DamanFlow/" target="_blank" rel="noopener">DamarFlow project site ↗</a></div>
+    </div>
+    <ul>
+      <li><b>Species</b><span>H⁺, Mg²⁺, Fe²⁺, O₂(aq), SiO₂(aq), Na⁺, Cl⁻, HCO₃⁻, tracer</span></li>
+      <li><b>Minerals</b><span>Olivine Fo90, lizardite, magnetite, brucite</span></li>
+      <li><b>Controls</b><span>Temperature 200–400 °C, reaction time up to 2400 h</span></li>
+      <li><b>Caveat</b><span>Predictions outside the training range, or for low-abundance minerals at early times, are less certain.</span></li>
+    </ul>
+  </div>
+  <p class="note">Interested in reactive-transport surrogates for your system? <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar), Scientific AI in Science-Technology Advanced Research, is a U.S. small business. Its R&amp;D division <span class="psi"><i>ψ</i><sup>*</sup>lab</span> develops machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
+  <div><h4>Research</h4><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
+  <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
+  <div><h4>Company</h4><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><a href="mailto:contact@saistars.com">contact@saistars.com</a><a href="https://saistars.com">saistars.com</a></div>
+  <div class="legal"><span>© 2026 SaiStar Solutions Inc. · saistars.com. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
+</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var C = { bg: "#06101f", ol: "#5f9e3a", liz: "#cfd98c", mag: "#1b1b1b", bru: "#f1ecf7", edge: "rgba(150,175,215,.16)", node: "#16284d", txt: "#d8e2f2", dim: "#8fa2c4", hi: "#ffcf6e" };
+  var RAMP = [[13, 35, 80], [31, 122, 140], [108, 192, 168], [242, 209, 107]];
+  var LOOP = 15;                                          // seconds per run
+  var DOM = 5.17;                                         // cm
+  function ramp(v) {
+    v = Math.max(0, Math.min(.999, v)) * 3; var i = v | 0, f = v - i, a = RAMP[i], b = RAMP[i + 1];
+    return "rgb(" + (a[0] + (b[0] - a[0]) * f | 0) + "," + (a[1] + (b[1] - a[1]) * f | 0) + "," + (a[2] + (b[2] - a[2]) * f | 0) + ")";
+  }
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function hours(u) { var h = .013 * Math.pow(2400 / .013, u); return h < 1 ? h.toFixed(2) + " h" : h < 10 ? h.toFixed(1) + " h" : Math.round(h) + " h"; }
+
+  function Anim(root) {
+    this.root = root; this.cv = root.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
+    this.out = { cap: root.querySelector(".cap"), t: root.querySelector(".n-t"), q: root.querySelector(".n-q") };
+    this.btn = root.querySelector(".toggle");
+    this.paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.time = this.paused ? LOOP * .62 : 0; this.visible = false; this.raf = 0; this.pulses = []; this.lastWave = -1;
+    var r = rng(5), g = [], tries = 0;
+    while (g.length < 46 && tries++ < 4000) {             // non-overlapping grains in unit coordinates
+      var c = { x: .05 + .9 * r(), y: .06 + .88 * r(), r: .045 + .04 * r() }, ok = true;
+      for (var i = 0; i < g.length; i++) { var dx = g[i].x - c.x, dy = g[i].y - c.y; if (dx * dx + dy * dy < Math.pow(g[i].r + c.r + .012, 2)) { ok = false; break; } }
+      if (ok) {
+        c.mag = []; for (var k = 0; k < 6; k++) c.mag.push({ a: r() * 6.283, d: .78 + .18 * r(), th: .25 + .7 * r() });
+        c.bru = []; for (k = 0; k < 2; k++) c.bru.push({ a: r() * 6.283, th: .5 + .4 * r() });
+        c.lag = r() * .06; g.push(c);
+      }
+    }
+    this.grains = g;
+    var self = this;
+    this.btn.textContent = this.paused ? "Play" : "Pause";
+    this.btn.addEventListener("click", function () { self.paused = !self.paused; self.btn.textContent = self.paused ? "Play" : "Pause"; self.kick(); });
+    window.addEventListener("resize", function () { self.resize(); });
+    document.addEventListener("visibilitychange", function () { self.kick(); });
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .1 }).observe(this.cv);
+    this.resize();
+  }
+  Anim.prototype.layout = function () {
+    var w = this.cv.clientWidth || 720;
+    if (w < 560) { this.W = 480; this.H = 660; this.F = { x: 12, y: 34, w: 456, h: 340 }; this.N = { x: 12, y: 396, w: 456, h: 250 }; }
+    else { this.W = 720; this.H = 380; this.F = { x: 14, y: 34, w: 404, h: 332 }; this.N = { x: 436, y: 14, w: 276, h: 352 }; }
+    this.cv.style.aspectRatio = this.W + " / " + this.H;
+    var N = this.N, cols = [.09, .32, .52, .69], cnt = [4, 7, 7, 4], self = this;
+    this.nodes = cnt.map(function (n, ci) {
+      var top = N.y + N.h * .12, span = N.h * .62, arr = [];
+      for (var i = 0; i < n; i++) arr.push({ x: N.x + N.w * cols[ci], y: top + span * (n === 1 ? .5 : i / (n - 1)) });
+      return arr;
+    });
+    this.inLab = ["x", "y", "t", "T"]; this.outLab = ["Mg²⁺", "Lizardite", "Magnetite", "Brucite"];
+  };
+  Anim.prototype.resize = function () {
+    this.layout();
+    var d = Math.min(window.devicePixelRatio || 1, 2), w = this.cv.clientWidth || this.W;
+    this.S = w / this.W * d; this.cv.width = Math.round(this.W * this.S); this.cv.height = Math.round(this.H * this.S);
+    this.draw();
+  };
+  Anim.prototype.state = function () {
+    var u = (this.time % LOOP) / LOOP;
+    var s = -.08 + 1.2 * Math.min(1, u / .9);               // reaction front position (0..1 across the domain)
+    var ph = this.time * .23;
+    var q = { x: .5 + .38 * Math.sin(ph * 1.7), y: .5 + .36 * Math.sin(ph * 2.3 + 1) };
+    return { u: u, s: s, q: q };
+  };
+  Anim.prototype.prog = function (gx, lag, st) { return clamp((st.s - gx - lag) / .2) * clamp(st.u * 1.6); };
+  Anim.prototype.conc = function (fx, fy, st) {
+    var d = (fx - st.s) / .11;
+    return (fx < st.s ? .34 : .05) + .62 * Math.exp(-d * d) + .04 * Math.sin(fy * 11 + fx * 5);
+  };
+  Anim.prototype.draw = function () {
+    var c = this.ctx, F = this.F, N = this.N, st = this.state(), self = this, i, j;
+    c.setTransform(this.S, 0, 0, this.S, 0, 0);
+    c.fillStyle = C.bg; c.fillRect(0, 0, this.W, this.H);
+    // fluid concentration field
+    var nx = 46, ny = 38, cw = F.w / nx, ch = F.h / ny;
+    for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) { c.fillStyle = ramp(this.conc((i + .5) / nx, (j + .5) / ny, st)); c.fillRect(F.x + i * cw, F.y + j * ch, cw + .6, ch + .6); }
+    // grains
+    var sc = Math.min(F.w, F.h);
+    this.grains.forEach(function (g) {
+      var x = F.x + g.x * F.w, y = F.y + g.y * F.h, R = g.r * sc, p = self.prog(g.x, g.lag, st);
+      c.fillStyle = C.liz; c.beginPath(); c.arc(x, y, R, 0, 6.283); c.fill();
+      c.fillStyle = C.ol; c.beginPath(); c.arc(x, y, R * Math.sqrt(1 - .92 * p), 0, 6.283); c.fill();
+      c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1; c.beginPath(); c.arc(x, y, R, 0, 6.283); c.stroke();
+      g.bru.forEach(function (b) { if (p > b.th) { c.fillStyle = C.bru; c.beginPath(); c.ellipse(x + Math.cos(b.a) * R * .82, y + Math.sin(b.a) * R * .82, R * .26, R * .17, b.a, 0, 6.283); c.fill(); } });
+      g.mag.forEach(function (m) { if (p > m.th) { c.fillStyle = C.mag; c.beginPath(); c.arc(x + Math.cos(m.a) * R * m.d, y + Math.sin(m.a) * R * m.d, Math.max(1.4, R * .1), 0, 6.283); c.fill(); } });
+    });
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 1; c.strokeRect(F.x, F.y, F.w, F.h);
+    // labels and inflow arrows
+    c.font = "600 13px system-ui, sans-serif"; c.textBaseline = "middle"; c.fillStyle = C.txt; c.textAlign = "left";
+    c.fillText("Porous olivine rock · 2-D", F.x, F.y - 15);
+    c.textAlign = "right"; c.fillStyle = C.dim; c.fillText("flow: left → right", F.x + F.w, F.y - 15); c.textAlign = "left";
+    for (j = 0; j < 4; j++) { var ay = F.y + F.h * (.2 + .2 * j), off = (this.time * 18) % 14; c.strokeStyle = "rgba(255,207,110,.75)"; c.lineWidth = 2; c.beginPath(); c.moveTo(F.x + 2 + off, ay); c.lineTo(F.x + 10 + off, ay); c.lineTo(F.x + 6 + off, ay - 3); c.moveTo(F.x + 10 + off, ay); c.lineTo(F.x + 6 + off, ay + 3); c.stroke(); }
+    // query point
+    var qx = F.x + st.q.x * F.w, qy = F.y + st.q.y * F.h;
+    c.strokeStyle = C.hi; c.lineWidth = 2; c.beginPath(); c.arc(qx, qy, 8, 0, 6.283); c.stroke();
+    c.beginPath(); c.moveTo(qx - 13, qy); c.lineTo(qx - 4, qy); c.moveTo(qx + 4, qy); c.lineTo(qx + 13, qy); c.moveTo(qx, qy - 13); c.lineTo(qx, qy - 4); c.moveTo(qx, qy + 4); c.lineTo(qx, qy + 13); c.stroke();
+    // link from query point to the input layer
+    var in0 = this.nodes[0];
+    c.setLineDash([4, 5]); c.strokeStyle = "rgba(255,207,110,.45)"; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(qx, qy); c.lineTo(in0[0].x - 14, (in0[0].y + in0[3].y) / 2); c.stroke(); c.setLineDash([]);
+    // network panel
+    c.fillStyle = "rgba(255,255,255,.03)"; c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1;
+    if (c.roundRect) { c.beginPath(); c.roundRect(N.x, N.y, N.w, N.h, 12); c.fill(); c.stroke(); } else { c.fillRect(N.x, N.y, N.w, N.h); }
+    c.fillStyle = C.txt; c.fillText("PINN surrogate", N.x + 12, N.y + 16);
+    c.strokeStyle = C.edge; c.lineWidth = 1; c.beginPath();
+    for (i = 0; i < 3; i++) this.nodes[i].forEach(function (a) { self.nodes[i + 1].forEach(function (b) { c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); }); });
+    c.stroke();
+    // pulses travelling through the layers
+    var now = this.time;
+    this.pulses = this.pulses.filter(function (p) { return now - p.t0 < p.dur; });
+    this.pulses.forEach(function (p) { var f = (now - p.t0) / p.dur; if (f < 0) return; c.fillStyle = C.hi; c.globalAlpha = Math.sin(f * 3.1416); c.beginPath(); c.arc(p.a.x + (p.b.x - p.a.x) * f, p.a.y + (p.b.y - p.a.y) * f, 2.4, 0, 6.283); c.fill(); c.globalAlpha = 1; });
+    // outputs at the query point
+    var pq = 0, k = 0; this.grains.forEach(function (g) { var dx = g.x - st.q.x, dy = g.y - st.q.y, w = Math.exp(-(dx * dx + dy * dy) / .012); pq += w * self.prog(g.x, g.lag, st); k += w; });
+    pq = k > 1e-6 ? pq / k : self.prog(st.q.x, 0, st);
+    var outs = [clamp(this.conc(st.q.x, st.q.y, st)), .85 * pq, .5 * Math.pow(pq, 1.5), .9 * clamp((pq - .35) / .65)];
+    var ins = [st.q.x, st.q.y, st.u, .6];
+    this.nodes.forEach(function (col, ci) {
+      col.forEach(function (n, ni) {
+        var v = ci === 0 ? ins[ni] : ci === 3 ? outs[ni] : .35 + .3 * Math.sin(now * 2.1 + ni * 1.7 + ci);
+        c.fillStyle = C.node; c.beginPath(); c.arc(n.x, n.y, 8, 0, 6.283); c.fill();
+        c.fillStyle = "rgba(255,207,110," + (.15 + .75 * v).toFixed(3) + ")"; c.beginPath(); c.arc(n.x, n.y, 6, 0, 6.283); c.fill();
+      });
+    });
+    c.font = "600 13px system-ui, sans-serif"; c.fillStyle = C.txt;
+    c.textAlign = "right"; this.nodes[0].forEach(function (n, i) { c.fillText(self.inLab[i], n.x - 13, n.y); });
+    c.textAlign = "left";
+    var bw = N.x + N.w - (this.nodes[3][0].x + 14) - 10;
+    this.nodes[3].forEach(function (n, i) {
+      var lx = n.x + 14; c.fillStyle = C.txt; c.fillText(self.outLab[i], lx, n.y - 7);
+      c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(lx, n.y + 3, bw, 5);
+      c.fillStyle = i === 0 ? ramp(outs[0]) : i === 1 ? C.liz : i === 2 ? "#9aa3ad" : C.bru; c.fillRect(lx, n.y + 3, bw * clamp(outs[i]), 5);
+    });
+    c.fillStyle = C.dim; c.font = "500 12.5px 'Geist Mono', monospace";
+    c.fillText("loss = data + ℛ_PDE + ℛ_IC/BC", N.x + 12, N.y + N.h - 30);
+    c.fillText("ℛ_PDE(x, y, t, T) → 0", N.x + 12, N.y + N.h - 13);
+    // readouts
+    var t = hours(st.u);
+    if (this.out.t.textContent !== t) this.out.t.textContent = t;
+    var qs = "x = " + (st.q.x * DOM).toFixed(1) + ", y = " + (st.q.y * DOM).toFixed(1) + " cm";
+    if (this.out.q.textContent !== qs) this.out.q.textContent = qs;
+    var cap = st.u < .2 ? "Hot fluid enters the olivine rock from the left. The grains (green) are still fresh."
+      : st.u < .75 ? "A reaction front crosses the rock: olivine dissolves, releasing Mg²⁺ into the fluid, and the grains grow rims of lizardite with magnetite and brucite."
+      : "Late stage: most grains are altered. The network returns the fluid chemistry and mineral fractions at any point and time in milliseconds.";
+    if (this.out.cap.textContent !== cap) this.out.cap.textContent = cap;
+  };
+  Anim.prototype.wave = function () {
+    var L = this.nodes, now = this.time, self = this;
+    for (var li = 0; li < 3; li++) for (var e = 0; e < 7; e++) {
+      var a = L[li][Math.random() * L[li].length | 0], b = L[li + 1][Math.random() * L[li + 1].length | 0];
+      self.pulses.push({ a: a, b: b, t0: now + li * .32, dur: .32 });
+    }
+  };
+  Anim.prototype.kick = function () {
+    var self = this;
+    if (this.raf || this.paused || !this.visible || document.hidden) return;
+    var last = null;
+    var loop = function (ts) {
+      if (self.paused || !self.visible || document.hidden) { self.raf = 0; return; }
+      if (last !== null) self.time += Math.min(.05, (ts - last) / 1000);
+      last = ts;
+      var w = Math.floor(self.time / .7); if (w !== self.lastWave) { self.lastWave = w; self.wave(); }
+      self.draw(); self.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  };
+  document.querySelectorAll(".rtp").forEach(function (el) { new Anim(el); });
+})();
+</script>
+
+</body>
+</html>

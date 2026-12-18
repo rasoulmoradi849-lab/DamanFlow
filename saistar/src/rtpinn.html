@@ -1,0 +1,299 @@
+<!--TITLE Reactive transport PINN models | SaiStar Program 3 -->
+<!--SEARCH Project page of ψ*lab Program 3 (reservoirs and subsurface energy, fast models for reservoirs and underground storage): reactive transport PINN models. Physics-informed neural networks trained on CrunchFlow reactive-transport simulations of olivine (Fo90) serpentinization to lizardite, magnetite and brucite in a 2-D porous domain, with inputs x, y, time and temperature (200–400 °C, up to 2400 h) and outputs of aqueous concentrations and mineral volume fractions. The trained model runs in the browser with ONNX Runtime Web in the DamarFlow model lab at rasoulmoradi849-lab.github.io/DamanFlow. Relevant to geologic hydrogen, mineral CO₂ storage and geothermal systems. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:13px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.rtp{border:1px solid var(--rule);border-radius:20px;background:var(--card);padding:20px}
+.rtp h3{font-size:20px}
+.rtp .cap{margin:6px 0 14px;color:var(--muted);font-size:16px;min-height:3.2em}
+.rtp canvas{display:block;width:100%;aspect-ratio:720/380;border-radius:12px;background:#06101f}
+.rtp .bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px;font-size:15.5px}
+.rtp .bar b{font-variant-numeric:tabular-nums}
+.rtp .bar button{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:7px 16px;font:inherit;font-size:15px;cursor:pointer}
+.rtp .bar button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rtp .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.rtp .legend li{display:flex;align-items:center;gap:8px}
+.rtp .legend i{width:13px;height:13px;border-radius:50%}
+.rtp .legend i.ramp{width:44px;height:10px;border-radius:5px;background:linear-gradient(90deg,#0d2350,#1f7a8c,#6cc0a8,#f2d16b)}
+.rtp .fine{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.eqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eqs .card code{display:block;font:500 15px 'Geist Mono',monospace;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px;border-radius:24px;background:var(--navy);color:#fff}
+.lab h2{color:#fff}
+.lab p{color:rgba(255,255,255,.8);margin-top:10px}
+.lab ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lab li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:15px;color:#d8e2f2;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+.lab li b{color:var(--sky);font-weight:600}
+.lab .ctas{margin-top:20px}
+@media(min-width:981px){.steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:980px){.sysfacts{margin-top:8px}.eqs,.look{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.rtp{padding:14px}.rtp .cap{min-height:5em}.rtp .bar button{margin-left:0}.lab{padding:22px}.lab li{grid-template-columns:90px minmax(0,1fr)}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="porous-media.html">Program 3 · Reservoirs and subsurface energy</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 3 project</span>
+    <h1>Reactive transport PINN models</h1>
+    <p class="sub">Physics-informed neural networks that learn how fluids, dissolved species and minerals evolve together in rock. The first model is trained on reactive-transport simulations of olivine serpentinization, the water–rock reaction behind natural hydrogen and mineral CO₂ storage, and answers in milliseconds what a full simulation takes hours to compute.</p>
+    <div class="ctas"><a class="btn grad" href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">Run the model in your browser ↗</a><a class="btn line" href="#flow">How it works</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>System</dt><dd>Olivine (Fo90) reacting to lizardite, magnetite and brucite</dd></div>
+    <div><dt>Domain</dt><dd>2-D porous medium, 5.17 × 5.17 cm</dd></div>
+    <div><dt>Inputs</dt><dd>x, y, time and temperature</dd></div>
+    <div><dt>Outputs</dt><dd>9 aqueous species and 4 mineral volume fractions</dd></div>
+    <div><dt>Training</dt><dd>CrunchFlow simulations, 200–400 °C, 0.013–2400 h</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustration</span><h2>From the reaction front to the network</h2></div><p>On the left, hot fluid enters a porous olivine rock and a reaction front sweeps through it. On the right, the trained network takes a point in space and time and returns the chemistry and mineralogy there, without running the simulation again.</p></div>
+  <section class="rtp" aria-label="Animated illustration: olivine serpentinization in a porous domain and a PINN evaluating it">
+    <h3>Serpentinization, learned by a PINN</h3>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas role="img" aria-label="Left: green olivine grains in a porous rock; fluid enters from the left and the grains grow pale lizardite rims with black magnetite and white brucite as a front of dissolved magnesium moves across. Right: a neural network with inputs x, y, t and T sends signals through two hidden layers to outputs for Mg2+, lizardite, magnetite and brucite at the query point marked in the rock."></canvas>
+    <div class="bar">
+      <span>Reaction time: <b class="n-t">0 h</b></span>
+      <span>Temperature: <b>300 °C</b></span>
+      <span>Query point: <b class="n-q">x = 0, y = 0 cm</b></span>
+      <button type="button" class="toggle">Pause</button>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#5f9e3a"></i>Olivine</li>
+      <li><i style="background:#cfd98c"></i>Lizardite (serpentine)</li>
+      <li><i style="background:#1b1b1b;box-shadow:inset 0 0 0 1px #888"></i>Magnetite</li>
+      <li><i style="background:#f1ecf7;box-shadow:inset 0 0 0 1px #999"></i>Brucite</li>
+      <li><i class="ramp"></i>Dissolved Mg²⁺, low to high</li>
+    </ul>
+    <p class="fine">Illustration drawn in your browser: a schematic of the reaction and of how the network is queried, not output from the trained model. The real model runs in the <a href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">DamarFlow model lab</a>.</p>
+  </section>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Physics in the loss</span><h2>Trained on the data and on the rules</h2></div><p>A PINN is penalised not only for missing the simulated fields but also for breaking the equations that govern them, so its predictions stay physically consistent between and beyond the training points.</p></div>
+  <div class="eqs">
+    <article class="card"><div class="ico">∂c</div><h3>Reactive transport</h3><code>∂c/∂t + ∇·(uc − D∇c) = R(c,T)</code><p>Advection, diffusion and reaction of each dissolved species; the residual is driven towards zero over space, time and temperature.</p></article>
+    <article class="card"><div class="ico">K</div><h3>Reaction equilibrium</h3><code>ln Q − ln K(T) → 0</code><p>Temperature-dependent equilibrium links fluid chemistry to the minerals that dissolve and precipitate.</p></article>
+    <article class="card"><div class="ico">Σ</div><h3>Conservation</h3><code>ℛ<sub>mass</sub> → 0</code><p>Mass balance, initial and boundary conditions enter the loss alongside the simulation data.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Workflow</span><h2>From numerical physics to a deployable model</h2></div><p>The same five steps carry over from this benchmark to reservoir and storage problems in Program 3.</p></div>
+  <div class="steps five">
+    <div class="step"><h3>Define</h3><p>Geometry, mineralogy, fluid chemistry, initial state and boundary conditions.</p></div>
+    <div class="step"><h3>Simulate</h3><p>High-fidelity CrunchFlow runs across space, time and temperature.</p></div>
+    <div class="step"><h3>Learn</h3><p>PINNs, neural operators or hybrid models trained on data and physics.</p></div>
+    <div class="step"><h3>Validate</h3><p>Fields and minerals compared with held-out simulations and conservation residuals.</p></div>
+    <div class="step"><h3>Deploy</h3><p>The validated surrogate served in an interactive interface or API.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Applications</span><h2>Where fast reactive-transport models matter</h2></div><p>Wherever water, rock and heat react, a surrogate turns a single slow simulation into a scenario tool.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">H₂</div><h3>Geologic hydrogen</h3><p>Serpentinization of iron-bearing olivine is a natural source of hydrogen. Fast models help map where and how quickly it forms.</p></article>
+    <article class="card"><div class="ico">CO₂</div><h3>Mineral CO₂ storage</h3><p>The same olivine-rich rocks can lock CO₂ into carbonates. See the related <a class="more" href="olivine-water.html">olivine–water simulations</a></p></article>
+    <article class="card"><div class="ico">ΔT</div><h3>Geothermal systems</h3><p>Temperature-sensitive dissolution and precipitation change porosity and flow paths in hot reservoirs.</p></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="lab">
+    <div>
+      <span class="kicker">DamarFlow model lab</span>
+      <h2>Run the trained model</h2>
+      <p>The trained network runs directly in your browser with ONNX Runtime Web, with no server involved. Pick a dissolved species or mineral, a temperature and a reaction time, and see the predicted field across the domain.</p>
+      <div class="ctas"><a class="btn grad" href="https://rasoulmoradi849-lab.github.io/DamanFlow/#lab" target="_blank" rel="noopener">Open the model lab ↗</a><a class="btn line" href="https://rasoulmoradi849-lab.github.io/DamanFlow/" target="_blank" rel="noopener">DamarFlow project site ↗</a></div>
+    </div>
+    <ul>
+      <li><b>Species</b><span>H⁺, Mg²⁺, Fe²⁺, O₂(aq), SiO₂(aq), Na⁺, Cl⁻, HCO₃⁻, tracer</span></li>
+      <li><b>Minerals</b><span>Olivine Fo90, lizardite, magnetite, brucite</span></li>
+      <li><b>Controls</b><span>Temperature 200–400 °C, reaction time up to 2400 h</span></li>
+      <li><b>Caveat</b><span>Predictions outside the training range, or for low-abundance minerals at early times, are less certain.</span></li>
+    </ul>
+  </div>
+  <p class="note">Interested in reactive-transport surrogates for your system? <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(function () {
+  "use strict";
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var C = { bg: "#06101f", ol: "#5f9e3a", liz: "#cfd98c", mag: "#1b1b1b", bru: "#f1ecf7", edge: "rgba(150,175,215,.16)", node: "#16284d", txt: "#d8e2f2", dim: "#8fa2c4", hi: "#ffcf6e" };
+  var RAMP = [[13, 35, 80], [31, 122, 140], [108, 192, 168], [242, 209, 107]];
+  var LOOP = 15;                                          // seconds per run
+  var DOM = 5.17;                                         // cm
+  function ramp(v) {
+    v = Math.max(0, Math.min(.999, v)) * 3; var i = v | 0, f = v - i, a = RAMP[i], b = RAMP[i + 1];
+    return "rgb(" + (a[0] + (b[0] - a[0]) * f | 0) + "," + (a[1] + (b[1] - a[1]) * f | 0) + "," + (a[2] + (b[2] - a[2]) * f | 0) + ")";
+  }
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function hours(u) { var h = .013 * Math.pow(2400 / .013, u); return h < 1 ? h.toFixed(2) + " h" : h < 10 ? h.toFixed(1) + " h" : Math.round(h) + " h"; }
+
+  function Anim(root) {
+    this.root = root; this.cv = root.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
+    this.out = { cap: root.querySelector(".cap"), t: root.querySelector(".n-t"), q: root.querySelector(".n-q") };
+    this.btn = root.querySelector(".toggle");
+    this.paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.time = this.paused ? LOOP * .62 : 0; this.visible = false; this.raf = 0; this.pulses = []; this.lastWave = -1;
+    var r = rng(5), g = [], tries = 0;
+    while (g.length < 46 && tries++ < 4000) {             // non-overlapping grains in unit coordinates
+      var c = { x: .05 + .9 * r(), y: .06 + .88 * r(), r: .045 + .04 * r() }, ok = true;
+      for (var i = 0; i < g.length; i++) { var dx = g[i].x - c.x, dy = g[i].y - c.y; if (dx * dx + dy * dy < Math.pow(g[i].r + c.r + .012, 2)) { ok = false; break; } }
+      if (ok) {
+        c.mag = []; for (var k = 0; k < 6; k++) c.mag.push({ a: r() * 6.283, d: .78 + .18 * r(), th: .25 + .7 * r() });
+        c.bru = []; for (k = 0; k < 2; k++) c.bru.push({ a: r() * 6.283, th: .5 + .4 * r() });
+        c.lag = r() * .06; g.push(c);
+      }
+    }
+    this.grains = g;
+    var self = this;
+    this.btn.textContent = this.paused ? "Play" : "Pause";
+    this.btn.addEventListener("click", function () { self.paused = !self.paused; self.btn.textContent = self.paused ? "Play" : "Pause"; self.kick(); });
+    window.addEventListener("resize", function () { self.resize(); });
+    document.addEventListener("visibilitychange", function () { self.kick(); });
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .1 }).observe(this.cv);
+    this.resize();
+  }
+  Anim.prototype.layout = function () {
+    var w = this.cv.clientWidth || 720;
+    if (w < 560) { this.W = 480; this.H = 660; this.F = { x: 12, y: 34, w: 456, h: 340 }; this.N = { x: 12, y: 396, w: 456, h: 250 }; }
+    else { this.W = 720; this.H = 380; this.F = { x: 14, y: 34, w: 404, h: 332 }; this.N = { x: 436, y: 14, w: 276, h: 352 }; }
+    this.cv.style.aspectRatio = this.W + " / " + this.H;
+    var N = this.N, cols = [.09, .32, .52, .69], cnt = [4, 7, 7, 4], self = this;
+    this.nodes = cnt.map(function (n, ci) {
+      var top = N.y + N.h * .12, span = N.h * .62, arr = [];
+      for (var i = 0; i < n; i++) arr.push({ x: N.x + N.w * cols[ci], y: top + span * (n === 1 ? .5 : i / (n - 1)) });
+      return arr;
+    });
+    this.inLab = ["x", "y", "t", "T"]; this.outLab = ["Mg²⁺", "Lizardite", "Magnetite", "Brucite"];
+  };
+  Anim.prototype.resize = function () {
+    this.layout();
+    var d = Math.min(window.devicePixelRatio || 1, 2), w = this.cv.clientWidth || this.W;
+    this.S = w / this.W * d; this.cv.width = Math.round(this.W * this.S); this.cv.height = Math.round(this.H * this.S);
+    this.draw();
+  };
+  Anim.prototype.state = function () {
+    var u = (this.time % LOOP) / LOOP;
+    var s = -.08 + 1.2 * Math.min(1, u / .9);               // reaction front position (0..1 across the domain)
+    var ph = this.time * .23;
+    var q = { x: .5 + .38 * Math.sin(ph * 1.7), y: .5 + .36 * Math.sin(ph * 2.3 + 1) };
+    return { u: u, s: s, q: q };
+  };
+  Anim.prototype.prog = function (gx, lag, st) { return clamp((st.s - gx - lag) / .2) * clamp(st.u * 1.6); };
+  Anim.prototype.conc = function (fx, fy, st) {
+    var d = (fx - st.s) / .11;
+    return (fx < st.s ? .34 : .05) + .62 * Math.exp(-d * d) + .04 * Math.sin(fy * 11 + fx * 5);
+  };
+  Anim.prototype.draw = function () {
+    var c = this.ctx, F = this.F, N = this.N, st = this.state(), self = this, i, j;
+    c.setTransform(this.S, 0, 0, this.S, 0, 0);
+    c.fillStyle = C.bg; c.fillRect(0, 0, this.W, this.H);
+    // fluid concentration field
+    var nx = 46, ny = 38, cw = F.w / nx, ch = F.h / ny;
+    for (i = 0; i < nx; i++) for (j = 0; j < ny; j++) { c.fillStyle = ramp(this.conc((i + .5) / nx, (j + .5) / ny, st)); c.fillRect(F.x + i * cw, F.y + j * ch, cw + .6, ch + .6); }
+    // grains
+    var sc = Math.min(F.w, F.h);
+    this.grains.forEach(function (g) {
+      var x = F.x + g.x * F.w, y = F.y + g.y * F.h, R = g.r * sc, p = self.prog(g.x, g.lag, st);
+      c.fillStyle = C.liz; c.beginPath(); c.arc(x, y, R, 0, 6.283); c.fill();
+      c.fillStyle = C.ol; c.beginPath(); c.arc(x, y, R * Math.sqrt(1 - .92 * p), 0, 6.283); c.fill();
+      c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = 1; c.beginPath(); c.arc(x, y, R, 0, 6.283); c.stroke();
+      g.bru.forEach(function (b) { if (p > b.th) { c.fillStyle = C.bru; c.beginPath(); c.ellipse(x + Math.cos(b.a) * R * .82, y + Math.sin(b.a) * R * .82, R * .26, R * .17, b.a, 0, 6.283); c.fill(); } });
+      g.mag.forEach(function (m) { if (p > m.th) { c.fillStyle = C.mag; c.beginPath(); c.arc(x + Math.cos(m.a) * R * m.d, y + Math.sin(m.a) * R * m.d, Math.max(1.4, R * .1), 0, 6.283); c.fill(); } });
+    });
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 1; c.strokeRect(F.x, F.y, F.w, F.h);
+    // labels and inflow arrows
+    c.font = "600 13px system-ui, sans-serif"; c.textBaseline = "middle"; c.fillStyle = C.txt; c.textAlign = "left";
+    c.fillText("Porous olivine rock · 2-D", F.x, F.y - 15);
+    c.textAlign = "right"; c.fillStyle = C.dim; c.fillText("flow: left → right", F.x + F.w, F.y - 15); c.textAlign = "left";
+    for (j = 0; j < 4; j++) { var ay = F.y + F.h * (.2 + .2 * j), off = (this.time * 18) % 14; c.strokeStyle = "rgba(255,207,110,.75)"; c.lineWidth = 2; c.beginPath(); c.moveTo(F.x + 2 + off, ay); c.lineTo(F.x + 10 + off, ay); c.lineTo(F.x + 6 + off, ay - 3); c.moveTo(F.x + 10 + off, ay); c.lineTo(F.x + 6 + off, ay + 3); c.stroke(); }
+    // query point
+    var qx = F.x + st.q.x * F.w, qy = F.y + st.q.y * F.h;
+    c.strokeStyle = C.hi; c.lineWidth = 2; c.beginPath(); c.arc(qx, qy, 8, 0, 6.283); c.stroke();
+    c.beginPath(); c.moveTo(qx - 13, qy); c.lineTo(qx - 4, qy); c.moveTo(qx + 4, qy); c.lineTo(qx + 13, qy); c.moveTo(qx, qy - 13); c.lineTo(qx, qy - 4); c.moveTo(qx, qy + 4); c.lineTo(qx, qy + 13); c.stroke();
+    // link from query point to the input layer
+    var in0 = this.nodes[0];
+    c.setLineDash([4, 5]); c.strokeStyle = "rgba(255,207,110,.45)"; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(qx, qy); c.lineTo(in0[0].x - 14, (in0[0].y + in0[3].y) / 2); c.stroke(); c.setLineDash([]);
+    // network panel
+    c.fillStyle = "rgba(255,255,255,.03)"; c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = 1;
+    if (c.roundRect) { c.beginPath(); c.roundRect(N.x, N.y, N.w, N.h, 12); c.fill(); c.stroke(); } else { c.fillRect(N.x, N.y, N.w, N.h); }
+    c.fillStyle = C.txt; c.fillText("PINN surrogate", N.x + 12, N.y + 16);
+    c.strokeStyle = C.edge; c.lineWidth = 1; c.beginPath();
+    for (i = 0; i < 3; i++) this.nodes[i].forEach(function (a) { self.nodes[i + 1].forEach(function (b) { c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); }); });
+    c.stroke();
+    // pulses travelling through the layers
+    var now = this.time;
+    this.pulses = this.pulses.filter(function (p) { return now - p.t0 < p.dur; });
+    this.pulses.forEach(function (p) { var f = (now - p.t0) / p.dur; if (f < 0) return; c.fillStyle = C.hi; c.globalAlpha = Math.sin(f * 3.1416); c.beginPath(); c.arc(p.a.x + (p.b.x - p.a.x) * f, p.a.y + (p.b.y - p.a.y) * f, 2.4, 0, 6.283); c.fill(); c.globalAlpha = 1; });
+    // outputs at the query point
+    var pq = 0, k = 0; this.grains.forEach(function (g) { var dx = g.x - st.q.x, dy = g.y - st.q.y, w = Math.exp(-(dx * dx + dy * dy) / .012); pq += w * self.prog(g.x, g.lag, st); k += w; });
+    pq = k > 1e-6 ? pq / k : self.prog(st.q.x, 0, st);
+    var outs = [clamp(this.conc(st.q.x, st.q.y, st)), .85 * pq, .5 * Math.pow(pq, 1.5), .9 * clamp((pq - .35) / .65)];
+    var ins = [st.q.x, st.q.y, st.u, .6];
+    this.nodes.forEach(function (col, ci) {
+      col.forEach(function (n, ni) {
+        var v = ci === 0 ? ins[ni] : ci === 3 ? outs[ni] : .35 + .3 * Math.sin(now * 2.1 + ni * 1.7 + ci);
+        c.fillStyle = C.node; c.beginPath(); c.arc(n.x, n.y, 8, 0, 6.283); c.fill();
+        c.fillStyle = "rgba(255,207,110," + (.15 + .75 * v).toFixed(3) + ")"; c.beginPath(); c.arc(n.x, n.y, 6, 0, 6.283); c.fill();
+      });
+    });
+    c.font = "600 13px system-ui, sans-serif"; c.fillStyle = C.txt;
+    c.textAlign = "right"; this.nodes[0].forEach(function (n, i) { c.fillText(self.inLab[i], n.x - 13, n.y); });
+    c.textAlign = "left";
+    var bw = N.x + N.w - (this.nodes[3][0].x + 14) - 10;
+    this.nodes[3].forEach(function (n, i) {
+      var lx = n.x + 14; c.fillStyle = C.txt; c.fillText(self.outLab[i], lx, n.y - 7);
+      c.fillStyle = "rgba(255,255,255,.12)"; c.fillRect(lx, n.y + 3, bw, 5);
+      c.fillStyle = i === 0 ? ramp(outs[0]) : i === 1 ? C.liz : i === 2 ? "#9aa3ad" : C.bru; c.fillRect(lx, n.y + 3, bw * clamp(outs[i]), 5);
+    });
+    c.fillStyle = C.dim; c.font = "500 12.5px 'Geist Mono', monospace";
+    c.fillText("loss = data + ℛ_PDE + ℛ_IC/BC", N.x + 12, N.y + N.h - 30);
+    c.fillText("ℛ_PDE(x, y, t, T) → 0", N.x + 12, N.y + N.h - 13);
+    // readouts
+    var t = hours(st.u);
+    if (this.out.t.textContent !== t) this.out.t.textContent = t;
+    var qs = "x = " + (st.q.x * DOM).toFixed(1) + ", y = " + (st.q.y * DOM).toFixed(1) + " cm";
+    if (this.out.q.textContent !== qs) this.out.q.textContent = qs;
+    var cap = st.u < .2 ? "Hot fluid enters the olivine rock from the left. The grains (green) are still fresh."
+      : st.u < .75 ? "A reaction front crosses the rock: olivine dissolves, releasing Mg²⁺ into the fluid, and the grains grow rims of lizardite with magnetite and brucite."
+      : "Late stage: most grains are altered. The network returns the fluid chemistry and mineral fractions at any point and time in milliseconds.";
+    if (this.out.cap.textContent !== cap) this.out.cap.textContent = cap;
+  };
+  Anim.prototype.wave = function () {
+    var L = this.nodes, now = this.time, self = this;
+    for (var li = 0; li < 3; li++) for (var e = 0; e < 7; e++) {
+      var a = L[li][Math.random() * L[li].length | 0], b = L[li + 1][Math.random() * L[li + 1].length | 0];
+      self.pulses.push({ a: a, b: b, t0: now + li * .32, dur: .32 });
+    }
+  };
+  Anim.prototype.kick = function () {
+    var self = this;
+    if (this.raf || this.paused || !this.visible || document.hidden) return;
+    var last = null;
+    var loop = function (ts) {
+      if (self.paused || !self.visible || document.hidden) { self.raf = 0; return; }
+      if (last !== null) self.time += Math.min(.05, (ts - last) / 1000);
+      last = ts;
+      var w = Math.floor(self.time / .7); if (w !== self.lastWave) { self.lastWave = w; self.wave(); }
+      self.draw(); self.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  };
+  document.querySelectorAll(".rtp").forEach(function (el) { new Anim(el); });
+})();
+</script>
