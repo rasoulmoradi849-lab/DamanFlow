@@ -1,0 +1,419 @@
+<!--TITLE pH-responsive drug co-delivery on graphene oxide | SaiStar Program 5 -->
+<!--SEARCH Project page of ψ*lab Program 5 (biomedical systems, drug delivery and biomaterials by design): all-atom molecular dynamics in GROMACS of doxorubicin (DOX) and curcumin (CUR) co-loaded on graphene oxide (GO) nanosheets at pH 7.4 (blood) and pH 5.0 (tumour endosome), testing pH-triggered selective release with interaction energies, adsorbed fraction, π–π ring stacking and convergence checks under a pre-registered analysis plan. Includes animated illustrations of the molecules on the graphene oxide sheet and of the carrier's path from the bloodstream through a protein corona, receptor-mediated uptake and the acidic endosome to DNA in the nucleus. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:13px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.viz{border:1px solid var(--rule);border-radius:20px;background:var(--card);padding:20px}
+.viz h3{font-size:20px}
+.viz .cap{margin:6px 0 14px;color:var(--muted);font-size:16px;min-height:3.2em}
+.viz canvas{display:block;width:100%;border-radius:14px;background:#050b19}
+.viz .bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px;font-size:15.5px}
+.viz .bar b{font-variant-numeric:tabular-nums}
+.viz .bar button{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:7px 16px;font:inherit;font-size:15px;cursor:pointer}
+.viz .bar button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.viz .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.viz .legend li{display:flex;align-items:center;gap:8px}
+.viz .legend i{width:13px;height:13px;border-radius:50%}
+.viz .legend i.hex{border-radius:2px;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.viz .fine{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.status{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px;border-radius:24px;background:var(--navy);color:#fff}
+.status h2{color:#fff}
+.status p{color:rgba(255,255,255,.8);margin-top:10px}
+.status ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.status li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:15px;color:#d8e2f2;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px}
+.status li i{font-style:normal;color:var(--sky)}
+@media(min-width:981px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.sysfacts{margin-top:8px}.look{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.viz{padding:14px}.viz .cap{min-height:5em}.viz .bar button{margin-left:0}.status{padding:22px}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 5 · Drug delivery and biomaterials by design</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 5 project</span>
+    <h1>pH-responsive co-delivery of doxorubicin and curcumin</h1>
+    <p class="sub">Graphene oxide nanosheets can carry several drugs at once. This study uses molecular dynamics to ask whether a graphene-oxide carrier loaded with the anticancer drug doxorubicin and the natural compound curcumin holds both at the neutral pH of blood, and lets doxorubicin go selectively in the acidic interior of a tumour cell.</p>
+    <div class="ctas"><a class="btn grad" href="#molecules">See the molecules</a><a class="btn line" href="#journey">Follow the carrier</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Carrier</dt><dd>Graphene oxide nanosheet with hydroxyl, epoxy and carboxyl groups</dd></div>
+    <div><dt>Drugs</dt><dd>Doxorubicin (DOX) and curcumin (CUR), alone and co-loaded</dd></div>
+    <div><dt>Conditions</dt><dd>pH 7.4 (blood) and pH 5.0 (tumour endosome)</dd></div>
+    <div><dt>Method</dt><dd>All-atom molecular dynamics in GROMACS, 30 ns production runs</dd></div>
+    <div><dt>Analysis</dt><dd>Interaction energies, adsorbed fraction, π–π stacking, convergence</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="molecules"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustration · molecular view</span><h2>Two drugs on one sheet</h2></div><p>Both drugs are flat, ring-rich molecules that lie on the graphene oxide by π–π stacking. Doxorubicin also carries a positive charge, so it feels the sheet's negatively charged carboxyl groups, and those groups change with pH.</p></div>
+  <section class="viz mol" aria-label="Animated illustration: doxorubicin and curcumin on a graphene oxide sheet at pH 7.4 and pH 5.0">
+    <h3>pH switch on a graphene oxide carrier</h3>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas role="img" aria-label="A graphene oxide sheet in perspective with orange doxorubicin and yellow curcumin molecules lying on it. When the pH drops from 7.4 to 5.0, protons arrive, the sheet's carboxyl groups lose their charge and doxorubicin lifts off while curcumin stays."></canvas>
+    <div class="bar">
+      <span>pH: <b class="n-ph">7.4</b></span>
+      <span>DOX on sheet: <b class="n-dox">4 / 4</b></span>
+      <span>CUR on sheet: <b class="n-cur">4 / 4</b></span>
+      <button type="button" class="toggle">Pause</button>
+    </div>
+    <ul class="legend">
+      <li><i class="hex" style="background:#ff8a4c"></i>Doxorubicin (DOX)</li>
+      <li><i class="hex" style="background:#ffd23c"></i>Curcumin (CUR)</li>
+      <li><i style="background:#5b7bb5"></i>Graphene oxide</li>
+      <li><i style="background:#ff4f6d"></i>Oxygen groups</li>
+      <li><i style="background:#39d5ff"></i>COO⁻ charge</li>
+      <li><i style="background:#f4f7ff"></i>H⁺</li>
+    </ul>
+    <p class="fine">Illustration drawn in your browser. It shows the hypothesis the simulations test, not their results.</p>
+  </section>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Research questions</span><h2>What the simulations test</h2></div><p>The analysis plan and the criteria for each verdict were written down before the production runs finished.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">H1</div><h3>Selective release at low pH</h3><p>Does lowering the pH from 7.4 to 5.0 weaken doxorubicin's hold on graphene oxide clearly more than curcumin's, as a pH-triggered release would need?</p></article>
+    <article class="card"><div class="ico">H2</div><h3>Effect of co-loading</h3><p>Does sharing the sheet with curcumin change how doxorubicin binds, compared with a doxorubicin-only carrier?</p></article>
+    <article class="card"><div class="ico">π–π</div><h3>Drug–drug stacking</h3><p>How often do doxorubicin and curcumin stack on each other rather than on the sheet, and does that hold them together on release?</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="journey"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustration · cell view</span><h2>From the bloodstream to the nucleus</h2></div><p>The molecular question matters because of where the carrier travels: through blood proteins, into the cell by a receptor protein, into an acidic endosome, and finally to the DNA that doxorubicin acts on.</p></div>
+  <section class="viz trip" aria-label="Animated illustration: the drug carrier's path from a blood vessel into a tumour cell">
+    <h3>The carrier's journey</h3>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas role="img" aria-label="A graphene oxide carrier with drugs drifts through a blood vessel and collects blood proteins. It binds a receptor protein in the cell membrane, is wrapped into an endosome whose pH drops, and releases doxorubicin, which travels to the nucleus and slots into the DNA double helix while curcumin stays on the carrier."></canvas>
+    <div class="bar">
+      <span>Stage: <b class="n-stage">Bloodstream</b></span>
+      <span>Local pH: <b class="n-ph2">7.4</b></span>
+      <button type="button" class="toggle">Pause</button>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#a78bfa"></i>Blood proteins (corona)</li>
+      <li><i style="background:#2dd4bf"></i>Receptor proteins</li>
+      <li><i style="background:#94a3c8"></i>Lipid membrane</li>
+      <li><i class="hex" style="background:#ff8a4c"></i>Doxorubicin</li>
+      <li><i class="hex" style="background:#ffd23c"></i>Curcumin</li>
+      <li><i style="background:#60a5fa"></i>DNA</li>
+    </ul>
+    <p class="fine">Schematic illustration, not to scale and not simulation output. The study itself simulates the molecular step shown above.</p>
+  </section>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Methods</span><h2>How the study is run</h2></div><p>Replicate runs with different random seeds, a fixed analysis window and a convergence check keep the comparison honest.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Build</h3><p>Graphene oxide sheets with pH-appropriate protonation of their carboxyl groups, doxorubicin and curcumin, water and ions.</p></div>
+    <div class="step"><h3>Simulate</h3><p>GROMACS energy minimisation, NVT and NPT equilibration, then 30 ns production runs for each system and seed.</p></div>
+    <div class="step"><h3>Measure</h3><p>Drug–sheet interaction energies, fraction of drug adsorbed within 0.45 nm, and DOX–CUR ring stacking within 0.5 nm.</p></div>
+    <div class="step"><h3>Test</h3><p>Convergence over the last 15 ns, then the H1 verdict by the pre-registered criteria; other comparisons are labelled exploratory.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="status">
+    <div>
+      <span class="kicker">Status</span>
+      <h2>Results in analysis</h2>
+      <p>The production simulations are complete and being analysed. Findings will be posted here with the study's publication.</p>
+      <div class="ctas"><a class="btn grad" href="./#contact">Discuss a drug-delivery project</a></div>
+    </div>
+    <ul>
+      <li><i>✓</i><span>Systems built and equilibrated at pH 7.4 and 5.0</span></li>
+      <li><i>✓</i><span>30 ns production runs, including a doxorubicin-only reference</span></li>
+      <li><i>◐</i><span>Energies, adsorption, stacking and convergence analysis</span></li>
+      <li><i>○</i><span>Comparison with the experimental literature and a short communication</span></li>
+    </ul>
+  </div>
+  <p class="note">The same methods apply to other carriers and drugs: polymer and lipid nanoparticles, porous silica, MOFs and protein–drug binding. <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(function () {
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  var COL = { dox: "#ff8a4c", doxF: "rgba(255,138,76,.30)", cur: "#ffd23c", curF: "rgba(255,210,60,.26)", O: "#ff4f6d", go: "rgba(120,155,220,.55)", charge: "#39d5ff", H: "#f4f7ff",
+    prot: ["#a78bfa", "#c4b5fd", "#8b5cf6"], rec: "#2dd4bf", lipid: "#94a3c8", dna1: "#60a5fa", dna2: "#f472b6", txt: "#dfe7f5", dim: "#8fa2c4" };
+
+  // shared player: visibility, pause button, fixed-step clock
+  function Player(root, W, H, draw) {
+    var cv = root.querySelector("canvas"), ctx = cv.getContext("2d"), btn = root.querySelector(".toggle"), self = this;
+    this.t = reduce ? 9.5 : 0; this.paused = reduce; this.visible = false; this.raf = 0;
+    cv.style.aspectRatio = W + " / " + H;
+    function size() { var w = cv.clientWidth || W, d = Math.min(window.devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, 520 / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); render(); }
+    function render() { ctx.setTransform(self.S, 0, 0, self.S, 0, 0); draw(ctx, self.t, self); }
+    function kick() {
+      if (self.raf || self.paused || !self.visible || document.hidden) return;
+      var last = null;
+      var loop = function (ts) {
+        if (self.paused || !self.visible || document.hidden) { self.raf = 0; return; }
+        if (last !== null) self.t += Math.min(.05, (ts - last) / 1000);
+        last = ts; render(); self.raf = requestAnimationFrame(loop);
+      };
+      self.raf = requestAnimationFrame(loop);
+    }
+    btn.textContent = this.paused ? "Play" : "Pause";
+    btn.addEventListener("click", function () { self.paused = !self.paused; btn.textContent = self.paused ? "Play" : "Pause"; kick(); });
+    window.addEventListener("resize", size);
+    document.addEventListener("visibilitychange", kick);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; kick(); }, { threshold: .1 }).observe(cv);
+    size();
+  }
+  function set(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+  function glow(ctx, x, y, r, col, a) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  function hexPts(cx, cy, r, rot) { var p = []; for (var k = 0; k < 6; k++) { var a = rot + k * Math.PI / 3; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p; }
+
+  // ---------- molecule geometry (local units, ring radius 1) ----------
+  var S3 = Math.sqrt(3);
+  var DOX = { rings: [[-2.6, 0], [-.87, 0], [.87, 0], [2.6, 0]], sugar: [2.6, 2.7], atoms: [[-3.9, -1.2, "O"], [-.87, -2.0, "O"], [-.87, 2.0, "O"], [3.7, 4.0, "N"]] };
+  var CUR = { rings: [[-4.3, 0], [4.3, 0]], chain: [[-2.6, 0], [-1.9, -.9], [-1.0, 0], [0, -.9], [1.0, 0], [1.9, -.9], [2.6, 0]], atoms: [[0, -2.1, "O"], [-1.0, 1.3, "O"], [-5.9, -1.1, "O"], [5.9, -1.1, "O"]] };
+
+  // ---------- 1. molecular view ----------
+  (function () {
+    var root = document.querySelector(".viz.mol"); if (!root) return;
+    var W = 720, H = 400, LOOP = 18;
+    var out = { cap: root.querySelector(".cap"), ph: root.querySelector(".n-ph"), dox: root.querySelector(".n-dox"), cur: root.querySelector(".n-cur") };
+    function SP(a, b) { return [92 + a + .34 * b, 368 - .52 * b]; }      // sheet (a,b) -> screen, perspective plane
+    var r = rng(9), groups = [], carb = [], mols = [], water = [], ions = [];
+    for (var i = 0; i < 46; i++) groups.push({ a: 20 + r() * 520, b: 16 + r() * 290, oh: r() < .55 });
+    for (i = 0; i < 9; i++) carb.push({ a: 30 + i * 62 + r() * 10, b: 4 });
+    for (i = 0; i < 5; i++) carb.push({ a: 556, b: 30 + i * 60 });
+    var spots = [[120, 70], [300, 90], [450, 60], [210, 220], [390, 230], [110, 250], [270, 160], [470, 170]];
+    for (i = 0; i < 8; i++) mols.push({ kind: i % 2 ? "cur" : "dox", a: spots[i][0], b: spots[i][1], rot: r() * 3, h: 0, hx: 0, hy: 0, ph: r() * 6, seed: r() });
+    for (i = 0; i < 70; i++) water.push({ x: r() * W, y: r() * H, s: .3 + r() * .7, ph: r() * 6 });
+    for (i = 0; i < 26; i++) ions.push({ x: 140 + r() * 520, d: r(), sp: .6 + r() * .6 });
+    var sheet = null;
+    function buildSheet(S) {                                             // honeycomb rendered once per size
+      var c = document.createElement("canvas"); c.width = Math.round(W * S); c.height = Math.round(H * S);
+      var g = c.getContext("2d"); g.setTransform(S, 0, 0, S, 0, 0);
+      var p0 = SP(0, 0), p1 = SP(560, 0), p2 = SP(560, 320), p3 = SP(0, 320);
+      var grd = g.createLinearGradient(0, p2[1], 0, p0[1]); grd.addColorStop(0, "rgba(40,70,130,.35)"); grd.addColorStop(1, "rgba(70,110,190,.55)");
+      g.fillStyle = grd; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]); g.closePath(); g.fill();
+      g.strokeStyle = COL.go; g.lineWidth = .8; g.beginPath();
+      var R = 11, dx = R * S3, dy = R * 1.5;
+      for (var row = 0; row * dy <= 320 + R; row++) for (var col = -1; col * dx <= 560 + R; col++) {
+        var cx = col * dx + (row % 2 ? dx / 2 : 0), cy = row * dy;
+        var pts = hexPts(cx, cy, R, Math.PI / 6), ok = true;
+        for (var k = 0; k < 6; k++) if (pts[k][0] < 0 || pts[k][0] > 560 || pts[k][1] < 0 || pts[k][1] > 320) ok = false;
+        if (!ok) continue;
+        for (k = 0; k < 6; k++) { var q = SP(pts[k][0], pts[k][1]); if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }
+        q = SP(pts[0][0], pts[0][1]); g.lineTo(q[0], q[1]);
+      }
+      g.stroke();
+      g.strokeStyle = "rgba(150,190,255,.7)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.stroke();
+      groups.forEach(function (o) {
+        var p = SP(o.a, o.b); g.fillStyle = COL.O; g.beginPath(); g.arc(p[0], p[1] - 3, 3.1, 0, 6.283); g.fill();
+        if (o.oh) { g.fillStyle = COL.H; g.beginPath(); g.arc(p[0] + 3, p[1] - 7, 1.7, 0, 6.283); g.fill(); }
+      });
+      return c;
+    }
+    // map a molecule-local point to the screen: flat on the sheet when bound, turning to face the viewer as it lifts
+    function place(m, x, y, sc) {
+      var c = Math.cos(m.rot), s = Math.sin(m.rot), lx = (x * c - y * s) * sc, ly = (x * s + y * c) * sc;
+      var onSheet = SP(m.a + lx, m.b + ly), base = SP(m.a, m.b), k = ease(m.h / 70);
+      var fx = base[0] + lx * 1.05, fy = base[1] + ly * 1.05;
+      return [lerp(onSheet[0], fx, k) + m.hx, lerp(onSheet[1], fy, k) - m.h + m.hy];
+    }
+    function drawMol(ctx, m, t) {
+      var sc = 8.2, geo = m.kind === "dox" ? DOX : CUR, stroke = m.kind === "dox" ? COL.dox : COL.cur, fill = m.kind === "dox" ? COL.doxF : COL.curF;
+      var c0 = place(m, 0, 0, sc), sh = SP(m.a, m.b);                   // soft shadow on the sheet
+      glow(ctx, sh[0], sh[1], 46, "rgba(0,0,0,.55)", Math.max(.15, .5 - m.h / 300));
+      glow(ctx, c0[0], c0[1], 52, stroke, .14 + .06 * Math.sin(t * 2 + m.ph));
+      function poly(pts) { ctx.beginPath(); pts.forEach(function (p, i) { var q = place(m, p[0], p[1], sc); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }
+      ctx.lineJoin = "round"; ctx.lineWidth = 2;
+      geo.rings.forEach(function (rc) { poly(hexPts(rc[0], rc[1], 1, Math.PI / 6)); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.stroke(); });
+      if (geo.sugar) { poly(hexPts(geo.sugar[0], geo.sugar[1], .95, 0)); ctx.fillStyle = "rgba(255,138,76,.12)"; ctx.fill(); ctx.setLineDash([3, 2]); ctx.strokeStyle = stroke; ctx.stroke(); ctx.setLineDash([]); }
+      if (geo.chain) { ctx.beginPath(); geo.chain.forEach(function (p, i) { var q = place(m, p[0], p[1], sc); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.strokeStyle = stroke; ctx.lineWidth = 2.4; ctx.stroke(); }
+      geo.atoms.forEach(function (a) {
+        var q = place(m, a[0], a[1], sc);
+        if (a[2] === "N") { glow(ctx, q[0], q[1], 14, "rgba(57,213,255,.9)", .55); ctx.fillStyle = "#7dd3fc"; ctx.beginPath(); ctx.arc(q[0], q[1], 3.8, 0, 6.283); ctx.fill(); ctx.fillStyle = "#e0f2fe"; ctx.font = "700 10px system-ui"; ctx.fillText("+", q[0] + 4, q[1] - 6); }
+        else { ctx.fillStyle = COL.O; ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, 6.283); ctx.fill(); }
+      });
+    }
+    new Player(root, W, H, function (ctx, T, P) {
+      var t = T % LOOP, acid = ease((t - 6.5) / 1.6), fade = t > 16.6 ? (t - 16.6) / 1.4 : (T > LOOP && t < .5 ? 1 - t / .5 : 0);
+      if (!sheet || sheet.S !== P.S) { sheet = buildSheet(P.S); sheet.S = P.S; }
+      var bg = ctx.createRadialGradient(W * .6, H * .2, 40, W * .5, H * .5, 520); bg.addColorStop(0, "#0d1d3f"); bg.addColorStop(1, "#040915");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      water.forEach(function (w) { var y = (w.y + T * 8 * w.s) % H; ctx.fillStyle = "rgba(140,180,255," + (.08 + .1 * w.s) + ")"; ctx.beginPath(); ctx.arc(w.x + 6 * Math.sin(T * .6 + w.ph), y, 1.2 + w.s, 0, 6.283); ctx.fill(); });
+      if (acid > 0) { var tint = ctx.createLinearGradient(0, 0, 0, H); tint.addColorStop(0, "rgba(255,120,60," + (.14 * acid) + ")"); tint.addColorStop(1, "rgba(255,120,60,0)"); ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H); }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(sheet, 0, 0); ctx.restore();
+      // carboxyl groups: charged at pH 7.4, protonated at 5.0
+      carb.forEach(function (c, i) {
+        var p = SP(c.a, c.b), on = 1 - ease((t - 7.2 - i * .08) / .8);
+        ctx.fillStyle = "#c8d2e6"; ctx.beginPath(); ctx.arc(p[0], p[1] - 4, 3, 0, 6.283); ctx.fill();
+        ctx.fillStyle = COL.O; ctx.beginPath(); ctx.arc(p[0] - 4, p[1] - 9, 2.8, 0, 6.283); ctx.arc(p[0] + 4, p[1] - 9, 2.8, 0, 6.283); ctx.fill();
+        if (on > .02) glow(ctx, p[0], p[1] - 8, 15, "rgba(57,213,255,1)", .5 * on * (.8 + .2 * Math.sin(T * 4 + i)));
+        if (on < .98) { ctx.globalAlpha = 1 - on; ctx.fillStyle = COL.H; ctx.beginPath(); ctx.arc(p[0] + 6, p[1] - 14, 2, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+      });
+      // protons raining in when the pH drops
+      if (t > 6 && t < 9.5) ions.forEach(function (n) {
+        var f = (t - 6 - n.d * 1.6) / 1.8 * n.sp; if (f < 0 || f > 1) return;
+        var x = n.x - 60 * f, y = lerp(-10, 330 - n.d * 120, f);
+        glow(ctx, x, y, 10, "rgba(244,247,255,1)", .6 * (1 - f)); ctx.fillStyle = COL.H; ctx.font = "700 11px system-ui"; ctx.fillText("H⁺", x - 6, y + 4);
+      });
+      // molecules: DOX desorbs at low pH, CUR stays bound
+      var nd = 0, nc = 0;
+      mols.forEach(function (m, i) {
+        var off = m.kind === "dox" ? ease((t - 8.2 - m.seed * 1.4) / 2.6) : 0;
+        m.h = off * (70 + 80 * m.seed) + 1.2 * Math.sin(T * 2.2 + m.ph);
+        m.hx = off * 30 * Math.sin(T * .5 + m.ph); m.hy = off * 10 * Math.cos(T * .7 + m.ph);
+        if (off > 0) m.rot += .004 * off;
+        if (m.kind === "dox") { if (off < .5) nd++; } else nc++;
+      });
+      mols.slice().sort(function (x, y) { return (y.b - x.b) || (x.h - y.h); }).forEach(function (m) { drawMol(ctx, m, T); });
+      // π–π stacking hint between neighbouring bound DOX and CUR
+      for (var i2 = 0; i2 + 1 < mols.length; i2 += 2) {
+        var d = mols[i2], c2 = mols[i2 + 1]; if (d.h > 10) continue;
+        var p1 = place(d, 0, 0, 8.2), p2 = place(c2, 0, 0, 8.2); if (Math.hypot(p1[0] - p2[0], p1[1] - p2[1]) > 200) continue;
+        ctx.setLineDash([2, 5]); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      // labels
+      var u = P.u; ctx.save(); ctx.scale(u, u);
+      ctx.font = "600 13px system-ui, sans-serif"; ctx.fillStyle = COL.dim; ctx.fillText("graphene oxide", (92 + 10) / u, (368 + 22) / u);
+      var ph = lerp(7.4, 5.0, acid), pc = acid > .5 ? "rgba(255,138,76,.9)" : "rgba(57,213,255,.9)";
+      ctx.fillStyle = "rgba(5,11,25,.75)"; ctx.fillRect(14 / u, 14 / u, 150, 54); ctx.strokeStyle = pc; ctx.lineWidth = 1; ctx.strokeRect(14 / u + .5, 14 / u + .5, 150, 54);
+      ctx.fillStyle = "#fff"; ctx.font = "700 22px system-ui, sans-serif"; ctx.fillText("pH " + ph.toFixed(1), 14 / u + 12, 14 / u + 26);
+      ctx.fillStyle = COL.dim; ctx.font = "500 12px system-ui, sans-serif"; ctx.fillText(acid > .5 ? "tumour endosome" : "bloodstream", 14 / u + 12, 14 / u + 45);
+      ctx.restore();
+      if (fade > 0) { ctx.globalAlpha = Math.min(1, fade); ctx.fillStyle = "#050b19"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+      set(out.ph, ph.toFixed(1)); set(out.dox, nd + " / 4"); set(out.cur, nc + " / 4");
+      set(out.cap, t < 6.5 ? "At pH 7.4 both drugs lie flat on the sheet. Doxorubicin's positive amine (blue +) is held by the sheet's charged carboxyl groups (blue glow), and the drugs stack on each other."
+        : t < 9 ? "The pH falls to 5.0: protons arrive and the carboxyl groups take them up, so the sheet loses much of its negative charge."
+        : "Without that electrostatic pull doxorubicin can lift off and be released, while curcumin, held mainly by π–π stacking, stays on the carrier. This is the selective release the simulations test.");
+    });
+  })();
+
+  // ---------- 2. cell journey ----------
+  (function () {
+    var root = document.querySelector(".viz.trip"); if (!root) return;
+    var W = 720, H = 380, LOOP = 20;
+    var out = { cap: root.querySelector(".cap"), stage: root.querySelector(".n-stage"), ph2: root.querySelector(".n-ph2") };
+    var r = rng(21), MX = 318;
+    function memX(y) { return MX + 16 * Math.sin(y / 52); }
+    var prot = [], rbc = [], dna = { x0: 528, x1: 690, y: 262 }, recY = [78, 196, 312];
+    for (var i = 0; i < 6; i++) prot.push({ x: 30 + r() * 250, y: 30 + r() * 300, rot: r() * 6, s: .8 + r() * .35, c: COL.prot[i % 3], slot: i, ph: r() * 6 });
+    for (i = 0; i < 4; i++) rbc.push({ x: r() * 300, y: 20 + r() * 340, ph: r() * 6 });
+    var drugs = [];
+    for (i = 0; i < 5; i++) drugs.push({ kind: i < 3 ? "dox" : "cur", ox: [-12, 2, 14, -6, 9][i], oy: [-8, 9, -4, 4, -12][i], tx: dna.x0 + 30 + i * 34, delay: i * .025 });
+    function ribbon(ctx, x, y, len, amp, turns, ang, w, col, t) {   // a helix drawn as a twisting ribbon
+      var c = Math.cos(ang), s = Math.sin(ang), n = 26, px, py;
+      for (var k = 0; k <= n; k++) {
+        var f = k / n, ph = f * turns * 6.283 + t, ax = (f - .5) * len, ay = amp * Math.sin(ph);
+        var X = x + ax * c - ay * s, Y = y + ax * s + ay * c;
+        if (k) { ctx.strokeStyle = col; ctx.lineWidth = w * (.45 + .55 * Math.abs(Math.cos(ph))); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(X, Y); ctx.stroke();
+          if (Math.cos(ph) > .3) { ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = w * .25; ctx.beginPath(); ctx.moveTo(px, py - w * .15); ctx.lineTo(X, Y - w * .15); ctx.stroke(); } }
+        px = X; py = Y;
+      }
+    }
+    function protein(ctx, x, y, s, rot, col, t) {
+      ctx.lineCap = "round";
+      glow(ctx, x, y, 26 * s, col, .25);
+      ribbon(ctx, x - 6 * s, y - 5 * s, 22 * s, 3.4 * s, 2.5, rot, 4.2 * s, col, t);
+      ribbon(ctx, x + 5 * s, y + 4 * s, 20 * s, 3.2 * s, 2.2, rot + 1.9, 4.2 * s, col, t + 1);
+      ribbon(ctx, x + 2 * s, y - 9 * s, 16 * s, 3 * s, 1.8, rot - 1.2, 3.8 * s, col, t + 2);
+    }
+    function carrier(ctx, x, y, rot, t) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      glow(ctx, 0, 0, 40, "rgba(120,160,255,1)", .25);
+      ctx.fillStyle = "rgba(70,110,190,.6)"; ctx.strokeStyle = "rgba(160,195,255,.9)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-24, -14); ctx.lineTo(20, -18); ctx.lineTo(26, 12); ctx.lineTo(-18, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(160,195,255,.35)"; ctx.lineWidth = .7;
+      for (var k = 0; k < 4; k++) for (var j = 0; j < 3; j++) { var p = hexPts(-14 + k * 11 + (j % 2) * 5, -8 + j * 9, 5, Math.PI / 6); ctx.beginPath(); p.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.stroke(); }
+      ctx.restore();
+    }
+    function miniDrug(ctx, x, y, kind, rot, a) {
+      var col = kind === "dox" ? COL.dox : COL.cur, n = kind === "dox" ? 3 : 2, gap = kind === "dox" ? 6 : 12;
+      ctx.globalAlpha = a; glow(ctx, x, y, 14, col, .5); ctx.globalAlpha = a;
+      ctx.strokeStyle = col; ctx.fillStyle = kind === "dox" ? COL.doxF : COL.curF; ctx.lineWidth = 1.6;
+      for (var k = 0; k < n; k++) { var cx = x + Math.cos(rot) * (k - (n - 1) / 2) * gap, cy = y + Math.sin(rot) * (k - (n - 1) / 2) * gap, p = hexPts(cx, cy, 3.6, rot + Math.PI / 6);
+        ctx.beginPath(); p.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    new Player(root, W, H, function (ctx, T, P) {
+      var f = (T % LOOP) / LOOP, fade = f > .95 ? (f - .95) / .05 : (T > LOOP && f < .02 ? 1 - f / .02 : 0), i;
+      // backgrounds: vessel, cytoplasm, nucleus
+      var g = ctx.createLinearGradient(0, 0, MX, 0); g.addColorStop(0, "#3a0d1c"); g.addColorStop(1, "#250a1a"); ctx.fillStyle = g; ctx.fillRect(0, 0, MX + 20, H);
+      g = ctx.createRadialGradient(560, 200, 40, 520, 200, 420); g.addColorStop(0, "#10244a"); g.addColorStop(1, "#071029"); ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(memX(0), 0); for (var y = 0; y <= H; y += 6) ctx.lineTo(memX(y), y); ctx.lineTo(W, H); ctx.lineTo(W, 0); ctx.closePath(); ctx.fill();
+      rbc.forEach(function (b) { var x = (b.x + T * 14) % 340 - 20; glow(ctx, x, b.y + 8 * Math.sin(T * .7 + b.ph), 34, "rgba(220,60,80,1)", .18); });
+      ctx.strokeStyle = "rgba(147,197,253,.5)"; ctx.lineWidth = 2; ctx.fillStyle = "rgba(30,64,140,.35)";
+      ctx.beginPath(); ctx.ellipse(608, 250, 104, 92, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(147,197,253,.25)"; ctx.beginPath(); ctx.ellipse(608, 250, 110, 98, 0, 0, 6.283); ctx.stroke();
+      // DNA double helix
+      for (i = 0; i <= 44; i++) {
+        var x0 = dna.x0 + (dna.x1 - dna.x0) * i / 44, ph = i * .42 + T * .8, y1 = dna.y + 16 * Math.sin(ph), y2 = dna.y - 16 * Math.sin(ph);
+        if (i % 3 === 0) { ctx.strokeStyle = "rgba(226,232,240,.35)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y2); ctx.stroke(); }
+        ctx.fillStyle = Math.cos(ph) > 0 ? COL.dna1 : "rgba(96,165,250,.45)"; ctx.beginPath(); ctx.arc(x0, y1, 2.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = Math.cos(ph) < 0 ? COL.dna2 : "rgba(244,114,182,.45)"; ctx.beginPath(); ctx.arc(x0, y2, 2.6, 0, 6.283); ctx.fill();
+      }
+      // membrane (lipid bilayer) and receptor proteins
+      var inv = ease((f - .3) / .12) * (1 - ease((f - .46) / .06));     // invagination at the receptor
+      for (y = 4; y < H; y += 8) {
+        var dent = 34 * inv * Math.exp(-Math.pow((y - 196) / 30, 2)), xm = memX(y) + dent;
+        ctx.strokeStyle = "rgba(148,163,200,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xm - 9, y); ctx.lineTo(xm - 2, y); ctx.moveTo(xm + 2, y); ctx.lineTo(xm + 9, y); ctx.stroke();
+        ctx.fillStyle = COL.lipid; ctx.beginPath(); ctx.arc(xm - 11, y, 3.1, 0, 6.283); ctx.arc(xm + 11, y, 3.1, 0, 6.283); ctx.fill();
+      }
+      recY.forEach(function (ry, k) { var xm = memX(ry) + (k === 1 ? 34 * inv : 0); ctx.lineCap = "round"; for (var j = -1; j <= 1; j++) ribbon(ctx, xm + j * 6, ry, 34, 2.6, 3, Math.PI / 2, 3.6, COL.rec, T * 1.2 + j); ribbon(ctx, xm - 26, ry, 18, 4, 1.5, 0, 4, COL.rec, T); glow(ctx, xm - 36, ry, 12, "rgba(45,212,191,1)", .35); });
+      // carrier path
+      var cx, cy, rot = T * .4;
+      if (f < .3) { var k1 = ease(f / .3); cx = lerp(30, 268, k1); cy = 150 + 26 * Math.sin(f * 20) + 40 * k1; }
+      else if (f < .44) { var k2 = ease((f - .3) / .14); cx = lerp(268, 410, k2); cy = lerp(190, 196, k2); }
+      else { cx = 410 + 3 * Math.sin(T * 1.3); cy = 196 + 3 * Math.cos(T * 1.1); }
+      // endosome around the carrier
+      var endo = ease((f - .36) / .08), acid = ease((f - .46) / .1);
+      if (endo > 0) {
+        ctx.globalAlpha = endo; var tint = "rgba(" + Math.round(lerp(60, 255, acid)) + "," + Math.round(lerp(130, 120, acid)) + "," + Math.round(lerp(255, 70, acid)) + ",";
+        ctx.fillStyle = tint + (.14 + .14 * acid).toFixed(3) + ")"; ctx.strokeStyle = COL.lipid; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy, 54, 0, 6.283); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([2, 4]); ctx.strokeStyle = "rgba(148,163,200,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, 46, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+        if (acid > 0) for (i = 0; i < 9; i++) { var a = i * .7 + T * .9, rr = 28 + 10 * Math.sin(T + i); ctx.fillStyle = "rgba(244,247,255," + (.8 * acid) + ")"; ctx.font = "700 9px system-ui"; ctx.fillText("H⁺", cx + rr * Math.cos(a) - 5, cy + rr * Math.sin(a) + 3); }
+        ctx.globalAlpha = 1;
+      }
+      // protein corona: blood proteins drift, then stick to the carrier
+      prot.forEach(function (p, k) {
+        var stick = ease((f - .05 - k * .035) / .08) * (1 - ease((f - .38) / .05)), ang = k * 1.05 + .3, ox = Math.cos(ang) * 34, oy = Math.sin(ang) * 30;
+        var fx = (p.x + T * 9) % 300 + 10, fy = p.y + 10 * Math.sin(T * .6 + p.ph);
+        var x = lerp(fx, cx + ox, stick), y = lerp(fy, cy + oy, stick);
+        if (f > .43) return;
+        protein(ctx, x, y, p.s * .72, p.rot + T * .3, p.c, T * 1.5 + p.ph);
+      });
+      carrier(ctx, cx, cy, rot, T);
+      // drugs: CUR stays on the carrier, DOX leaves the endosome for the DNA
+      drugs.forEach(function (d, k) {
+        var c = Math.cos(rot), s = Math.sin(rot), hx = cx + d.ox * c - d.oy * s, hy = cy + d.ox * s + d.oy * c;
+        if (d.kind === "cur") { miniDrug(ctx, hx, hy, "cur", rot, 1); return; }
+        var go = ease((f - .58 - d.delay) / .22), tx = d.tx, ty = dna.y, mx = lerp(hx, tx, go), my = lerp(hy, ty, go) - 50 * Math.sin(go * Math.PI);
+        miniDrug(ctx, mx, my, "dox", lerp(rot, 0, go), 1);
+        if (go >= 1) glow(ctx, tx, ty, 22, "rgba(255,138,76,1)", .35 + .2 * Math.sin(T * 3 + k));
+      });
+      // labels
+      var u = P.u; ctx.save(); ctx.scale(u, u); ctx.font = "600 13px system-ui, sans-serif"; ctx.fillStyle = COL.txt;
+      ctx.fillText("Blood vessel", 14 / u, 22 / u); ctx.fillText("Tumour cell", (MX + 40) / u, 22 / u); ctx.fillStyle = COL.dim; ctx.fillText("Nucleus", 590 / u, 146 / u);
+      ctx.restore();
+      if (fade > 0) { ctx.globalAlpha = Math.min(1, fade); ctx.fillStyle = "#050b19"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+      var stage = f < .28 ? "Bloodstream" : f < .44 ? "Receptor uptake" : f < .58 ? "Endosome" : "Release to DNA";
+      set(out.stage, stage); set(out.ph2, f < .46 ? "7.4" : lerp(7.4, 5.0, acid).toFixed(1));
+      set(out.cap, f < .28 ? "In the blood the carrier picks up a corona of plasma proteins (violet ribbons), which decides how cells recognise it."
+        : f < .44 ? "At the tumour cell it docks on a membrane receptor protein (teal helices) and the lipid membrane folds around it."
+        : f < .58 ? "Inside the cell the carrier sits in an endosome, which pumps in protons until its pH falls to about 5."
+        : "Doxorubicin is released and travels to the nucleus, where it slots between DNA base pairs. Curcumin stays on the carrier.");
+    });
+  })();
+})();
+</script>
