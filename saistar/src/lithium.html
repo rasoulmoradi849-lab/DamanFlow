@@ -1,0 +1,470 @@
+<!--TITLE In-situ leaching of lithium from spodumene | SaiStar Program 7 -->
+<!--SEARCH Project page of ψ*lab Program 7, critical minerals: a 2-D CrunchFlow reactive transport study of in-situ sulfuric acid leaching of spodumene ore between an injection and an extraction well 90 m apart, over one year at 25 °C, with heterogeneous permeability, a high-grade pod and a calcite lens, and four spodumene kinetic cases. First-year Li recovery 3.24 % to 0.14 %, sulfate arrival 8.2–8.4 days and outlet pH 5.34–5.60 in every case, an acid front that moved 24 m in a year matching a stoichiometric estimate of 17–20 m/yr, and Damköhler numbers from 19 to 0.002. Includes animated colour maps of pH and dissolved lithium, synchronized outlet time series, a well-line schematic of the reaction zones, kinetic-case comparison, acid-front analysis and day-365 mineral alteration maps. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:12px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis div{border:1px solid var(--rule);border-radius:18px;background:var(--card);padding:18px 20px}
+.kpis b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.dash{border:1px solid var(--rule);border-radius:22px;background:#050b19;color:#dfe7f5;padding:18px;display:grid;gap:14px}
+.dash .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dash .ctl button{background:#16284d;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:7px 14px;font:inherit;font-size:14.5px;cursor:pointer}
+.dash .ctl button[aria-pressed="true"]{background:#ffcf6e;color:#0b1f4d;border-color:#ffcf6e;font-weight:600}
+.dash .ctl button:focus-visible,.dash input:focus-visible{outline:2px solid #ffcf6e;outline-offset:2px}
+.dash .ctl .day{font:600 15px 'Geist Mono',monospace;min-width:92px}
+.dash input[type=range]{flex:1;min-width:160px;accent-color:#ffcf6e}
+.dash .grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start}
+.dash canvas{display:block;width:100%;border-radius:12px;background:#07102a}
+.dash .left{display:grid;gap:14px}
+.dash .read{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dash .read div{background:#0b1733;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.dash .read span{display:block;font-size:12.5px;color:#8fa2c4}
+.dash .read b{font:600 17px 'Geist Mono',monospace;color:#fff}
+.dash .cap{margin:0;color:#b8c6de;font-size:15px;min-height:2.6em}
+.dash .fine{margin:0;font-size:13.5px;color:#8fa2c4}
+.panel{border:1px solid var(--rule);border-radius:20px;background:var(--card);padding:20px}
+.panel canvas{display:block;width:100%;border-radius:14px;background:#050b19}
+.panel .fine{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.panel .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.panel .bar button{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:9px;padding:6px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.panel .bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cite{border-left:3px solid var(--gold);padding:6px 0 6px 16px;color:var(--muted);font-size:15px;margin-top:22px}
+@media(min-width:981px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.dash .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.sysfacts{margin-top:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.dash{padding:12px}.dash .read{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.kpis b{font-size:24px}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 7 · Critical minerals</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 7 project</span>
+    <h1>In-situ leaching of lithium from spodumene</h1>
+    <p class="sub">Could lithium be leached from hard-rock ore in the ground, without mining it first? We simulated one year of sulfuric acid flowing between two wells through a spodumene ore, to see what controls recovery and whether measurements at the extraction well could tell how well the process is working.</p>
+    <div class="ctas"><a class="btn grad" href="#field">Watch the well field</a><a class="btn line" href="#cases">Compare the kinetic cases</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Code</dt><dd>CrunchFlow multicomponent reactive transport</dd></div>
+    <div><dt>Domain</dt><dd>100 × 50 m slab, 50 × 25 cells, wells 90 m apart</dd></div>
+    <div><dt>Lixiviant</dt><dd>H₂SO₄ at pH 1.0, 0.10 L/s for 365 days (4.3 pore volumes)</dd></div>
+    <div><dt>Ore</dt><dd>Spodumene, albite, quartz, calcite, kaolinite; high-grade pod and calcite lens</dd></div>
+    <div><dt>Cases</dt><dd>Four spodumene rate laws spanning a 10⁴-fold range</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="kpis">
+    <div><b>3.24 → 0.14 %</b><span>First-year Li recovery across the four kinetic cases</span></div>
+    <div><b>8.2–8.4 d</b><span>Sulfate arrival at the extraction well, in every case</span></div>
+    <div><b>24 m / yr</b><span>Acid front speed, about 90× slower than the water</span></div>
+    <div><b>&gt; 99.7 %</b><span>Lithium mass balance closure throughout</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="field"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated results · synchronized</span><h2>One year of leaching, day by day</h2></div><p>The colour map, the well-line schematic and the outlet plots run on one clock. Drag the slider to any day, or switch the map between pH and dissolved lithium.</p></div>
+  <div class="dash" aria-label="Synchronized animation of the base case: maps, schematic and outlet time series">
+    <div class="ctl">
+      <button type="button" class="play">Pause</button>
+      <span class="day">Day 0</span>
+      <input type="range" class="scrub" min="0" max="1000" value="0" aria-label="Simulation day">
+      <button type="button" class="fld" data-f="pH" aria-pressed="true">pH</button>
+      <button type="button" class="fld" data-f="li" aria-pressed="false">Dissolved Li</button>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <div class="grid">
+      <div class="left">
+        <canvas class="map" role="img" aria-label="Plan-view colour map of the model domain from injector to extractor, showing pH or dissolved lithium over one year, with the acid front, a sulfate pulse and flow paths."></canvas>
+        <canvas class="sch" role="img" aria-label="Schematic along the well line: a fully leached zone behind the acid front, a calcite-free zone and gypsum band ahead of it, and fresh ore beyond, with water moving much faster than the front."></canvas>
+      </div>
+      <canvas class="plots" role="img" aria-label="Outlet time series for the four kinetic cases: pH, sulfate and lithium at the extraction well, plus the base-case lithium budget, drawn up to the current day."></canvas>
+    </div>
+    <div class="read">
+      <div><span>Leached distance</span><b class="r-front">0 m</b></div>
+      <div><span>Outlet pH (base)</span><b class="r-ph">7.8</b></div>
+      <div><span>Outlet Li (base)</span><b class="r-li">0 mM</b></div>
+      <div><span>Outlet SO₄ (base)</span><b class="r-so4">0 mM</b></div>
+      <div><span>Li pumped out</span><b class="r-pump">0 kg/m</b></div>
+    </div>
+    <p class="fine">Maps and curves are digitized from the manuscript's figures; between the saved model outputs (days 0, 10, 90 and 365) the maps are interpolated. Front positions and the lithium budget follow the manuscript's tables. The schematic is not to scale.</p>
+  </div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Kinetic sensitivity</span><h2>Same well signals, 23-fold different lithium</h2></div><p>Spodumene's leaching rate at these conditions is poorly known, so four cases span a 10⁴-fold range in the acid rate constant. The early signals operators would watch barely change; only lithium itself tells the cases apart.</p></div>
+  <div class="panel">
+    <canvas class="cases" role="img" aria-label="Animated bar charts for four kinetic cases: sulfate arrival time and outlet pH are nearly identical, while lithium recovery, outlet lithium and acid use differ by up to two orders of magnitude; a Damköhler axis shows which cases are limited by acid supply and which by reaction rate."></canvas>
+    <div class="bar"><button type="button" class="replay">Replay</button></div>
+    <p class="fine">Values from Table 4 of the manuscript (day 365). Damköhler number: time for spodumene to dissolve at pH 1 compared with the 15-day transit time along the channel.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Proton budget</span><h2>A simple estimate reproduces the acid front</h2></div><p>When reaction is fast, the front moves only as fast as acid arrives to consume the rock: the channel's Darcy flux times the acid strength, divided by the rock's acid demand. That gives 17–20 m/yr; the model moved 24 m.</p></div>
+  <div class="panel">
+    <canvas class="front" role="img" aria-label="Animated chart of leached distance against time: the simulated points at 2, 6, 12 and 24 metres appear as time runs and sit just above a stoichiometric band of 17 to 20 metres per year; beside it, a schematic of acid flux into the rock and a ring showing the share of acid demand from calcite and spodumene."></canvas>
+    <p class="fine">Darcy flux 330 m/yr × 201 mol H⁺/m³ ÷ 3283–3824 mol H⁺/m³ of background ore. The range reflects whether calcite consumes one or two protons.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Mineral alteration · day 365</span><h2>Reaction zones around the front</h2></div><p>Calcite leaves the rock ahead of spodumene, gypsum forms a band where calcium meets sulfate, and amorphous silica spreads along the flow path. The high-grade pod and calcite lens lag behind.</p></div>
+  <div class="panel">
+    <canvas class="minerals" role="img" aria-label="Four colour maps of net mineral change at day 365: spodumene dissolved, calcite dissolved, gypsum precipitated and amorphous silica precipitated, revealed from the injector outward."></canvas>
+    <div class="bar"><button type="button" class="replay">Replay</button></div>
+    <p class="fine">Volume fractions on logarithmic scales, digitized from Figure 4 of the manuscript. The pale halo around the leached zone in the spodumene map marks cells with a small net gain of spodumene, a model artefact discussed in the manuscript.</p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="intro"><div><span class="kicker">What we learned</span><h2>Findings of the process study</h2></div><p>The system is synthetic and the rate constants uncalibrated, so these are process insights, not a feasibility assessment.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">SO₄</div><h3>Early signals mislead</h3><p>Sulfate arrived in 8.2–8.4 days and outlet pH settled at 5.3–5.6 in every case. Both record the flow field and calcite buffering, not spodumene dissolution. The early Li/Ca ratio separates the cases within about two weeks.</p></article>
+    <article class="card"><div class="ico">H⁺</div><h3>Acid supply sets the front</h3><p>With the compiled rates, 84 % of net dissolution happened in a fully leached zone behind a front set by proton supply and demand. With slower kinetics the limit passes to the mineral reaction itself.</p></article>
+    <article class="card"><div class="ico">Li</div><h3>Grade is not output</h3><p>A high-grade pod holding 24 % of the lithium converted less than the surrounding ore in all four cases: it sits beside the main flow path and demands more than twice the acid.</p></article>
+  </div>
+  <div class="steps" style="margin-top:22px">
+    <div class="step"><h3>Measure the rate</h3><p>Leach natural α-spodumene at pH near 1 and 25 °C, measuring Li, Al and Si together.</p></div>
+    <div class="step"><h3>Test the stoichiometry</h3><p>Check whether Li leaves by proton exchange, which would roughly double the front speed.</p></div>
+    <div class="step"><h3>Run it longer</h3><p>See whether rates decline over months, as silicate weathering rates do.</p></div>
+    <div class="step"><h3>Column test</h3><p>Calcite-bearing ore with a tracer, to test the proton balance and gypsum armouring.</p></div>
+  </div>
+  <p class="cite">Moradi, R., Asimov, A. Lithium recovery: a 2D reactive transport study of in-situ acid leaching of spodumene ore. Manuscript.</p>
+  <p class="note">Working on lithium or other critical-mineral recovery? <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(function () {
+  "use strict";
+  var D = {{LIDATA}};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CASES = [{ k: "base", n: "Base", c: "#4f9dff" }, { k: "a100", n: "Acid ÷ 100", c: "#ff8a4c" }, { k: "a1e4", n: "Acid ÷ 10⁴", c: "#2fd39a" }, { k: "low", n: "Low reactivity", c: "#ffc93c" }];
+  var FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function hex(c) { var n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+  function ramp(stops) { stops = stops.map(function (s) { return [s[0], hex(s[1])]; }); return function (v) {
+    if (v <= stops[0][0]) return stops[0][1]; for (var i = 1; i < stops.length; i++) if (v <= stops[i][0]) { var a = stops[i - 1], b = stops[i], t = (v - a[0]) / (b[0] - a[0]); return [lerp(a[1][0], b[1][0], t), lerp(a[1][1], b[1][1], t), lerp(a[1][2], b[1][2], t)]; }
+    return stops[stops.length - 1][1]; }; }
+  var CM = {
+    pH: { f: ramp([[1, "#ff2e63"], [2.5, "#ff7a3d"], [4, "#ffcf5c"], [5.5, "#8fe3b0"], [7, "#2ec4d6"], [8.5, "#2f6fdb"], [10, "#1b1f6b"]]), lo: 1, hi: 10, ticks: [2, 4, 6, 8, 10], fmt: function (v) { return v; }, label: "pH" },
+    li: { f: ramp([[-4, "#0d0887"], [-3.3, "#5b02a3"], [-2.8, "#9a179b"], [-2.3, "#cb4678"], [-1.8, "#eb7852"], [-1.4, "#fbb32f"], [-1, "#f0f921"]]), lo: -4, hi: -1, ticks: [-4, -3, -2, -1], fmt: function (v) { return "10" + sup(v); }, label: "Li (mol/kgw)" },
+    dis: { f: ramp([[-5, "#0a1430"], [-4, "#123a7a"], [-3, "#1f6fd1"], [-2, "#4fb3ff"], [-1, "#e8f6ff"]]), lo: -5, hi: -1, ticks: [-5, -3, -1], fmt: function (v) { return "10" + sup(v); } },
+    ppt: { f: ramp([[-5, "#1a0d08"], [-4, "#5a1e0e"], [-3, "#b5451b"], [-2, "#f08a24"], [-1, "#ffe9a8"]]), lo: -5, hi: -1, ticks: [-5, -3, -1], fmt: function (v) { return "10" + sup(v); } }
+  };
+  function sup(v) { var m = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵" }; return String(v).split("").map(function (c) { return m[c] || c; }).join(""); }
+  function set(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+  // canvas helper with DPR and visibility-gated animation
+  function Stage(cv, W, H, draw, opts) {
+    var self = this; opts = opts || {}; cv.style.aspectRatio = W + " / " + H;
+    this.cv = cv; this.ctx = cv.getContext("2d"); this.W = W; this.H = H; this.visible = false;
+    function size() { var w = cv.clientWidth || W, d = Math.min(devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, (opts.minW || 520) / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); self.render(); }
+    this.render = function () { self.ctx.setTransform(self.S, 0, 0, self.S, 0, 0); draw(self.ctx, self); };
+    addEventListener("resize", size);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; if (opts.onVis) opts.onVis(self.visible); }, { threshold: .05 }).observe(cv);
+    size();
+  }
+  function Loop(step) {                                   // rAF loop that runs while any listed stage is visible
+    var raf = 0, last = null, self = this; this.running = true; this.stages = [];
+    function frame(ts) {
+      var vis = self.stages.some(function (s) { return s.visible; });
+      if (!vis || document.hidden) { raf = 0; last = null; return; }
+      var dt = last === null ? 0 : Math.min(.05, (ts - last) / 1000); last = ts;
+      step(self.running ? dt : 0); raf = requestAnimationFrame(frame);
+    }
+    this.kick = function () { if (!raf) raf = requestAnimationFrame(frame); };
+    document.addEventListener("visibilitychange", this.kick);
+  }
+  function text(ctx, s, x, y, size, col, align, weight, font) { ctx.font = (weight || 500) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+  function colorbar(ctx, cm, x, y, w, h, u, title) {
+    for (var i = 0; i < h; i++) { var v = cm.hi - (cm.hi - cm.lo) * i / h, c = cm.f(v); ctx.fillStyle = "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"; ctx.fillRect(x, y + i, w, 1.2); }
+    ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.strokeRect(x + .5, y + .5, w - 1, h - 1);
+    cm.ticks.forEach(function (v) { var yy = y + h * (cm.hi - v) / (cm.hi - cm.lo); text(ctx, cm.fmt(v), x + w + 5, yy, 11 * u, "#b8c6de"); });
+    if (title) text(ctx, title, x + w / 2, y - 12, 11 * u, "#8fa2c4", "center", 600);
+  }
+  // ---------- shared data helpers ----------
+  var TS = D.ts, DAYS = TS.days;
+  function tsAt(key, d) { var i = clamp(d / 2, 0, DAYS.length - 1.001), i0 = Math.floor(i); return lerp(TS[key][i0], TS[key][i0 + 1], i - i0); }
+  function pw(pts, d) { if (d <= pts[0][0]) return pts[0][1]; for (var i = 1; i < pts.length; i++) if (d <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (d - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0])); return pts[pts.length - 1][1]; }
+  var FRONT = [[0, 0], [10, 0], [30, 2], [90, 6], [180, 12], [365, 24]];                       // Table 3
+  var PUMP = [[0, 0], [10, 87], [30, 2146], [90, 14815], [180, 43639], [365, 130746]];          // mol Li per m
+  var PORE = [[0, 0], [10, 3000], [30, 8000], [90, 17500], [180, 29500], [365, 44200]];         // Fig. 5
+  var DISS = [[0, 0], [10, 3100], [30, 10150], [90, 32300], [180, 73100], [365, 175200]];
+  var SNAP = [0, 10, 90, 365];
+  function field(name, d) {                                // interpolate saved maps in log-time
+    var A, B, w;
+    var init = name === "pH" ? 7.8 : -5;
+    function get(day, j, i) { return day === 0 ? init : D[(name === "pH" ? "pH_" : "logLi_") + day][j][i]; }
+    if (d <= 10) { A = 0; B = 10; w = d / 10; } else if (d <= 90) { A = 10; B = 90; w = Math.log(d / 10) / Math.log(9); } else { A = 90; B = 365; w = Math.log(d / 90) / Math.log(365 / 90); }
+    return function (j, i) { return lerp(get(A, j, i), get(B, j, i), w); };
+  }
+
+  // ================= 1. synchronized dashboard =================
+  (function () {
+    var root = document.querySelector(".dash"); if (!root) return;
+    var playB = root.querySelector(".play"), dayEl = root.querySelector(".day"), scrub = root.querySelector(".scrub"), capEl = root.querySelector(".cap");
+    var R = { front: root.querySelector(".r-front"), ph: root.querySelector(".r-ph"), li: root.querySelector(".r-li"), so4: root.querySelector(".r-so4"), pump: root.querySelector(".r-pump") };
+    var st = { p: reduce ? .78 : 0, f: "pH", t: 0, hold: 0 }, PERIOD = 26;
+    function day() { return 365 * Math.pow(st.p, 1.7); }        // more time for the fast early days
+    var off = document.createElement("canvas"); off.width = 50; off.height = 25; var octx = off.getContext("2d"), img = octx.createImageData(50, 25);
+    var parts = []; for (var i = 0; i < 70; i++) parts.push({ k: [-20, -12, -6, 0, 0, 0, 6, 12, 20][i % 9] + (Math.random() - .5) * 3, s: Math.random(), v: .6 + Math.random() * .6 });
+    // ---- map ----
+    var MW = 720, MH = 380, mx = 46, my = 28, mw = 560, mh = 280;
+    function X(xm) { return mx + xm / 100 * mw; } function Y(ym) { return my + (50 - ym) / 50 * mh; }
+    var map = new Stage(root.querySelector(".map"), MW, MH, function (ctx, S) {
+      var d = day(), cm = CM[st.f], F = field(st.f, d), u = S.u;
+      ctx.fillStyle = "#07102a"; ctx.fillRect(0, 0, MW, MH);
+      for (var j = 0; j < 25; j++) for (var i = 0; i < 50; i++) { var c = cm.f(F(j, i)), k = ((24 - j) * 50 + i) * 4; img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255; }
+      octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(off, mx, my, mw, mh);
+      // flow paths (water) and channel
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), Y(22)); ctx.lineTo(X(98), Y(22)); ctx.moveTo(X(0), Y(28)); ctx.lineTo(X(98), Y(28)); ctx.stroke(); ctx.setLineDash([]);
+      parts.forEach(function (p) { var s = (p.s + S.tt * .09 * p.v / (1 + Math.abs(p.k) / 8)) % 1, xm = 5 + 90 * s, ym = 25 + p.k * Math.sin(Math.PI * s); ctx.fillStyle = "rgba(255,255,255," + (.55 * Math.sin(Math.PI * s)).toFixed(2) + ")"; ctx.beginPath(); ctx.arc(X(xm), Y(ym), 1.6, 0, 6.283); ctx.fill(); });
+      // pod and lens outlines
+      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+      ctx.strokeRect(X(34), Y(42), X(68) - X(34), Y(28) - Y(42)); ctx.strokeRect(X(38), Y(18), X(60) - X(38), Y(6) - Y(18)); ctx.setLineDash([]);
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "High-grade pod", X(35) / u, (Y(42) + 10) / u, 11, "rgba(255,255,255,.9)", "left", 600);
+      text(ctx, "Calcite lens", X(39) / u, (Y(18) + 10) / u, 11, "rgba(255,255,255,.9)", "left", 600);
+      ctx.restore();
+      // sulfate pulse (arrives at 8.2 d) and acid front (Table 3)
+      if (d < 12) { var xs = 5 + 90 * Math.min(1, d / 8.2); var g = ctx.createRadialGradient(X(xs), Y(25), 0, X(xs), Y(25), 22); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.globalAlpha = d < 8.2 ? 1 : 1 - (d - 8.2) / 3.8; ctx.beginPath(); ctx.arc(X(xs), Y(25), 22, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.save(); ctx.scale(u, u); text(ctx, d < 8.2 ? "SO₄ pulse" : "SO₄ at the well, day 8.2", X(Math.min(xs, 80)) / u, (Y(25) - 24) / u, 12, "#fff", "center", 700); ctx.restore(); }
+      var fr = pw(FRONT, d);
+      if (fr > 0) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(5 + fr), Y(31)); ctx.lineTo(X(5 + fr), Y(19)); ctx.stroke();
+        ctx.save(); ctx.scale(u, u); text(ctx, "acid front " + fr.toFixed(0) + " m", X(5 + fr) / u + 4, Y(32.5) / u, 12, "#fff", "left", 700); ctx.restore(); }
+      // wells
+      function tri(x, y, up) { ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0b1f4d"; ctx.lineWidth = 1.5; ctx.beginPath(); if (up) { ctx.moveTo(x, y - 8); ctx.lineTo(x + 7, y + 5); ctx.lineTo(x - 7, y + 5); } else { ctx.moveTo(x, y + 8); ctx.lineTo(x + 7, y - 5); ctx.lineTo(x - 7, y - 5); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      tri(X(5), Y(25), false); tri(X(95), Y(25), true);
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "Injector", X(5) / u, (Y(25) + 18) / u, 11.5, "#fff", "left", 700); text(ctx, "Extractor", X(95) / u, (Y(25) + 18) / u, 11.5, "#fff", "right", 700);
+      text(ctx, "0", mx / u, (my + mh + 12) / u, 11, "#8fa2c4", "center"); text(ctx, "100 m", (mx + mw) / u, (my + mh + 12) / u, 11, "#8fa2c4", "right");
+      text(ctx, st.f === "pH" ? "pH" : "Dissolved Li", mx / u, (my - 14) / u, 13, "#dfe7f5", "left", 700);
+      text(ctx, "Day " + Math.round(d), (mx + mw) / u, (my - 14) / u, 13, "#ffcf6e", "right", 700, MONO);
+      ctx.restore();
+      colorbar(ctx, cm, mx + mw + 22, my + 14, 14, mh - 28, u, st.f === "pH" ? "pH" : "mol/kgw");
+    }, { minW: 560 });
+    // ---- schematic along the well line ----
+    var SW = 720, SH = 190;
+    var crystals = []; for (i = 0; i < 70; i++) crystals.push({ x: 7 + Math.random() * 86, y: Math.random(), r: Math.random() });
+    var sch = new Stage(root.querySelector(".sch"), SW, SH, function (ctx, S) {
+      var d = day(), fr = pw(FRONT, d), k = fr / 24, u = S.u, x0 = 40, x1 = 680, top = 52, bot = 128;
+      function XS(xm) { return x0 + xm / 100 * (x1 - x0); }
+      ctx.fillStyle = "#07102a"; ctx.fillRect(0, 0, SW, SH);
+      var g = ctx.createLinearGradient(0, top, 0, bot); g.addColorStop(0, "#2a3552"); g.addColorStop(1, "#1a2238"); ctx.fillStyle = g; ctx.fillRect(XS(0), top, XS(100) - XS(0), bot - top);
+      var cal = 5 + 32 * k, gy0 = 5 + 16 * k, gy1 = 5 + 36 * k;                   // calcite-free edge and gypsum band scale with the front (day 365: 37 m; 21-41 m)
+      if (cal > 5.5) { ctx.fillStyle = "rgba(255,138,76,.22)"; ctx.fillRect(XS(5), top, XS(cal) - XS(5), bot - top); }
+      if (gy1 > gy0 + .5) { ctx.fillStyle = "rgba(255,233,168,.28)"; ctx.fillRect(XS(gy0), top + 6, XS(gy1) - XS(gy0), bot - top - 12);
+        ctx.strokeStyle = "rgba(255,233,168,.55)"; ctx.lineWidth = 1; for (var hx = XS(gy0); hx < XS(gy1); hx += 7) { ctx.beginPath(); ctx.moveTo(hx, top + 6); ctx.lineTo(hx + 6, bot - 6); ctx.stroke(); } }
+      if (fr > .1) { var gg = ctx.createLinearGradient(XS(5), 0, XS(5 + fr), 0); gg.addColorStop(0, "rgba(255,46,99,.75)"); gg.addColorStop(1, "rgba(255,46,99,.35)"); ctx.fillStyle = gg; ctx.fillRect(XS(5), top, XS(5 + fr) - XS(5), bot - top); }
+      crystals.forEach(function (c) { if (c.x < 5 + fr) return; var x = XS(c.x), y = top + 8 + c.y * (bot - top - 16), r = 3 + c.r * 2.5; ctx.fillStyle = c.x < cal ? "rgba(143,227,176,.75)" : "rgba(143,227,176,.95)"; ctx.beginPath(); for (var q = 0; q < 6; q++) { var a = q * Math.PI / 3 + c.r; ctx[q ? "lineTo" : "moveTo"](x + r * Math.cos(a), y + r * Math.sin(a)); } ctx.closePath(); ctx.fill(); });
+      // water vs front: fast droplets across, slow protons stopping at the front
+      for (i = 0; i < 18; i++) { var s = ((S.tt * .12 + i / 18) % 1), xw = XS(5 + 90 * s); ctx.fillStyle = "rgba(125,211,252,.9)"; ctx.beginPath(); ctx.arc(xw, top - 14, 2.6, 0, 6.283); ctx.fill(); }
+      if (fr > .2) for (i = 0; i < 10; i++) { var s2 = ((S.tt * .25 + i / 10) % 1), xh = XS(5 + fr * s2); ctx.globalAlpha = 1 - Math.pow(s2, 4); text(ctx, "H⁺", xh, top + (bot - top) / 2 + 22 * Math.sin(i * 1.7), 10.5, "#fff", "center", 700); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(XS(5), top - 26); ctx.lineTo(XS(5), bot + 4); ctx.moveTo(XS(95), top - 26); ctx.lineTo(XS(95), bot + 4); ctx.stroke();
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "Along the well line", XS(0) / u, 16 / u, 13, "#dfe7f5", "left", 700);
+      text(ctx, "water: 90 m in ~15 days", XS(52) / u, (top - 26) / u, 11.5, "#7dd3fc", "center", 600);
+      var ly = (bot + 20) / u;
+      if (fr > 5) text(ctx, "leached", XS(5 + fr / 2) / u, ly, 11.5, "#ff7a9a", "center", 700);
+      if (gy1 - gy0 > 9) text(ctx, "gypsum", XS((gy0 + gy1) / 2) / u, ly + 16 / u, 11.5, "#ffe9a8", "center", 700);
+      if (cal - 5 - fr > 9) text(ctx, "calcite gone", XS((5 + fr + cal) / 2) / u, ly, 11.5, "#ffb38a", "center", 700);
+      text(ctx, "fresh ore (spodumene ⬡)", XS(Math.max(cal + 2, 60)) / u, ly, 11.5, "#8fe3b0", "left", 700);
+      text(ctx, "Injector", XS(5) / u, (bot + 52) / u, 11, "#fff", "center", 600); text(ctx, "Extractor", XS(95) / u, (bot + 52) / u, 11, "#fff", "center", 600);
+      ctx.restore();
+    }, { minW: 560 });
+    // ---- synchronized plots ----
+    var PW = 380, PH = 690;
+    var specs = [
+      { t: "Outlet pH", key: "pH", lo: 5, hi: 9.2, log: false, ticks: [5, 6, 7, 8, 9] },
+      { t: "Outlet SO₄ (mol/kgw)", key: "so4", lo: -3.8, hi: -1.3, log: true, ticks: [-3, -2] },
+      { t: "Outlet Li (mol/kgw)", key: "li", lo: -5, hi: -1, log: true, ticks: [-5, -4, -3, -2, -1] },
+      { t: "Li budget, base (mol per m)", key: "bud", lo: 0, hi: 180000, log: false, ticks: [0, 50000, 100000, 150000] }
+    ];
+    var plots = new Stage(root.querySelector(".plots"), PW, PH, function (ctx, S) {
+      var d = day(), u = S.u, px0 = 58, px1 = PW - 14, ph = 118, gap = 38, py = 34;
+      ctx.fillStyle = "#07102a"; ctx.fillRect(0, 0, PW, PH);
+      function XP(dd) { return px0 + dd / 365 * (px1 - px0); }
+      specs.forEach(function (sp, n) {
+        var y0 = py + n * (ph + gap), YP = function (v) { return y0 + ph - (v - sp.lo) / (sp.hi - sp.lo) * ph; };
+        ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 1;
+        sp.ticks.forEach(function (v) { ctx.beginPath(); ctx.moveTo(px0, YP(v)); ctx.lineTo(px1, YP(v)); ctx.stroke(); });
+        ctx.save(); ctx.scale(u, u);
+        text(ctx, sp.t, px0 / u, (y0 - 14) / u, 12, "#dfe7f5", "left", 700);
+        sp.ticks.forEach(function (v) { text(ctx, sp.log ? "10" + sup(v) : sp.key === "bud" ? (v / 1000) + "k" : String(v), (px0 - 6) / u, YP(v) / u, 10.5, "#8fa2c4", "right"); });
+        if (n === 3) [0, 100, 200, 300].forEach(function (dd) { text(ctx, String(dd), XP(dd) / u, (y0 + ph + 12) / u, 10.5, "#8fa2c4", "center"); });
+        ctx.restore();
+        if (sp.key === "bud") {
+          [[DISS, "#4f9dff", "dissolved"], [PORE, "#2fd39a", "in pore water"], [PUMP, "#ff8a4c", "pumped out"]].forEach(function (L, q) {
+            ctx.strokeStyle = L[1]; ctx.lineWidth = 2.2; ctx.beginPath();
+            for (var dd = 0; dd <= d; dd += 3) ctx[dd ? "lineTo" : "moveTo"](XP(dd), YP(pw(L[0], dd))); ctx.lineTo(XP(d), YP(pw(L[0], d))); ctx.stroke();
+            ctx.fillStyle = L[1]; ctx.beginPath(); ctx.arc(XP(d), YP(pw(L[0], d)), 3.5, 0, 6.283); ctx.fill();
+            ctx.save(); ctx.scale(u, u); text(ctx, L[2], (px0 + 6) / u, (y0 + 8 + q * 14) / u, 10.5, L[1], "left", 600); ctx.restore();
+          });
+        } else {
+          CASES.slice().reverse().forEach(function (c) {
+            var key = sp.key + "_" + c.k;
+            ctx.strokeStyle = c.c; ctx.globalAlpha = .16; ctx.lineWidth = 1.5; ctx.beginPath();
+            DAYS.forEach(function (dd, q) { ctx[q ? "lineTo" : "moveTo"](XP(dd), YP(clamp(TS[key][q], sp.lo, sp.hi))); }); ctx.stroke();
+            ctx.globalAlpha = 1; ctx.lineWidth = c.k === "base" ? 2.6 : 2; ctx.beginPath();
+            for (var q = 0; q < DAYS.length && DAYS[q] <= d; q++) ctx[q ? "lineTo" : "moveTo"](XP(DAYS[q]), YP(clamp(TS[key][q], sp.lo, sp.hi)));
+            ctx.lineTo(XP(d), YP(clamp(tsAt(key, d), sp.lo, sp.hi))); ctx.stroke();
+            ctx.fillStyle = c.c; ctx.beginPath(); ctx.arc(XP(d), YP(clamp(tsAt(key, d), sp.lo, sp.hi)), 3.2, 0, 6.283); ctx.fill();
+          });
+        }
+        ctx.strokeStyle = "rgba(255,207,110,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(XP(d), y0); ctx.lineTo(XP(d), y0 + ph); ctx.stroke();
+      });
+      // legend
+      ctx.save(); ctx.scale(u, u);
+      CASES.forEach(function (c, q) { var lx = (px0 + (q % 2) * 150) / u, ly = (PH - 14 - (q < 2 ? 18 : 0)) / u; ctx.fillStyle = c.c; ctx.fillRect(lx, ly - 2, 14, 4); text(ctx, c.n, lx + 18, ly, 11, "#dfe7f5", "left", 600); });
+      text(ctx, "Time (days)", (PW - 14) / u, (py + 4 * (ph + gap) - gap + 28) / u, 10.5, "#8fa2c4", "right");
+      ctx.restore();
+    }, { minW: 380 });
+    var stages = [map, sch, plots], loop = new Loop(function (dt) {
+      stages.forEach(function (s) { s.tt = (s.tt || 0) + dt; });
+      if (playing) { if (st.p >= 1) { st.hold += dt; if (st.hold > 2.5) { st.p = 0; st.hold = 0; } } else st.p = Math.min(1, st.p + dt / PERIOD); }
+      update();
+    });
+    loop.stages = stages;
+    stages.forEach(function (s) { s.tt = 0; new IntersectionObserver(function () { loop.kick(); }).observe(s.cv); });
+    var playing = !reduce;
+    function update() {
+      var d = day(); stages.forEach(function (s) { s.render(); });
+      set(dayEl, "Day " + Math.round(d)); scrub.value = Math.round(st.p * 1000);
+      set(R.front, pw(FRONT, d).toFixed(1) + " m"); set(R.ph, tsAt("pH_base", d).toFixed(2)); set(R.li, (Math.pow(10, tsAt("li_base", d)) * 1000).toFixed(1) + " mM");
+      set(R.so4, (Math.pow(10, tsAt("so4_base", d)) * 1000).toFixed(1) + " mM"); set(R.pump, (pw(PUMP, d) * 6.941 / 1000).toFixed(0) + " kg/m");
+      set(capEl, d < 8.2 ? "Acid enters at pH 1. Sulfate travels with the water along the high-permeability channel and races towards the extractor."
+        : d < 30 ? "Sulfate reached the well on day 8.2 and outlet pH dropped to about 5.7. An observer might think the acid had arrived. It had not: calcite and spodumene consume it near the injector."
+        : d < 200 ? "Behind a slow acid front, spodumene is stripped completely. Lithium released there spreads through the pore water and is pumped out."
+        : "By day 365 the front has moved only 24 m, about 90 times slower than the water. Outlet Li reaches 62.6 mM and is still rising; recovery is 3.24 % of the Li in place.");
+    }
+    playB.textContent = playing ? "Pause" : "Play";
+    playB.addEventListener("click", function () { playing = !playing; playB.textContent = playing ? "Pause" : "Play"; loop.kick(); });
+    scrub.addEventListener("input", function () { st.p = scrub.value / 1000; st.hold = 0; update(); });
+    root.querySelectorAll(".fld").forEach(function (b) { b.addEventListener("click", function () { st.f = b.dataset.f; root.querySelectorAll(".fld").forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); update(); }); });
+    update(); loop.kick();
+  })();
+
+  // ================= 2. kinetic cases =================
+  (function () {
+    var cv = document.querySelector("canvas.cases"); if (!cv) return;
+    var W = 720, H = 470, t0 = null, T = 0;
+    var rows = [
+      { t: "SO₄ arrival at the well (days)", v: [8.19, 8.40, 8.44, 8.21], max: 10, fmt: function (v) { return v.toFixed(2); }, g: "well" },
+      { t: "Outlet pH at day 365", v: [5.60, 5.54, 5.48, 5.34], max: 7, fmt: function (v) { return v.toFixed(2); }, g: "well" },
+      { t: "Li recovery (% of Li in place)", v: [3.24, 2.39, 1.35, 0.14], max: 3.5, fmt: function (v) { return v.toFixed(2) + " %"; }, g: "li" },
+      { t: "Outlet Li (mM)", v: [62.6, 42.7, 24.7, 3.8], max: 70, fmt: function (v) { return v.toFixed(1); }, g: "li" },
+      { t: "Acid use (kg H₂SO₄ per kg Li, log)", v: [34, 47, 82, 793], log: [1, 3], fmt: function (v) { return String(v); }, g: "li" }
+    ];
+    var DA = [19, .2, .004, .002];
+    var stage = new Stage(cv, W, H, function (ctx, S) {
+      var u = S.u, lx = 16, bx = 250, bw = 380, rh = 64, y = 30;
+      ctx.fillStyle = "#050b19"; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "What the well sees", lx / u, 14 / u, 13, "#7dd3fc", "left", 700); text(ctx, "What is recovered", lx / u, (y + 2 * rh + 4) / u, 13, "#ffcf6e", "left", 700);
+      ctx.restore();
+      rows.forEach(function (r, n) {
+        var yy = y + n * rh + (n >= 2 ? 18 : 0);
+        ctx.save(); ctx.scale(u, u); text(ctx, r.t, lx / u, (yy + 14) / u, 12, "#dfe7f5", "left", 600); ctx.restore();
+        r.v.forEach(function (v, k) {
+          var g = ease((T - .25 * n - .12 * k) / 1.1), frac = r.log ? (Math.log10(v) - r.log[0]) / (r.log[1] - r.log[0]) : v / r.max;
+          var by = yy + 4 + k * 11, w = bw * clamp(frac, 0, 1) * g;
+          ctx.fillStyle = CASES[k].c; ctx.globalAlpha = .9; ctx.fillRect(bx, by, w, 8); ctx.globalAlpha = 1;
+          if (g > .95) { ctx.save(); ctx.scale(u, u); text(ctx, r.fmt(v), (bx + w + 6) / u, (by + 4) / u, 10.5, "#b8c6de", "left", 600, MONO); ctx.restore(); }
+        });
+      });
+      // Damköhler axis
+      var ay = H - 70, ax0 = bx, ax1 = bx + bw, lo = -3, hi = 2;
+      function XA(v) { return ax0 + (Math.log10(v) - lo) / (hi - lo) * (ax1 - ax0); }
+      ctx.fillStyle = "rgba(255,46,99,.14)"; ctx.fillRect(XA(1), ay - 20, ax1 - XA(1), 30); ctx.fillStyle = "rgba(79,157,255,.12)"; ctx.fillRect(ax0, ay - 20, XA(1) - ax0, 30);
+      ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.beginPath(); ctx.moveTo(ax0, ay + 10); ctx.lineTo(ax1, ay + 10); ctx.stroke();
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "Damköhler number", lx / u, (ay - 4) / u, 12, "#dfe7f5", "left", 600);
+      [-3, -2, -1, 0, 1, 2].forEach(function (e) { text(ctx, "10" + sup(e), XA(Math.pow(10, e)) / u, (ay + 22) / u, 10.5, "#8fa2c4", "center"); });
+      text(ctx, "reaction-limited", (ax0 + 6) / u, (ay - 28) / u, 11, "#7aa8ff", "left", 600); text(ctx, "acid-supply-limited", (ax1 - 6) / u, (ay - 28) / u, 11, "#ff7a9a", "right", 600);
+      ctx.restore();
+      DA.forEach(function (v, k) { var g = ease((T - 1.6 - .15 * k) / 1.2), x = lerp(ax0 - 10, XA(v), g); ctx.fillStyle = CASES[k].c; ctx.beginPath(); ctx.arc(x, ay - 5 + (k % 2 ? 6 : -6), 6, 0, 6.283); ctx.fill(); });
+      // legend
+      ctx.save(); ctx.scale(u, u); CASES.forEach(function (c, k) { var x = (lx + k * 170) / u, yy2 = (H - 18) / u; ctx.fillStyle = c.c; ctx.fillRect(x, yy2 - 4, 12, 8); text(ctx, c.n, x + 16, yy2, 11.5, "#dfe7f5", "left", 600); }); ctx.restore();
+    }, { minW: 560, onVis: function (v) { if (v) go(); } });
+    var raf = 0;
+    function go() { if (raf) return; if (reduce) { T = 9; stage.render(); return; }
+      var last = null; (function f(ts) { if (!stage.visible) { raf = 0; return; } if (last !== null) T += Math.min(.05, (ts - last) / 1000); last = ts; stage.render(); raf = T < 4.5 ? requestAnimationFrame(f) : 0; })(performance.now()); raf = 1; }
+    cv.parentNode.querySelector(".replay").addEventListener("click", function () { T = 0; raf = 0; go(); });
+  })();
+
+  // ================= 3. acid front vs stoichiometry =================
+  (function () {
+    var cv = document.querySelector("canvas.front"); if (!cv) return;
+    var W = 720, H = 330, T = reduce ? 9 : 0, PER = 9;
+    var PTS = [[30, 2], [90, 6], [180, 12], [365, 24]];
+    var stage = new Stage(cv, W, H, function (ctx, S) {
+      var u = S.u, x0 = 56, x1 = 396, y0 = 30, y1 = 280, f = clamp((T % (PER + 2)) / PER, 0, 1), d = 375 * f;
+      function XP(v) { return x0 + v / 375 * (x1 - x0); } function YP(v) { return y1 - v / 27 * (y1 - y0); }
+      ctx.fillStyle = "#050b19"; ctx.fillRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.08)"; [0, 5, 10, 15, 20, 25].forEach(function (v) { ctx.beginPath(); ctx.moveTo(x0, YP(v)); ctx.lineTo(x1, YP(v)); ctx.stroke(); });
+      ctx.fillStyle = "rgba(79,157,255,.45)"; ctx.beginPath(); ctx.moveTo(XP(0), YP(0)); ctx.lineTo(XP(d), YP(20 * d / 365)); ctx.lineTo(XP(d), YP(17 * d / 365)); ctx.closePath(); ctx.fill();
+      PTS.forEach(function (p) { if (p[0] > d) return; var g = ease((d - p[0]) / 25); ctx.fillStyle = "#ff8a4c"; ctx.beginPath(); ctx.arc(XP(p[0]), YP(p[1]), 6.5 * g, 0, 6.283); ctx.fill(); });
+      ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(255,207,110,.7)"; ctx.beginPath(); ctx.moveTo(XP(d), y0); ctx.lineTo(XP(d), y1); ctx.stroke();
+      ctx.save(); ctx.scale(u, u);
+      [0, 100, 200, 300].forEach(function (v) { text(ctx, String(v), XP(v) / u, (y1 + 14) / u, 10.5, "#8fa2c4", "center"); });
+      [0, 5, 10, 15, 20, 25].forEach(function (v) { text(ctx, String(v), (x0 - 8) / u, YP(v) / u, 10.5, "#8fa2c4", "right"); });
+      text(ctx, "Leached distance from injector (m)", x0 / u, 14 / u, 12, "#dfe7f5", "left", 700); text(ctx, "Time (days)", x1 / u, (y1 + 32) / u, 10.5, "#8fa2c4", "right");
+      text(ctx, "■ stoichiometric estimate, 17–20 m/yr", (x0 + 8) / u, (y0 + 12) / u, 11, "#7aa8ff", "left", 600); text(ctx, "● simulated (base case)", (x0 + 8) / u, (y0 + 28) / u, 11, "#ff8a4c", "left", 600);
+      ctx.restore();
+      // proton budget schematic
+      var cx = 580, cy = 128, R = 58, sp = ease(f * 1.4), calc = .22 * sp;
+      for (var i = 0; i < 9; i++) { var s = (T * .6 + i / 9) % 1, xx = lerp(430, cx - R - 14, s); ctx.globalAlpha = 1 - s * .6; text(ctx, "H⁺", xx, cy - 30 + (i % 3) * 30, 11, "#fff", "center", 700); ctx.globalAlpha = 1; }
+      ctx.lineWidth = 18; ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = "#ff8a4c"; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 6.283 * calc); ctx.stroke();
+      ctx.strokeStyle = "#8fe3b0"; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2 + 6.283 * calc, -Math.PI / 2 + 6.283 * sp); ctx.stroke();
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "Acid demand of ore", cx / u, (cy - R - 30) / u, 12, "#dfe7f5", "center", 700);
+      text(ctx, "3283–3824", cx / u, (cy - 8) / u, 15, "#fff", "center", 700, MONO); text(ctx, "mol H⁺/m³", cx / u, (cy + 12) / u, 11, "#8fa2c4", "center");
+      text(ctx, "calcite 16–28 %", cx / u, (cy + R + 26) / u, 11.5, "#ff8a4c", "center", 600); text(ctx, "spodumene 72–84 %", cx / u, (cy + R + 42) / u, 11.5, "#8fe3b0", "center", 600);
+      text(ctx, "330 m/yr × 201 mol/m³ ÷ demand", 430 / u, (H - 40) / u, 11, "#b8c6de", "left", 600, MONO);
+      text(ctx, "= 17–20 m/yr   (model: 24 m)", 430 / u, (H - 20) / u, 12, "#ffcf6e", "left", 700, MONO);
+      ctx.restore();
+    }, { minW: 560, onVis: function () { kick(); } });
+    var raf = 0, last = null;
+    function kick() { if (raf || reduce) { stage.render(); return; } raf = requestAnimationFrame(function f(ts) { if (!stage.visible || document.hidden) { raf = 0; last = null; return; } if (last !== null) T += Math.min(.05, (ts - last) / 1000); last = ts; stage.render(); raf = requestAnimationFrame(f); }); }
+  })();
+
+  // ================= 4. mineral maps =================
+  (function () {
+    var cv = document.querySelector("canvas.minerals"); if (!cv) return;
+    var W = 720, H = 400, T = reduce ? 9 : 0;
+    var M = [["Spodumene dissolved", "log_spd", "dis"], ["Calcite dissolved", "log_cal", "dis"], ["Gypsum precipitated", "log_gyp", "ppt"], ["SiO₂(am) precipitated", "log_sio2", "ppt"]];
+    var offs = M.map(function () { var c = document.createElement("canvas"); c.width = 50; c.height = 25; return c; });
+    M.forEach(function (m, n) { var c = offs[n].getContext("2d"), im = c.createImageData(50, 25), F = D[m[1]], cm = CM[m[2]];
+      for (var j = 0; j < 25; j++) for (var i = 0; i < 50; i++) { var col = cm.f(F[j][i]), k = ((24 - j) * 50 + i) * 4; im.data[k] = col[0]; im.data[k + 1] = col[1]; im.data[k + 2] = col[2]; im.data[k + 3] = 255; } c.putImageData(im, 0, 0); });
+    var stage = new Stage(cv, W, H, function (ctx, S) {
+      var u = S.u, pw2 = 300, ph2 = 150;
+      ctx.fillStyle = "#050b19"; ctx.fillRect(0, 0, W, H);
+      M.forEach(function (m, n) {
+        var x = 16 + (n % 2) * 330, y = 36 + Math.floor(n / 2) * 190, rev = ease((T - n * .25) / 1.6);
+        ctx.fillStyle = "#0a1430"; ctx.fillRect(x, y, pw2, ph2);
+        ctx.save(); ctx.beginPath(); ctx.rect(x, y, pw2 * rev, ph2); ctx.clip(); ctx.imageSmoothingEnabled = true; ctx.drawImage(offs[n], x, y, pw2, ph2); ctx.restore();
+        if (rev < 1) { ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillRect(x + pw2 * rev - 1, y, 2, ph2); }
+        [[5, "▽"], [95, "△"]].forEach(function (w) { ctx.save(); ctx.scale(u, u); text(ctx, w[1], (x + w[0] / 100 * pw2) / u, (y + ph2 / 2) / u, 13, "#fff", "center", 700); ctx.restore(); });
+        ctx.save(); ctx.scale(u, u); text(ctx, m[0], x / u, (y - 13) / u, 12.5, "#dfe7f5", "left", 700); ctx.restore();
+      });
+      colorbar(ctx, CM.dis, 676, 50, 12, 120, u, "vol. frac."); colorbar(ctx, CM.ppt, 676, 240, 12, 120, u, "");
+    }, { minW: 560, onVis: function (v) { if (v) go(); } });
+    var raf = 0;
+    function go() { if (raf || reduce) { stage.render(); return; } var last = null; raf = 1; (function f(ts) { if (!stage.visible) { raf = 0; return; } if (last !== null) T += Math.min(.05, (ts - last) / 1000); last = ts; stage.render(); raf = T < 3.2 ? requestAnimationFrame(f) : 0; })(performance.now()); }
+    cv.parentNode.querySelector(".replay").addEventListener("click", function () { T = 0; raf = 0; go(); });
+  })();
+})();
+</script>
