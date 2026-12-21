@@ -265,6 +265,10 @@ a.more::after{content:" →"}
 .prog .tags{margin-top:auto}
 .prog.wide{grid-column:1/-1}
 @media(min-width:981px){.prog.wide{flex-direction:row}.prog.wide svg{width:38%;height:auto;flex:none}.prog.wide .pbody{flex:1}}
+.emerge-head{margin:44px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:28px;border-top:1px dashed var(--rule)}
+.emerge-head h3{font-size:26px;margin-top:6px}.emerge-head p{color:var(--muted);font-size:15.5px}
+.pid .new{font-style:normal;margin-left:6px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:980px){.emerge-head{grid-template-columns:minmax(0,1fr);gap:8px}}
 .explore{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--rule));border-radius:18px;background:var(--card)}
 .explore p{font-size:15.5px;color:var(--muted)}.explore b{color:var(--ink)}
 .explore .ico{flex:none}
