@@ -310,11 +310,38 @@ a.more::after{content:" →"}
 .simtag{position:absolute;top:12px;left:12px;font-size:13px;color:rgba(255,255,255,.85);background:rgba(6,20,51,.85);padding:5px 11px;border-radius:999px;max-width:calc(100% - 24px)}
 .legend{position:absolute;top:12px;right:14px;display:flex;gap:12px;font-size:13px;color:rgba(255,255,255,.8)}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.sim.show{aspect-ratio:4/5;max-height:640px;background:#040b1f;--sc:#ffc13b;outline:none}
+.sim.show::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 35%,transparent),inset 0 -120px 120px -60px rgba(2,6,20,.85);transition:box-shadow .6s}
+.sc-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.sc-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#fff;background:rgba(4,10,28,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);padding:5px 12px 5px 6px;border-radius:999px;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-num{font:700 11.5px 'Geist Mono',monospace;color:#0b1020;background:var(--sc);padding:3px 8px;border-radius:999px;transition:background .6s}
+.sc-nav{display:flex;gap:6px}
+.sc-nav button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(4,10,28,.72);color:#fff;font-size:15px;line-height:1;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sc-nav button:hover,.sc-nav button:focus-visible{border-color:var(--sc);outline:none}
+.sc-panel{position:absolute;left:14px;right:14px;bottom:30px;z-index:2;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,rgba(8,16,40,.82),rgba(4,8,22,.88));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+.sc-panel.in{animation:scIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes scIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sc-title{margin:0;font-size:20px;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.sc-title::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 12px var(--sc);margin:0 10px 3px 0;vertical-align:middle}
+.sc-desc{margin:6px 0 12px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
+.sc-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.sc-met{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:7px 12px;min-width:104px}
+.sc-met small{display:block;font-size:11.5px;color:rgba(255,255,255,.55)}
+.sc-met b{font:600 16px 'Geist Mono',monospace;color:#fff;white-space:nowrap}
+.sc-go{margin-left:auto;font-size:14px;font-weight:600;color:#0b1020;background:var(--sc);padding:9px 14px;border-radius:999px;text-decoration:none;transition:background .6s,transform .2s;white-space:nowrap}
+.sc-go:hover{transform:translateX(3px)}
+.sc-bar{position:absolute;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;z-index:2}
+.sc-bar button{height:10px;padding:3px 0;border:0;background:none;cursor:pointer}
+.sc-bar i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.sc-bar i::after{content:"";position:absolute;inset:0;background:var(--sc);transform-origin:left;transform:scaleX(0)}
+.sc-bar button.done i::after{transform:scaleX(1);opacity:.55}
+.sc-bar button[aria-selected="true"] i::after{transform:scaleX(var(--p,0))}
+.sc-bar button:focus-visible i{outline:2px solid #fff;outline-offset:2px}
 .fa svg{width:100%;height:116px;border-radius:14px;background:var(--panel)}
 .fa .why{font-size:14px;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px;margin-top:auto}
 .fa .why b{color:var(--gold);font-weight:600}
-@media(max-width:980px){.sim{max-height:460px;aspect-ratio:4/3}}
-@media(max-width:600px){.sim{aspect-ratio:1/1}.legend{display:none}.readout b{font-size:15px}.readout div{padding:10px}}
+@media(max-width:980px){.sim{max-height:460px;aspect-ratio:4/3}.sim.show{max-height:none;aspect-ratio:4/5}}
+@media(max-width:600px){.sim.show{aspect-ratio:3/4.2}.sc-title{font-size:17px}.sc-desc{display:none}.sc-title{margin-bottom:10px}.sc-panel{padding:12px 14px}.sc-met{min-width:0;padding:6px 10px}.sc-met b{font-size:14px}.sc-go{font-size:13px;padding:8px 12px}.sc-chip{font-size:12px}.sim{aspect-ratio:1/1}.legend{display:none}.readout b{font-size:15px}.readout div{padding:10px}}
 </style>
 
 
@@ -334,11 +361,15 @@ a.more::after{content:" →"}
     <div class="ctas"><a class="btn grad" href="#programs">Our R&amp;D programs</a><a class="btn line" href="#contact">Partner with us</a></div>
     <div class="chips"><span class="chip">Advanced materials</span><span class="chip">Porous-media flow</span><span class="chip">Reservoirs and aquifers</span><span class="chip">Biomedical transport</span><span class="chip">ML and quantum chemistry</span></div>
   </div>
-  <div class="sim" aria-label="Animation of ions moving through a crystal lattice">
-    <canvas id="sim"></canvas>
-    <span class="simtag">Solid electrolyte · ML-driven molecular dynamics (illustrative)</span>
-    <div class="legend"><span><i style="background:#ffc13b"></i>Li⁺</span><span><i style="background:#4e9bff"></i>Framework</span></div>
-    <div class="readout"><div><small>Temperature</small><b>300 K</b></div><div><small>Simulated time</small><b id="t">0.0 ps</b></div><div><small>Li⁺ hops</small><b id="hops">0</b></div></div>
+  <div class="sim show" aria-roledescription="carousel" aria-label="Animated showcase of the eight R&amp;D programs">
+    <canvas id="sim" role="img" aria-label="Animated illustration of the current R&amp;D program"></canvas>
+    <div class="sc-top"><span class="sc-chip"><b class="sc-num">01</b><span class="sc-prog">Energy storage</span></span><span class="sc-nav"><button type="button" class="sc-prev" aria-label="Previous program">‹</button><button type="button" class="sc-play" aria-label="Pause slideshow">❚❚</button><button type="button" class="sc-next" aria-label="Next program">›</button></span></div>
+    <div class="sc-panel" aria-live="polite">
+      <h3 class="sc-title">Solid electrolytes for safer batteries</h3>
+      <p class="sc-desc">Lithium ions hop through a crystal framework; ML potentials predict how fast.</p>
+      <div class="sc-row"><div class="sc-met"><small class="sc-l1">Li⁺ hops</small><b class="sc-v1">0</b></div><div class="sc-met"><small class="sc-l2">Field</small><b class="sc-v2">→</b></div><a class="sc-go" href="./#programs">Explore →</a></div>
+    </div>
+    <div class="sc-bar" role="tablist" aria-label="Programs"></div>
   </div>
 </div></section>
 <div class="strip"><div class="wrap">
@@ -688,35 +719,236 @@ f.addEventListener('submit',async e=>{e.preventDefault();
     btn.disabled=false;btn.textContent='Send request';
   }
 });
-const cv=document.getElementById('sim'),ctx=cv.getContext('2d'),tEl=document.getElementById('t'),hEl=document.getElementById('hops');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,sites=[],host=[],ions=[],used=new Set(),step=50,hops=0,ps=0,seed=7;
-const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function layout(){
-  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  step=Math.max(42,Math.min(W,H)/9);host=[];sites=[];
-  for(let y=step*.7;y<H+step;y+=step)for(let x=step*.5;x<W+step;x+=step){host.push([x,y]);sites.push([x+step/2,y+step/2]);}
-  seed=7;ions=[];used=new Set();const n=Math.round(sites.length*.35);
-  while(ions.length<n){const i=Math.floor(rnd()*sites.length);if(used.has(i))continue;used.add(i);ions.push({i,j:i,p:1,trail:[]});}
 }
-function near(i){const [x,y]=sites[i],s=step*1.05,out=[];sites.forEach((q,k)=>{if(k!==i&&Math.abs(q[0]-x)<s&&Math.abs(q[1]-y)<s&&!used.has(k))out.push(k);});return out;}
-function frame(){
-  ctx.clearRect(0,0,W,H);
-  ctx.strokeStyle='rgba(78,155,255,.14)';ctx.lineWidth=1;
-  for(const [x,y] of host){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+step,y);ctx.moveTo(x,y);ctx.lineTo(x,y+step);ctx.stroke();}
-  for(const [x,y] of host){const g=ctx.createRadialGradient(x-3,y-3,1,x,y,11);g.addColorStop(0,'#d6ebff');g.addColorStop(1,'#1e6fd9');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();}
-  for(const o of ions){
-    if(o.p>=1&&rnd()<(still?0:.012)){const c=near(o.j);if(c.length){const k=c[Math.floor(rnd()*c.length)];used.delete(o.j);used.add(k);o.i=o.j;o.j=k;o.p=0;hops++;}}
-    if(o.p<1)o.p=Math.min(1,o.p+.035);
-    const a=sites[o.i],b=sites[o.j],e=o.p<.5?2*o.p*o.p:1-((-2*o.p+2)**2)/2,x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e;
-    o.trail.push([x,y]);if(o.trail.length>18)o.trail.shift();
-    ctx.strokeStyle='rgba(255,193,59,.38)';ctx.lineWidth=2;ctx.beginPath();o.trail.forEach(([px,py],q)=>q?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke();
-    ctx.fillStyle='#ffc13b';ctx.shadowColor='rgba(255,193,59,.9)';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fill();ctx.shadowBlur=0;
+</script>
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector(".sim.show"); if (!root) return;
+  var cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s) { return root.querySelector(s); };
+  var el = { num: $(".sc-num"), prog: $(".sc-prog"), title: $(".sc-title"), desc: $(".sc-desc"), l1: $(".sc-l1"), v1: $(".sc-v1"), l2: $(".sc-l2"), v2: $(".sc-v2"), go: $(".sc-go"), bar: $(".sc-bar"), panel: $(".sc-panel"), play: $(".sc-play") };
+  var W = 600, H = 600, DPR = 1, DUR = 7.5, TR = 1.1;
+  function R(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = cl(x, 0, 1); return x * x * (3 - 2 * x); }
+  function glow(x, y, r, c, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function ball(x, y, r, c, hi) { var g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, hi || "#ffffff"); g.addColorStop(.35, c); g.addColorStop(1, "rgba(0,0,0,.6)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+  function bgGrad(c0, c1, cx, cy) { var g = ctx.createRadialGradient(W * (cx || .7), H * (cy || .15), 10, W * .5, H * .5, Math.max(W, H) * .95); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  function helix(x, y, len, amp, turns, ang, w, col, t) {
+    var c = Math.cos(ang), s = Math.sin(ang), n = 24, px, py;
+    for (var k = 0; k <= n; k++) { var f = k / n, ph = f * turns * 6.283 + t, ax = (f - .5) * len, ay = amp * Math.sin(ph), X = x + ax * c - ay * s, Y = y + ax * s + ay * c;
+      if (k) { ctx.strokeStyle = col; ctx.lineWidth = w * (.45 + .55 * Math.abs(Math.cos(ph))); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(X, Y); ctx.stroke(); } px = X; py = Y; }
   }
-  if(!still){ps+=.02;tEl.textContent=ps.toFixed(1)+' ps';hEl.textContent=hops;requestAnimationFrame(frame);}
-}
-const ro=new ResizeObserver(()=>{layout();if(still)frame();});ro.observe(cv);
-layout();frame();
-}
+
+  // ---------------- scenes ----------------
+  var S = [];
+  // 1 · Energy storage: Li+ hopping through a rotating 3-D framework under an applied field
+  S.push({ n: "Energy storage", t: "Solid electrolytes for safer batteries", d: "Lithium ions hop between sites of a crystal framework; machine-learned potentials predict how fast they move.", go: "./#programs", c: "#ffc13b",
+    l: ["Li⁺ hops", "Ionic current"], init: function () { var r = R(5), N = 5; this.nodes = []; for (var i = -N; i <= N; i++) for (var j = -N; j <= N; j++) for (var k = -1; k <= 1; k++) this.nodes.push([i, j, k]);
+      this.ions = []; for (i = 0; i < 26; i++) this.ions.push({ p: [Math.floor(r() * 10) - 5 + .5, Math.floor(r() * 10) - 5 + .5, (r() < .5 ? -.5 : .5)], q: null, f: 1, tr: [] }); this.r = r; this.hops = 0; },
+    draw: function (t, dt) { var a = .45 + .25 * Math.sin(t * .18), b = .32, sc = Math.min(W, H * .62) / 11, cx = W / 2, cy = H * .33, self = this;
+      bgGrad("#14306b", "#040b1f");
+      function P(v) { var x = v[0], y = v[1], z = v[2] * 1.6, x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a), y1 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) + z1 * Math.cos(b), f = 1 / (1 + z2 * .06); return [cx + x1 * sc * f, cy + y1 * sc * f, z2, f]; }
+      var pts = this.nodes.map(function (v) { return [P(v), v]; }).sort(function (A, B) { return B[0][2] - A[0][2]; });
+      ctx.strokeStyle = "rgba(110,170,255,.10)"; ctx.lineWidth = 1;
+      pts.forEach(function (q) { var v = q[1]; if (v[0] < 5) { var o = P([v[0] + 1, v[1], v[2]]); ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(o[0], o[1]); ctx.stroke(); } if (v[1] < 5) { var o2 = P([v[0], v[1] + 1, v[2]]); ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(o2[0], o2[1]); ctx.stroke(); } });
+      pts.forEach(function (q) { var p = q[0], d = cl(1 - (p[2] + 8) / 18, .25, 1); ctx.globalAlpha = d; ball(p[0], p[1], 6.5 * p[3], "#4e9bff", "#dbeaff"); ctx.globalAlpha = 1; });
+      this.ions.forEach(function (o) {
+        if (o.f >= 1 && Math.random() < dt * 1.6) { var dir = Math.random() < .55 ? [1, 0] : Math.random() < .5 ? [0, 1] : Math.random() < .5 ? [0, -1] : [-1, 0], np = [o.p[0] + dir[0], o.p[1] + dir[1], o.p[2]];
+          if (np[0] > 5) np[0] = -4.5; if (np[1] > 5 || np[1] < -5) np[1] = o.p[1]; if (np[0] < -5) np[0] = o.p[0]; o.q = o.p; o.p = np; o.f = 0; self.hops++; }
+        o.f = Math.min(1, o.f + dt * 3.2);
+        var e = o.f < .5 ? 2 * o.f * o.f : 1 - Math.pow(-2 * o.f + 2, 2) / 2, src = o.q || o.p, jump = Math.abs(src[0] - o.p[0]) > 2, v = jump ? o.p : [lerp(src[0], o.p[0], e), lerp(src[1], o.p[1], e), o.p[2]], s = P(v);
+        o.tr.push([s[0], s[1]]); if (o.tr.length > 16 || jump) o.tr.splice(0, jump ? o.tr.length - 1 : 1);
+        ctx.strokeStyle = "rgba(255,193,59,.35)"; ctx.lineWidth = 2.2 * s[3]; ctx.beginPath(); o.tr.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.stroke();
+        glow(s[0], s[1], 16 * s[3], "rgba(255,193,59,1)", .55); ball(s[0], s[1], 5.2 * s[3], "#ffc13b", "#fff6d6");
+      });
+      // field arrow
+      var ay = H * .6; ctx.strokeStyle = "rgba(255,193,59,.55)"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.lineDashOffset = -t * 30; ctx.beginPath(); ctx.moveTo(W * .2, ay); ctx.lineTo(W * .8, ay); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,193,59,.8)"; ctx.beginPath(); ctx.moveTo(W * .8 + 10, ay); ctx.lineTo(W * .8 - 4, ay - 7); ctx.lineTo(W * .8 - 4, ay + 7); ctx.fill();
+      return [String(this.hops), (this.hops / Math.max(t, .1) * .08).toFixed(2) + " mA"]; } });
+  // 2 · Clean hydrogen: water splitting on a low-iridium oxide surface, O2 bubbles rising
+  S.push({ n: "Clean hydrogen", t: "Low-iridium electrocatalysts", d: "Water splits at active sites of an oxide catalyst; oxygen bubbles away while the iridium stays scarce.", go: "./#programs", c: "#34d399",
+    l: ["O₂ bubbles", "Ir sites"], init: function () { var r = R(9); this.r = r; this.w = []; this.b = []; this.hp = []; this.cnt = 0; this.sites = []; for (var i = 0; i < 13; i++) this.sites.push({ x: (i + .5) / 13, ir: i % 4 === 1, last: -9 }); },
+    draw: function (t, dt) { var self = this, base = H * .44;
+      bgGrad("#0b3a36", "#03100f", .3, .1);
+      // electrolyte shimmer
+      for (var i = 0; i < 30; i++) { var x = (i * 97 + t * 8) % W, y = (i * 53) % (base - 60) + 50; ctx.fillStyle = "rgba(125,211,252,.05)"; ctx.beginPath(); ctx.arc(x, y, 18, 0, 6.283); ctx.fill(); }
+      // catalyst slab
+      var g = ctx.createLinearGradient(0, base, 0, H); g.addColorStop(0, "#1b4b5a"); g.addColorStop(1, "#071a20"); ctx.fillStyle = g; ctx.fillRect(0, base, W, H - base);
+      for (var row = 0; row < 4; row++) for (i = 0; i < 26; i++) { var x2 = (i + .5 + (row % 2) * .5) * W / 26, y2 = base + 14 + row * 22; ball(x2, y2, row ? 6 : 7, (row === 0 && i % 8 === 3) ? "#f5c542" : "#2dd4bf"); if (row < 2) ball(x2 + W / 52, y2 + 11, 4, "#fb7185"); }
+      // electrons flowing in the support
+      for (i = 0; i < 14; i++) { var ex = ((i / 14 + t * .12) % 1) * W; glow(ex, base + 104, 10, "rgba(125,211,252,1)", .6); ctx.fillStyle = "#e0f2fe"; ctx.font = "600 10px system-ui"; ctx.fillText("e⁻", ex - 5, base + 108); }
+      // active Ir sites
+      this.sites.forEach(function (s) { var x = s.x * W; if (s.ir) { glow(x, base + 4, 26, "rgba(245,197,66,1)", .35 + .2 * Math.sin(t * 4 + x)); }
+        if (s.ir && t - s.last > .55 + (x % 7) * .05) { s.last = t; self.w.push({ x: x + (Math.random() - .5) * 30, y: -10, tx: x, born: t }); } });
+      // water molecules descend to sites and split
+      this.w = this.w.filter(function (m) { var f = cl((t - m.born) / 1.1, 0, 1), x = lerp(m.x, m.tx, f), y = lerp(60 + (m.x % 40), base - 8, ease(f));
+        if (f >= 1) { self.hp.push({ x: m.tx, y: base - 10, vx: (Math.random() - .5) * 40, born: t }); var B = self.b.find(function (q) { return Math.abs(q.x - m.tx) < 4 && !q.free; });
+          if (B) { B.r += 3.2; if (B.r > 12) { B.free = true; self.cnt++; } } else self.b.push({ x: m.tx, y: base - 8, r: 5, free: false, vy: 0, ph: Math.random() * 6 }); return false; }
+        ball(x, y, 5.5, "#fb7185"); ball(x - 6, y - 5, 3, "#f1f5f9"); ball(x + 6, y - 5, 3, "#f1f5f9"); return true; });
+      this.b = this.b.filter(function (q) { if (q.free) { q.vy += dt * 60; q.y -= q.vy * dt; q.x += Math.sin(t * 3 + q.ph) * .6; }
+        var g2 = ctx.createRadialGradient(q.x - q.r * .3, q.y - q.r * .3, 1, q.x, q.y, q.r); g2.addColorStop(0, "rgba(255,255,255,.9)"); g2.addColorStop(.6, "rgba(167,243,208,.25)"); g2.addColorStop(1, "rgba(167,243,208,.6)"); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
+        if (q.r > 9) { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "700 " + Math.round(q.r * .7) + "px system-ui"; ctx.textAlign = "center"; ctx.fillText("O₂", q.x, q.y + q.r * .25); ctx.textAlign = "left"; } return q.y > -30; });
+      this.hp = this.hp.filter(function (h) { var a = t - h.born; if (a > 1.6) return false; ctx.globalAlpha = 1 - a / 1.6; ctx.fillStyle = "#e0f2fe"; ctx.font = "700 11px system-ui"; ctx.fillText("H⁺", h.x + h.vx * a, h.y - a * 50); ctx.globalAlpha = 1; return true; });
+      return [String(this.cnt), "8 % of surface"]; } });
+  // 3 · Reservoirs: CO2 invading a brine-filled pore network (invasion percolation)
+  S.push({ n: "Reservoirs and subsurface energy", t: "Fast models for underground storage", d: "Injected CO₂ fingers through the widest pores of brine-filled rock: the physics our surrogates learn.", go: "porous-media.html", c: "#f2a516",
+    l: ["CO₂ saturation", "Front"], init: function () { var r = R(13), N = 18, M = 18; this.N = N; this.M = M; this.p = []; for (var j = 0; j < M; j++) for (var i = 0; i < N; i++) this.p.push({ i: i, j: j, jx: (r() - .5) * .35, jy: (r() - .5) * .35, r: .2 + .8 * Math.pow(r(), 1.3), o: -1 });
+      var th = {}, key = function (a, b) { return a < b ? a + "_" + b : b + "_" + a; }; this.p.forEach(function (p, k) { th[key(k, k + 1)] = r(); th[key(k, k + N)] = r(); }); this.th = th;
+      var inv = {}, order = [], start = Math.floor(M / 2) * N; inv[start] = 1; order.push(start);
+      while (order.length < N * M * .55) { var best = -1, bk = -1; for (var q = 0; q < order.length; q++) { var k0 = order[q], pi = this.p[k0], nb = [pi.i > 0 ? k0 - 1 : -1, pi.i < N - 1 ? k0 + 1 : -1, pi.j > 0 ? k0 - N : -1, pi.j < M - 1 ? k0 + N : -1];
+          nb.forEach(function (k1) { if (k1 < 0 || inv[k1]) return; var v = (th[key(k0, k1)] || .1) * .6 + this.p[k1].r * .4; if (v > best) { best = v; bk = k1; } }, this); }
+        if (bk < 0) break; inv[bk] = 1; this.p[bk].o = order.length; order.push(bk); if (this.p[bk].i === N - 1) break; }
+      this.p[start].o = 0; this.cnt = order.length; },
+    draw: function (t) { var self = this, N = this.N, M = this.M, gx = W / (N + .5), gy = (H * .56) / (M + .5), k = Math.floor(ease(t / (DUR - 1)) * this.cnt);
+      bgGrad("#3a2a12", "#0e0a05", .2, .1);
+      ctx.fillStyle = "rgba(201,180,143,.10)"; for (var i = 0; i < 70; i++) { ctx.beginPath(); ctx.arc((i * 89) % W, (i * 61) % (H * .8), 14 + i % 12, 0, 6.283); ctx.fill(); }
+      function X(p) { return (p.i + .75 + p.jx) * gx; } function Y(p) { return 40 + (p.j + .75 + p.jy) * gy; }
+      ctx.lineCap = "round";
+      this.p.forEach(function (p, a) { [a + 1, a + N].forEach(function (b, z) { if ((z === 0 && p.i === N - 1) || b >= self.p.length) return; var q = self.p[b], inv = p.o >= 0 && p.o <= k && q.o >= 0 && q.o <= k;
+        ctx.strokeStyle = inv ? "rgba(242,165,22,.95)" : "rgba(63,134,232,.55)"; ctx.lineWidth = 3 + 3 * Math.min(p.r, q.r); ctx.beginPath(); ctx.moveTo(X(p), Y(p)); ctx.lineTo(X(q), Y(q)); ctx.stroke(); }); });
+      var sat = 0; this.p.forEach(function (p) { var inv = p.o >= 0 && p.o <= k, fresh = inv && k - p.o < 6, r = 4 + 6 * p.r; if (inv) { sat++; glow(X(p), Y(p), r * 2.6, "rgba(242,165,22,1)", fresh ? .7 : .25); } ctx.fillStyle = inv ? "#ffb020" : "#3f86e8"; ctx.beginPath(); ctx.arc(X(p), Y(p), r, 0, 6.283); ctx.fill(); });
+      // injection well
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(4, Y(this.p[Math.floor(M / 2) * N])); ctx.lineTo(X(this.p[Math.floor(M / 2) * N]), Y(this.p[Math.floor(M / 2) * N])); ctx.stroke();
+      return [Math.round(100 * sat / this.p.length) + " %", Math.round(100 * k / this.cnt) + " % to outlet"]; } });
+  // 4 · Groundwater: contaminant plume in a layered aquifer, captured by a pumping well
+  S.push({ n: "Groundwater and environment", t: "Contaminant transport in aquifers", d: "A plume spreads fastest along a buried gravel channel; a pumping well intercepts it before it reaches the river.", go: "enhanced-weathering.html", c: "#f472b6",
+    l: ["Plume length", "Captured"], init: function () { this.p = []; this.cap = 0; this.L = [[.32, .4, .7], [.4, .52, 1.7], [.52, .66, .9], [.66, .8, .5]]; },
+    draw: function (t, dt) { var self = this, top = H * .2, bot = H * .6;
+      bgGrad("#0c2238", "#030a14", .6, .05);
+      // land surface, river, source
+      ctx.fillStyle = "#14361f"; ctx.fillRect(0, top - 34, W, 34); ctx.fillStyle = "#1e40af"; ctx.fillRect(W * .86, top - 34, W * .14, 34);
+      var cols = ["#1c3b5e", "#2a5a7a", "#1f4867", "#17304d"];
+      this.L.forEach(function (L, i) { ctx.fillStyle = cols[i]; ctx.fillRect(0, lerp(top, bot, (L[0] - .32) / .48), W, (L[1] - L[0]) / .48 * (bot - top) + 1); });
+      ctx.fillStyle = "#0b1524"; ctx.fillRect(0, bot, W, H - bot);
+      ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "600 11px system-ui"; ctx.fillText("gravel channel", 12, lerp(top, bot, (.46 - .32) / .48));
+      // flow lines
+      for (var i = 0; i < 40; i++) { var yy = lerp(top, bot, (i + .5) / 40), fy = (yy - top) / (bot - top) * .48 + .32, L = this.L.find(function (q) { return fy >= q[0] && fy < q[1]; }) || this.L[0], x = ((i * 53 + t * 60 * L[2]) % (W + 40)) - 20;
+        ctx.strokeStyle = "rgba(186,230,253,.18)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + 14 * L[2], yy); ctx.stroke(); }
+      // spill source
+      var sx = W * .14; glow(sx, top - 30, 26, "rgba(244,114,182,1)", .7); ctx.fillStyle = "#f472b6"; ctx.fillRect(sx - 10, top - 40, 20, 10);
+      if (this.p.length < 520) for (i = 0; i < 6; i++) this.p.push({ x: sx + (Math.random() - .5) * 14, y: top - 26, born: t });
+      // pumping well
+      var wx = W * .72; ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(wx, top - 46); ctx.lineTo(wx, lerp(top, bot, .5)); ctx.stroke();
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(wx - 12, top - 58, 24, 12);
+      var maxx = 0;
+      this.p = this.p.filter(function (p) { var fy = (p.y - top) / (bot - top) * .48 + .32, L = self.L.find(function (q) { return fy >= q[0] && fy < q[1]; }), v = p.y < top ? 0 : (L ? L[2] : .4);
+        p.x += (v * 70 + (Math.random() - .5) * 20) * dt; p.y += ((p.y < top ? 90 : 10) + (Math.random() - .5) * 60) * dt;
+        var dx = wx - p.x, dy = lerp(top, bot, .45) - p.y, d = Math.hypot(dx, dy); if (d < 120 && p.x < wx + 30) { p.x += dx / d * 50 * dt * (1 - d / 120 + .2); p.y += dy / d * 50 * dt * (1 - d / 120 + .2); }
+        if (d < 10) { self.cap++; return false; } if (p.x > W || p.y > bot) return false;
+        maxx = Math.max(maxx, p.x); var age = t - p.born; ctx.fillStyle = "rgba(244,114,182," + cl(.85 - age * .02, .35, .85) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.283); ctx.fill(); return true; });
+      glow(wx, lerp(top, bot, .45), 30, "rgba(244,114,182,1)", .25);
+      return [Math.round((maxx - sx) / W * 120) + " m", String(this.cap)]; } });
+  // 5 · Biomedical: drug-loaded nanocarrier docking on a cell membrane receptor and releasing drug
+  S.push({ n: "Biomedical systems", t: "Drug delivery by design", d: "A drug-loaded nanocarrier with a protein corona docks on a receptor; acidity inside the cell releases the drug.", go: "drug-delivery.html", c: "#a78bfa",
+    l: ["Local pH", "Drug released"], init: function () { this.rel = 0; },
+    draw: function (t) { var f = cl(t / (DUR - .5), 0, 1), memY = H * .44, cx = lerp(W * .2, W * .5, ease(f / .45)), cy = lerp(H * .14, memY - 44, ease(f / .45)), rot = t * .4;
+      bgGrad("#2a1450", "#09041a", .3, .1);
+      // membrane bilayer
+      for (var x = 0; x < W; x += 9) { var yy = memY + 8 * Math.sin(x / 50 + t * .5); ctx.strokeStyle = "rgba(148,163,200,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, yy - 4); ctx.lineTo(x, yy + 14); ctx.stroke(); ball(x, yy - 6, 3.4, "#94a3c8"); ball(x, yy + 16, 3.4, "#94a3c8"); }
+      ctx.fillStyle = "rgba(30,20,70,.45)"; ctx.fillRect(0, memY + 22, W, H - memY);
+      // receptors
+      [.22, .5, .78].forEach(function (rx, i) { var x = W * rx, yy = memY + 8 * Math.sin(x / 50 + t * .5); ctx.lineCap = "round"; for (var j = -1; j <= 1; j++) helix(x + j * 7, yy + 4, 40, 3, 3, Math.PI / 2, 4, "#2dd4bf", t * 1.5 + j); helix(x, yy - 28, 22, 5, 1.6, 0, 4.5, "#2dd4bf", t); glow(x, yy - 30, 18, "rgba(45,212,191,1)", .3); });
+      // corona proteins and carrier
+      for (var k = 0; k < 6; k++) { var a = k * 1.05 + t * .2; helix(cx + 46 * Math.cos(a), cy + 40 * Math.sin(a), 22, 3.4, 2.4, a + 1.4, 4, ["#a78bfa", "#c4b5fd", "#8b5cf6"][k % 3], t * 1.5 + k); }
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); glow(0, 0, 60, "rgba(120,160,255,1)", .3); ctx.fillStyle = "rgba(70,110,190,.7)"; ctx.strokeStyle = "rgba(170,200,255,.9)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-30, -18); ctx.lineTo(26, -22); ctx.lineTo(32, 16); ctx.lineTo(-24, 22); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      // drug release below the membrane after docking
+      var rel = cl((f - .5) / .45, 0, 1), nd = 6;
+      for (k = 0; k < nd; k++) { var g = cl(rel * 1.4 - k * .08, 0, 1), ang = -1.2 + k * .5, dx = lerp(cx + 14 * Math.cos(rot + k), cx + 160 * Math.cos(ang + 1.7), g), dy = lerp(cy + 10 * Math.sin(rot + k), memY + 50 + 30 * Math.sin(k * 1.3) * g, ease(g));
+        glow(dx, dy, 14, "rgba(255,138,76,1)", .55); for (var h = 0; h < 3; h++) { ctx.strokeStyle = "#ff8a4c"; ctx.lineWidth = 1.6; ctx.beginPath(); for (var q = 0; q < 6; q++) { var aa = q * Math.PI / 3 + Math.PI / 6; ctx[q ? "lineTo" : "moveTo"](dx + (h - 1) * 7 + 3.8 * Math.cos(aa), dy + 3.8 * Math.sin(aa)); } ctx.closePath(); ctx.stroke(); } }
+      return [(f < .5 ? 7.4 : lerp(7.4, 5.0, cl((f - .5) / .2, 0, 1))).toFixed(1), Math.round(rel * 100) + " %"]; } });
+  // 6 · Thermal: nanofluid flowing through a cold plate above a hot chip
+  S.push({ n: "Thermal management", t: "Nanofluid cooling for chips and batteries", d: "Nanoparticle-laden coolant sweeps heat from a hot chip through microchannels; CFD-trained surrogates tune the design.", go: "./#programs", c: "#ff6b3d",
+    l: ["Chip peak", "Coolant ΔT"], init: function () { var r = R(21); this.p = []; for (var i = 0; i < 240; i++) this.p.push({ c: Math.floor(r() * 6), x: r(), s: .7 + r() * .6, o: (r() - .5) * .7 }); },
+    draw: function (t) { var self = this, x0 = W * .06, x1 = W * .94, y0 = H * .1, y1 = H * .55, nc = 6, ch = (y1 - y0) / nc, load = .5 + .5 * Math.sin(t * .5);
+      bgGrad("#3a1408", "#0a0402", .5, .05);
+      function T(x, y) { var dx = (x - W * .5) / (W * .22), dy = (y - (y0 + y1) / 2) / (H * .2); return Math.exp(-(dx * dx + dy * dy)) * (1 - .35 * load) + cl((x - x0) / (x1 - x0), 0, 1) * .25; }
+      // temperature field
+      var gs = 18; for (var gx = x0; gx < x1; gx += gs) for (var gy = y0; gy < y1; gy += gs) { var v = T(gx + gs / 2, gy + gs / 2), r = Math.round(lerp(30, 255, v)), g = Math.round(lerp(60, 120 + 80 * v, v)), b = Math.round(lerp(140, 40, v)); ctx.fillStyle = "rgba(" + r + "," + g + "," + b + ",.55)"; ctx.fillRect(gx, gy, gs + .5, gs + .5); }
+      // channel walls
+      for (var c = 0; c <= nc; c++) { ctx.fillStyle = "rgba(226,232,240,.65)"; ctx.fillRect(x0, y0 + c * ch - 2, x1 - x0, 4); }
+      // nanoparticles advected, coloured by local temperature
+      this.p.forEach(function (p) { p.x = (p.x + .0035 * p.s * (1 + load)) % 1; var x = lerp(x0, x1, p.x), y = y0 + (p.c + .5 + p.o * .6) * ch + 3 * Math.sin(p.x * 30 + t * 4), v = T(x, y); var col = "rgb(" + Math.round(lerp(120, 255, v)) + "," + Math.round(lerp(220, 140, v)) + "," + Math.round(lerp(255, 80, v)) + ")"; glow(x, y, 7, col, .5); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 6.283); ctx.fill(); });
+      // chip outline and inlet/outlet arrows
+      ctx.strokeStyle = "rgba(255,200,120,.9)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeRect(W * .34, y0 + ch * 1.2, W * .32, ch * 3.6); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(255,220,180,.9)"; ctx.font = "600 11px system-ui"; ctx.fillText("hot chip below", W * .35, y0 + ch * 1.2 - 6);
+      ctx.fillStyle = "#7dd3fc"; ctx.fillText("cool in →", x0, y1 + 18); ctx.fillStyle = "#fdba74"; ctx.textAlign = "right"; ctx.fillText("→ warm out", x1, y1 + 18); ctx.textAlign = "left";
+      return [Math.round(lerp(92, 71, load)) + " °C", lerp(6.5, 9.8, load).toFixed(1) + " K"]; } });
+  // 7 · Critical minerals: acid front and lithium recovery between two wells
+  S.push({ n: "Critical minerals", t: "Lithium from hard-rock ore, in the ground", d: "Acid injected between two wells dissolves spodumene behind a slow front; lithium flows to the extraction well.", go: "lithium-leaching.html", c: "#ff2e63",
+    l: ["Acid front", "Li⁺ recovered"], init: function () { var r = R(41); this.ions = []; this.rec = 0; this.cr = []; for (var i = 0; i < 110; i++) this.cr.push([r(), r(), r() * 6]); },
+    draw: function (t, dt) { var self = this, f = cl(t / (DUR - .4), 0, 1), ix = W * .14, ex = W * .86, cy = H * .32, rx = lerp(8, W * .34, ease(f)), ry = lerp(6, H * .12, ease(f));
+      bgGrad("#1b0f2e", "#05030b", .7, .1);
+      // ore background with crystals
+      for (var i = 0; i < this.cr.length; i++) { var x = this.cr[i][0] * W, y = this.cr[i][1] * H * .5 + H * .08, inZone = Math.pow((x - ix) / rx, 2) + Math.pow((y - cy) / ry, 2) < 1; ctx.fillStyle = inZone ? "rgba(255,46,99,.25)" : "rgba(143,227,176,.55)"; ctx.beginPath(); for (var q = 0; q < 6; q++) { var a = q * Math.PI / 3 + i; ctx[q ? "lineTo" : "moveTo"](x + 5 * Math.cos(a + this.cr[i][2]), y + 5 * Math.sin(a + this.cr[i][2])); } ctx.closePath(); ctx.fill(); }
+      // flow paths
+      for (var k = -3; k <= 3; k++) { ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ix, cy); ctx.quadraticCurveTo(W / 2, cy + k * 32, ex, cy); ctx.stroke(); }
+      // pH halo: acid zone
+      var g = ctx.createRadialGradient(ix, cy, 4, ix, cy, Math.max(rx, ry)); g.addColorStop(0, "rgba(255,46,99,.85)"); g.addColorStop(.6, "rgba(255,122,61,.5)"); g.addColorStop(1, "rgba(255,207,92,0)"); ctx.save(); ctx.translate(ix, cy); ctx.scale(1, ry / rx); ctx.translate(-ix, -cy); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ix, cy, rx * 1.15, 0, 6.283); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.ellipse(ix, cy, rx, ry, 0, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      // Li ions born at the front, flowing to extractor
+      if (Math.random() < dt * 22) { var a2 = (Math.random() - .5) * 2.4; this.ions.push({ k: (Math.random() - .5) * 6, s: 0, x0: ix + rx * Math.cos(a2), y0: cy + ry * Math.sin(a2) }); }
+      this.ions = this.ions.filter(function (o) { o.s += dt * .35; if (o.s >= 1) { self.rec++; return false; } var x = lerp(o.x0, ex, o.s), y = lerp(o.y0, cy, o.s) + o.k * 11 * Math.sin(Math.PI * o.s); glow(x, y, 9, "rgba(255,207,110,1)", .6); ctx.fillStyle = "#ffcf6e"; ctx.font = "700 9px system-ui"; ctx.fillText("Li⁺", x - 6, y + 3); return true; });
+      [[ix, "injector", 1], [ex, "extractor", 0]].forEach(function (w) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(w[0], H * .1); ctx.lineTo(w[0], cy); ctx.stroke(); glow(w[0], cy, 22, w[2] ? "rgba(255,46,99,1)" : "rgba(255,207,110,1)", .6); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(w[1], w[0], H * .09); ctx.textAlign = "left"; });
+      return [Math.round(24 * ease(f)) + " m / yr", String(this.rec)]; } });
+  // 8 · Machine learning: message passing on an atomic graph while the force error drops
+  S.push({ n: "Machine learning in materials science", t: "Foundation models, fine-tuned", d: "An equivariant network passes messages between neighbouring atoms; fine-tuning on DFT data cuts its force error.", go: "ml-potentials.html", c: "#c4b5fd",
+    l: ["Force error", "Training"], init: function () { var r = R(31); this.a = []; for (var j = 0; j < 7; j++) for (var i = 0; i < 9; i++) this.a.push({ x: (i + .5 + (j % 2) * .5) / 9.5, y: (j + .5) / 7.6, e: ["#34d399", "#60a5fa", "#fb7185", "#fb923c"][(i + j * 2) % 4], ph: r() * 6 }); },
+    draw: function (t) { var self = this, f = cl(t / (DUR - .5), 0, 1), cyc = 2.2, k = Math.floor(t / cyc), ph = (t % cyc) / cyc, ci = (k * 17 + 23) % this.a.length;
+      bgGrad("#1d1650", "#06041a", .7, .1);
+      var P = this.a.map(function (a) { return [a.x * W + 3 * Math.sin(t * 2 + a.ph), 40 + a.y * H * .4 + 3 * Math.cos(t * 2.2 + a.ph)]; }), c = P[ci], RC = W * .2;
+      // edges
+      P.forEach(function (p, i) { P.forEach(function (q, j) { if (j <= i) return; var d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < W * .13) { ctx.strokeStyle = "rgba(196,181,253,.10)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } }); });
+      glow(c[0], c[1], RC, "rgba(196,181,253,1)", .22); ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(196,181,253,.6)"; ctx.beginPath(); ctx.arc(c[0], c[1], RC * ease(ph / .2), 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      P.forEach(function (p, i) { var d = Math.hypot(p[0] - c[0], p[1] - c[1]); if (i === ci || d > RC) return; ctx.strokeStyle = "rgba(255,207,110,.5)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); var m = cl((ph - .2) / .5 - d / RC * .2, 0, 1); if (m > 0 && m < 1) glow(lerp(p[0], c[0], m), lerp(p[1], c[1], m), 8, "rgba(255,207,110,1)", .9); });
+      P.forEach(function (p, i) { ball(p[0], p[1], i === ci ? 9 : 6.5, self.a[i].e); });
+      var fa = ease((ph - .72) / .2), an = k * 1.9; if (fa > 0) { ctx.strokeStyle = "#ffcf6e"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(c[0] + 50 * fa * Math.cos(an), c[1] + 50 * fa * Math.sin(an)); ctx.stroke(); }
+      // loss curve
+      var lx0 = W * .08, lx1 = W * .92, ly0 = H * .47, ly1 = H * .57; ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.moveTo(lx0, ly1); ctx.lineTo(lx1, ly1); ctx.stroke();
+      ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 2.4; ctx.beginPath(); for (var s = 0; s <= f; s += .01) { var v = .2 + .8 * Math.exp(-s * 4) + .03 * Math.sin(s * 60); ctx[s ? "lineTo" : "moveTo"](lerp(lx0, lx1, s), lerp(ly1, ly0, v)); } ctx.stroke();
+      glow(lerp(lx0, lx1, f), lerp(ly1, ly0, .2 + .8 * Math.exp(-f * 4)), 12, "rgba(196,181,253,1)", .8);
+      ctx.fillStyle = "rgba(196,181,253,.8)"; ctx.font = "600 11px system-ui"; ctx.fillText("validation loss", lx0, ly0 - 6);
+      return [Math.round(lerp(193, 75, (1 - Math.exp(-f * 4)) / (1 - Math.exp(-4)))) + " meV/Å", Math.round(f * 80) + " epochs"]; } });
+
+  // ---------------- player ----------------
+  var cur = 0, prev = -1, tScene = 0, tTr = 9, playing = !still, hover = false, visible = true, last = null, raf = 0;
+  S.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", "Program " + (i + 1) + ": " + s.n); b.innerHTML = "<i></i>"; b.addEventListener("click", function () { go(i); }); el.bar.appendChild(b); s.init(); });
+  var segs = el.bar.querySelectorAll("button");
+  function size() { var r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2); W = Math.max(280, r.width); H = Math.max(280, r.height); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+  function setText(i) { var s = S[i]; root.style.setProperty("--sc", s.c); el.num.textContent = String(i + 1).padStart(2, "0") + " / 08"; el.prog.textContent = s.n; el.title.textContent = s.t; el.desc.textContent = s.d; el.l1.textContent = s.l[0]; el.l2.textContent = s.l[1]; el.go.href = s.go; el.go.textContent = s.go.indexOf(".html") > 0 ? "Explore the project →" : "See the program →";
+    el.panel.classList.remove("in"); void el.panel.offsetWidth; el.panel.classList.add("in"); segs.forEach(function (b, j) { b.setAttribute("aria-selected", j === i); b.classList.toggle("done", j < i); }); }
+  function go(i) { if (i === cur) return; prev = cur; cur = (i + S.length) % S.length; tTr = 0; tScene = 0; S[cur].init(); setText(cur); kick(); }
+  function render(dt) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
+    var m = S[cur].draw(tScene, dt) || ["", ""];
+    if (tTr < TR && prev >= 0) {                            // circular reveal over the outgoing scene
+      var k = ease(tTr / TR); ctx.save(); ctx.globalCompositeOperation = "destination-in"; ctx.beginPath(); ctx.arc(W * .5, H * .32, Math.hypot(W, H) * .8 * k + 1, 0, 6.283); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.globalCompositeOperation = "destination-over"; ctx.globalAlpha = 1 - k; S[prev].draw(tScene + DUR, 0); ctx.restore();
+      ctx.save(); ctx.strokeStyle = S[cur].c; ctx.globalAlpha = .7 * (1 - k); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W * .5, H * .32, Math.hypot(W, H) * .8 * k, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
+    if (el.v1.textContent !== m[0]) el.v1.textContent = m[0]; if (el.v2.textContent !== m[1]) el.v2.textContent = m[1];
+    segs[cur].style.setProperty("--p", cl(tScene / DUR, 0, 1));
+  }
+  function frame(ts) {
+    if (!visible || document.hidden) { raf = 0; last = null; return; }
+    var dt = last === null ? 0 : Math.min(.05, (ts - last) / 1000); last = ts;
+    var run = playing && !hover; tTr += dt; tScene += dt;
+    if (run && tScene > DUR) go(cur + 1);
+    render(dt); raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && !still) raf = requestAnimationFrame(frame); if (still) { tScene = DUR * .7; render(0); } }
+  root.querySelector(".sc-prev").addEventListener("click", function () { go(cur - 1); });
+  root.querySelector(".sc-next").addEventListener("click", function () { go(cur + 1); });
+  el.play.addEventListener("click", function () { playing = !playing; el.play.textContent = playing ? "❚❚" : "▶"; el.play.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow"); });
+  root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; }); root.addEventListener("pointerleave", function () { hover = false; });
+  root.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+  new ResizeObserver(function () { size(); if (still) render(0); }).observe(cv);
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }).observe(root);
+  document.addEventListener("visibilitychange", kick);
+  if (still) { playing = false; el.play.textContent = "▶"; }
+  size(); setText(0); kick();
+})();
 </script>
