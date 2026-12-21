@@ -1,0 +1,375 @@
+<!--TITLE Machine-learned potentials for olivine–water | SaiStar Program 8 -->
+<!--SEARCH Project page of ψ*lab Program 8, machine learning in materials science and discovery: a fine-tuned universal machine-learned interatomic potential (MACE-MP-0 foundation model) for Fe-bearing olivine(010)–water interfaces across the forsterite–fayalite series, trained on spin-polarized PBE+U (DFT+U) reference data with CP2K, validated across composition and refined by active learning on its own molecular dynamics. Force error lowered from 180–200 to 75–86 meV/Å with 129 configurations; one round of 105 DFT+U calculations fixed flexible water. Animated illustrations of equivariant message passing, the fine-tuning and active-learning loop, digitized force errors, the forsterite Si–O phonon band and the interfacial water density profile. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:12px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.lux{background:radial-gradient(1200px 500px at 80% -10%,rgba(167,139,250,.18),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(255,207,110,.12),transparent 60%),#040814;color:#e6ecf8}
+.lux .intro h2{color:#fff}.lux .intro p{color:#a9b6cf}.lux .kicker{color:#ffcf6e}
+.glass{border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);padding:20px}
+.glass canvas{display:block;width:100%;border-radius:16px;background:#060c1d}
+.glass .cap{margin:0 0 14px;color:#c4cfe4;font-size:16px;min-height:2.8em}
+.glass .fine{margin:12px 0 0;font-size:13.5px;color:#8fa2c4}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;background:linear-gradient(160deg,rgba(167,139,250,.12),rgba(255,255,255,.02))}
+.kpis b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,#ffe29a,#ffb347 45%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:8px;font-size:14.5px;color:#a9b6cf}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.stages button{background:rgba(255,255,255,.05);color:#dfe7f5;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s}
+.stages button[aria-pressed="true"]{background:linear-gradient(90deg,#ffcf6e,#f59e0b);color:#1a1300;border-color:transparent;font-weight:600}
+.stages button:focus-visible,.tog button:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+.stages .auto{margin-left:auto}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tog button{background:rgba(255,255,255,.05);color:#dfe7f5;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.tog button[aria-pressed="false"]{opacity:.45}
+.soon{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.soon ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.soon li{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.03);color:#c4cfe4;font-size:15px}
+.soon li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(196,181,253,.15);color:#c4b5fd;flex:none}
+.soon p{color:#a9b6cf}
+.cite{border-left:3px solid #ffcf6e;padding:6px 0 6px 16px;color:#a9b6cf;font-size:15px;margin-top:22px}
+.lux .note a.more{color:#ffcf6e}
+@media(max-width:980px){.sysfacts{margin-top:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.soon{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.glass{padding:14px}.kpis b{font-size:24px}.stages .auto{margin-left:0}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 8 · Machine learning in materials science</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 8 project</span>
+    <h1>A foundation model, fine-tuned for mineral–water interfaces</h1>
+    <p class="sub">Universal machine-learned potentials cover most of the periodic table but stumble at surfaces, in water and with open-shell iron. We fine-tuned the MACE-MP-0 foundation model on spin-polarized DFT+U data for olivine–water interfaces across the forsterite–fayalite series, tested it on a composition it never saw, and let its own molecular dynamics show us where it still had to learn.</p>
+    <div class="ctas"><a class="btn grad" href="#story">See the model learn</a><a class="btn line" href="#phonons">Explore the results</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Foundation</dt><dd>MACE-MP-0, equivariant message-passing network</dd></div>
+    <div><dt>Reference</dt><dd>Spin-polarized PBE+U (U = 5.3 eV on Fe) with CP2K</dd></div>
+    <div><dt>Systems</dt><dd>Olivine(010)–water, Mg₂SiO₄ to Fe₂SiO₄, 322–350 atoms</dd></div>
+    <div><dt>Strategy</dt><dd>Fine-tuning, composition hold-out, one round of active learning</dd></div>
+    <div><dt>Hardware</dt><dd>One 16-thread workstation, no GPU</dd></div>
+  </dl>
+</div></section>
+
+<section class="band lux"><div class="wrap">
+  <div class="kpis">
+    <div><b>180–200 → 75–86</b><span>Force error, meV/Å: universal model versus fine-tuned</span></div>
+    <div><b>129</b><span>DFT+U configurations were enough to fine-tune it</span></div>
+    <div><b>105</b><span>Active-learning calculations to fix flexible water</span></div>
+    <div><b>&lt; 5 %</b><span>Vibrational free-energy error, down from 30–45 %</span></div>
+  </div>
+</div></section>
+
+<section class="band lux" id="inside"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated illustration</span><h2>How the network sees an interface</h2></div><p>Each atom gathers messages from neighbours within a cutoff sphere, passes them on twice, and the network turns what it learns into an energy and a force on every atom, all fast enough for nanosecond molecular dynamics.</p></div>
+  <div class="glass">
+    <canvas class="mp" role="img" aria-label="A slab of olivine with water above it. One atom at a time is highlighted with its cutoff circle; glowing edges carry messages from neighbouring atoms in two waves, and a force arrow grows on the atom."></canvas>
+    <p class="fine">Schematic: atoms are drawn in 2-D and not to scale. MACE-MP-0 uses a 6 Å cutoff and two message-passing layers.</p>
+  </div>
+</div></section>
+
+<section class="band lux" id="story"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Synchronized story · digitized results</span><h2>From generalist to specialist, and the lesson in between</h2></div><p>Step through the project. The parity plot, the training loop and the measured force errors change together.</p></div>
+  <div class="glass">
+    <div class="stages" role="group" aria-label="Project stage">
+      <button type="button" data-s="0" aria-pressed="true">1 · Zero-shot</button>
+      <button type="button" data-s="1" aria-pressed="false">2 · Fine-tuned</button>
+      <button type="button" data-s="2" aria-pressed="false">3 · Its own MD</button>
+      <button type="button" data-s="3" aria-pressed="false">4 · Active learning</button>
+      <button type="button" class="auto" aria-pressed="true">Auto-play</button>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <div class="duo">
+      <canvas class="parity" role="img" aria-label="Parity plot of model force against DFT+U force; the cloud of points tightens after fine-tuning, spreads and tilts on the model's own MD frames, and tightens again after active learning."></canvas>
+      <canvas class="loop" role="img" aria-label="Workflow loop from foundation model to DFT+U data, fine-tuning, molecular dynamics and back through active learning, with the current stage lit, and bars of force error for each model on four test sets."></canvas>
+    </div>
+    <p class="fine">Force errors (bars) are read from Figure 3 of the manuscript. The parity clouds are illustrative, drawn with the reported error of each stage.</p>
+  </div>
+</div></section>
+
+<section class="band lux" id="phonons"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Digitized result · phonons</span><h2>Getting the stiffest vibrations right</h2></div><p>The Si–O stretching modes are the highest vibrations of forsterite. The universal model keeps them too soft, near 925–965 cm⁻¹; after fine-tuning they climb to about 1000 cm⁻¹, close to the DFT+U reference at 1015.</p></div>
+  <div class="glass">
+    <canvas class="ph" role="img" aria-label="Phonon dispersion of forsterite between 760 and 1030 inverse centimetres along the high-symmetry path, revealed from left to right: DFT+U in white, MACE-MP-0 in blue and the fine-tuned model in gold."></canvas>
+    <div class="tog" role="group" aria-label="Datasets">
+      <button type="button" data-k="dft" aria-pressed="true">DFT+U</button>
+      <button type="button" data-k="mp0" aria-pressed="true">MACE-MP-0</button>
+      <button type="button" data-k="v3" aria-pressed="true">Fine-tuned</button>
+    </div>
+    <p class="fine">High-frequency band digitized from Figure 5 of the manuscript.</p>
+  </div>
+</div></section>
+
+<section class="band lux"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Digitized result · interfacial water</span><h2>Water layers on forsterite</h2></div><p>On the bare Fo(010) surface water stacks in sharp layers. The fine-tuned potential, with flexible, polarizable water, keeps the layering of the classical model while shifting the second layer closer to the surface.</p></div>
+  <div class="glass">
+    <canvas class="rho" role="img" aria-label="Water oxygen density against distance from the forsterite surface for ClayFF and the fine-tuned models, with a moving cursor synchronized to a side view of water molecules in layers above the mineral."></canvas>
+    <p class="fine">Density profiles digitized from Figure 9a of the manuscript (Fo(010), bare, 300 K). Molecules in the side view are schematic.</p>
+  </div>
+</div></section>
+
+<section class="band lux"><div class="wrap">
+  <div class="soon">
+    <div>
+      <span class="kicker">Coming with publication</span>
+      <h2 style="color:#fff">More results are on the way</h2>
+      <p>This page shows a selection. The full study, including the reference cross-checks, bulk equations of state, vibrational thermodynamics across the solid solution, electronic structure and the chemistry of hydroxylated surfaces, will be posted when the paper is published.</p>
+      <p class="cite">Moradi, R., Jha, B., Sahimi, M. A fine-tuned universal machine-learned potential for Fe-bearing olivine–water interfaces: transfer across composition and validation by active learning. Manuscript in preparation.</p>
+    </div>
+    <ul>
+      <li><i>✦</i>Transfer to a composition left out of training</li>
+      <li><i>✦</i>Separating model error from DFT+U implementation error</li>
+      <li><i>✦</i>Catastrophic forgetting, detected and repaired</li>
+      <li><i>✦</i>A validated starting point for reactive olivine–water potentials</li>
+    </ul>
+  </div>
+  <p class="note" style="color:#a9b6cf">Related: <a class="more" href="olivine-water.html">classical MD of water at olivine surfaces</a> · <a class="more" href="reactive-transport-pinn.html">reactive transport PINN models</a> · <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(function () {
+  "use strict";
+  var D = {{MACEDATA}};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  var GOLD = "#ffcf6e", VIO = "#c4b5fd", BLUE = "#60a5fa", WHITE = "#f4f7ff", GREEN = "#34d399", RED = "#fb7185";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r()); }
+  function text(ctx, s, x, y, size, col, align, weight, font) { ctx.font = (weight || 500) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+  function glow(ctx, x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function bg(ctx, W, H) { var g = ctx.createRadialGradient(W * .7, -40, 20, W * .5, H * .4, W); g.addColorStop(0, "#151a3a"); g.addColorStop(1, "#050a18"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  // canvas with DPR scaling and a visibility-gated animation loop
+  function Anim(cv, W, H, draw, opts) {
+    opts = opts || {}; var self = this; cv.style.aspectRatio = W + " / " + H;
+    this.ctx = cv.getContext("2d"); this.t = reduce ? (opts.still || 8) : 0; this.visible = false; this.raf = 0; this.W = W; this.H = H;
+    function size() { var w = cv.clientWidth || W, d = Math.min(devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, (opts.minW || 520) / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); self.render(); }
+    this.render = function () { self.ctx.setTransform(self.S, 0, 0, self.S, 0, 0); self.ctx.lineWidth = 1; self.ctx.globalAlpha = 1; draw(self.ctx, self); };
+    this.kick = function () {
+      if (self.raf || reduce || !self.visible || document.hidden) { if (reduce) self.render(); return; }
+      var last = null; self.raf = requestAnimationFrame(function f(ts) {
+        if (!self.visible || document.hidden) { self.raf = 0; return; }
+        if (last !== null) self.t += Math.min(.05, (ts - last) / 1000); last = ts; self.render(); self.raf = requestAnimationFrame(f);
+      });
+    };
+    addEventListener("resize", size); document.addEventListener("visibilitychange", this.kick);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .05 }).observe(cv);
+    size();
+  }
+  var EL = { Mg: ["#34d399", 7], Fe: ["#fb923c", 8], Si: ["#60a5fa", 6.5], O: ["#fb7185", 5.5], H: ["#f4f7ff", 3.2] };
+  function atom(ctx, x, y, el, a) {
+    var c = EL[el][0], r = EL[el][1], g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, "#ffffff"); g.addColorStop(.3, c); g.addColorStop(1, "rgba(0,0,0,.55)");
+    ctx.globalAlpha = a == null ? 1 : a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+  }
+
+  // ===== 1. message passing =====
+  (function () {
+    var cv = document.querySelector("canvas.mp"); if (!cv) return;
+    var W = 960, H = 420, r = rng(4), atoms = [];
+    for (var row = 0; row < 4; row++) for (var col = 0; col < 16; col++) {
+      var x = 50 + col * 58 + (row % 2) * 29, y = 410 - row * 46;
+      atoms.push({ x: x, y: y, el: (col + row) % 4 === 0 ? "Si" : (col + row) % 4 === 2 ? (r() < .35 ? "Fe" : "Mg") : "O", ph: r() * 6 });
+    }
+    for (var i = 0; i < 34; i++) { var wx = 30 + r() * 900, wy = 40 + r() * 170; atoms.push({ x: wx, y: wy, el: "O", w: 1, a: r() * 6.28, ph: r() * 6 }); }
+    var CUT = 125;
+    new Anim(cv, W, H, function (ctx, A) {
+      var t = A.t, u = A.u; bg(ctx, W, H);
+      var g = ctx.createLinearGradient(0, 230, 0, H); g.addColorStop(0, "rgba(96,165,250,.0)"); g.addColorStop(1, "rgba(96,165,250,.08)"); ctx.fillStyle = g; ctx.fillRect(0, 230, W, H - 230);
+      var pos = atoms.map(function (a) { return { x: a.x + (a.w ? 5 * Math.sin(t * .8 + a.ph) : 1.2 * Math.sin(t * 3 + a.ph)), y: a.y + (a.w ? 4 * Math.cos(t * .7 + a.ph) : 1.2 * Math.cos(t * 3.3 + a.ph)) }; });
+      var cyc = 4.2, k = Math.floor(t / cyc), ph = (t % cyc) / cyc;
+      var picks = [20, 69, 37, 75, 52, 88], ci = picks[k % picks.length] % atoms.length, c = pos[ci];
+      var nb = []; pos.forEach(function (p, j) { var d = Math.hypot(p.x - c.x, p.y - c.y); if (j !== ci && d < CUT) nb.push([j, d]); });
+      // cutoff sphere
+      var sr = CUT * ease(ph / .15); glow(ctx, c.x, c.y, sr, "rgba(196,181,253,.35)", .5);
+      ctx.setLineDash([4, 6]); ctx.strokeStyle = "rgba(196,181,253,.6)"; ctx.beginPath(); ctx.arc(c.x, c.y, sr, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      // edges and two waves of messages
+      nb.forEach(function (n) { var p = pos[n[0]]; ctx.strokeStyle = "rgba(196,181,253," + (.15 + .25 * (1 - n[1] / CUT)) + ")"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(c.x, c.y); ctx.stroke(); });
+      [[.18, .48, GOLD], [.48, .78, VIO]].forEach(function (w) { var f = (ph - w[0]) / (w[1] - w[0]); if (f < 0 || f > 1) return; nb.forEach(function (n) { var p = pos[n[0]], ff = clamp(f * 1.2 - n[1] / CUT * .2, 0, 1); glow(ctx, lerp(p.x, c.x, ff), lerp(p.y, c.y, ff), 9, w[2], .9); }); });
+      // atoms (water drawn as O with two H)
+      atoms.forEach(function (a, j) { var p = pos[j]; if (a.w) { var aa = a.a + .3 * Math.sin(t + a.ph); atom(ctx, p.x + 9 * Math.cos(aa - .9), p.y + 9 * Math.sin(aa - .9), "H"); atom(ctx, p.x + 9 * Math.cos(aa + .9), p.y + 9 * Math.sin(aa + .9), "H"); } atom(ctx, p.x, p.y, a.el); });
+      // force arrow
+      var fg = ease((ph - .78) / .15), ang = -1.1 + .8 * Math.sin(k * 1.7), L = 60 * fg;
+      if (fg > 0) { glow(ctx, c.x, c.y, 26, GOLD, .7 * fg); ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(c.x, c.y); var ex = c.x + L * Math.cos(ang), ey = c.y + L * Math.sin(ang); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(ex + 10 * Math.cos(ang), ey + 10 * Math.sin(ang)); ctx.lineTo(ex + 7 * Math.cos(ang + 2.2), ey + 7 * Math.sin(ang + 2.2)); ctx.lineTo(ex + 7 * Math.cos(ang - 2.2), ey + 7 * Math.sin(ang - 2.2)); ctx.fill(); }
+      ctx.save(); ctx.scale(u, u);
+      var lab = ph < .18 ? "1 · find neighbours within the cutoff" : ph < .48 ? "2 · first message-passing layer" : ph < .78 ? "3 · second layer: information from further away" : "4 · energy and force on the atom";
+      ctx.fillStyle = "rgba(5,10,24,.7)"; ctx.fillRect(16 / u, 14 / u, 360, 30); text(ctx, lab, 28 / u, 29 / u, 14, "#fff", "left", 600);
+      text(ctx, "water", (W - 20) / u, 30 / u, 12.5, "#a9b6cf", "right", 600); text(ctx, "olivine (010)", (W - 20) / u, 255 / u, 12.5, "#a9b6cf", "right", 600);
+      var lx = 20; ["Mg", "Fe", "Si", "O", "H"].forEach(function (e) { atom(ctx, lx / u + 6, 62 / u, e); text(ctx, e, lx / u + 16, 62 / u, 12, "#dfe7f5", "left", 600); lx += 56 * u; });
+      ctx.restore();
+    }, { minW: 600 });
+  })();
+
+  // ===== 2. synchronized story =====
+  (function () {
+    var root = document.querySelector("#story"); if (!root) return;
+    var btns = root.querySelectorAll(".stages button[data-s]"), autoB = root.querySelector(".stages .auto"), cap = root.querySelector(".cap");
+    var ST = [
+      { n: "Zero-shot", rmse: 180, slope: 1, sat: 0, col: BLUE, node: 0, cap: "The universal MACE-MP-0 model, used as it is, misses DFT+U forces by 180–200 meV/Å on these interfaces; part of that gap comes from how the DFT+U reference itself is implemented." },
+      { n: "Fine-tuned", rmse: 75, slope: 1, sat: 0, col: GREEN, node: 2, cap: "Fine-tuning on 129 configurations brings the error to about 75 meV/Å, with the same accuracy for a composition left out of training entirely." },
+      { n: "Its own MD", rmse: 371, slope: .55, sat: 1, col: RED, node: 3, cap: "But training data with rigid water left flexible water poorly described: on frames from the model's own molecular dynamics the error jumps to 371 meV/Å." },
+      { n: "Active learning", rmse: 77, slope: 1, sat: 0, col: GOLD, node: 4, cap: "One round of active learning, 105 DFT+U calculations on its own MD frames, brings the error on new MD frames back to 77–89 meV/Å without losing accuracy elsewhere." }
+    ];
+    var BARS = { groups: ["held-out composition", "independent trajectories", "MD frames of v1", "MD frames of v3"], models: [["MACE-MP-0", BLUE], ["v1", GREEN], ["v2", "#a3e635"], ["v3", GOLD]],
+      v: [[180, 75, 75, 72], [184, 86, 83, 79], [154, 371, 395, 77], [162, 274, null, 89]] };
+    var s = 0, prev = 0, tChange = 0, auto = !reduce, pts = [], r = rng(11), loop = null;
+    for (var i = 0; i < 900; i++) { var x = gauss(r) * 1.6; pts.push({ x: x, n: gauss(r), m: gauss(r) }); }
+    function pick(k, user) { prev = s; s = k; tChange = now(); btns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === k); }); cap.textContent = ST[k].cap; if (user) { auto = false; autoB.setAttribute("aria-pressed", "false"); } }
+    btns.forEach(function (b, j) { b.addEventListener("click", function () { pick(j, true); }); });
+    autoB.addEventListener("click", function () { auto = !auto; autoB.setAttribute("aria-pressed", auto); parity.kick(); loop.kick(); });
+    function now() { return parity ? parity.t : 0; }
+    function mix() { return ease((now() - tChange) / 1.2); }
+    var parity = null;
+    parity = new Anim(root.querySelector("canvas.parity"), 460, 460, function (ctx, A) {
+      var W = 460, H = 460, u = A.u, m = mix(), a = ST[prev], b = ST[s], x0 = 60, x1 = 440, y0 = 24, y1 = 404, R = 5;
+      if (auto && A.t - tChange > 6.5) pick((s + 1) % 4);
+      bg(ctx, W, H);
+      function X(v) { return x0 + (v + R) / (2 * R) * (x1 - x0); } function Y(v) { return y1 - (v + R) / (2 * R) * (y1 - y0); }
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; for (var g = -4; g <= 4; g += 2) { ctx.beginPath(); ctx.moveTo(X(g), y0); ctx.lineTo(X(g), y1); ctx.moveTo(x0, Y(g)); ctx.lineTo(x1, Y(g)); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(X(-R), Y(-R)); ctx.lineTo(X(R), Y(R)); ctx.stroke(); ctx.setLineDash([]);
+      function model(p, st) { var y = p.x * st.slope + p.n * st.rmse / 1000 * (st.sat ? .8 : 1.15); if (st.sat) y = 2.3 * Math.tanh(y / 2.3) + p.m * .25; return y; }
+      var ca = a.col, cb = b.col;
+      ctx.globalCompositeOperation = "lighter";
+      pts.forEach(function (p, i) { var y = lerp(model(p, a), model(p, b), m), wob = .02 * Math.sin(A.t * 2 + i); ctx.fillStyle = m < .5 ? ca : cb; ctx.globalAlpha = .22; ctx.beginPath(); ctx.arc(X(p.x + wob), Y(y), 2.4, 0, 6.283); ctx.fill(); });
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      var rm = Math.round(lerp(a.rmse, b.rmse, m));
+      ctx.save(); ctx.scale(u, u);
+      [-4, -2, 0, 2, 4].forEach(function (v) { text(ctx, String(v), X(v) / u, (y1 + 14) / u, 11, "#8fa2c4", "center"); text(ctx, String(v), (x0 - 8) / u, Y(v) / u, 11, "#8fa2c4", "right"); });
+      text(ctx, "DFT+U force (eV/Å)", ((x0 + x1) / 2) / u, (H - 16) / u, 12, "#a9b6cf", "center", 600);
+      ctx.translate(16 / u, ((y0 + y1) / 2) / u); ctx.rotate(-Math.PI / 2); text(ctx, "model force (eV/Å)", 0, 0, 12, "#a9b6cf", "center", 600); ctx.rotate(Math.PI / 2); ctx.translate(-16 / u, -((y0 + y1) / 2) / u);
+      var bx = (x1 - 8) / u - 160, by = (y1 - 8) / u - 48; ctx.fillStyle = "rgba(5,10,24,.8)"; ctx.fillRect(bx, by, 160, 46); ctx.strokeStyle = cb; ctx.strokeRect(bx + .5, by + .5, 160, 46);
+      text(ctx, rm + " meV/Å", bx + 80, by + 16, 18, "#fff", "center", 700, MONO); text(ctx, "force RMSE · " + b.n, bx + 80, by + 36, 11, "#a9b6cf", "center", 600);
+      ctx.restore();
+      if (loop) loop.render();
+    }, { minW: 420, still: 1 });
+    loop = new Anim(root.querySelector("canvas.loop"), 460, 560, function (ctx, A) {
+      var W = 460, H = 560, u = A.u, t = now(), cur = ST[s].node;
+      bg(ctx, W, H);
+      var N = [["Foundation", "MACE-MP-0", 70, 70], ["DFT+U data", "CP2K, PBE+U", 230, 40], ["Fine-tune", "129 configs", 390, 70], ["Molecular", "dynamics", 360, 190], ["Active", "learning +105", 100, 190]];
+      var E = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]];
+      E.forEach(function (e, k) {
+        var a = N[e[0]], b = N[e[1]], on = (cur === 4 && k >= 3) || (cur >= 2 && k <= 1) || (cur >= 3 && k === 2) || (cur === 0 && k === 0);
+        ctx.strokeStyle = on ? "rgba(255,207,110,.7)" : "rgba(255,255,255,.12)"; ctx.lineWidth = on ? 2 : 1.2;
+        ctx.beginPath(); ctx.moveTo(a[2], a[3]); ctx.quadraticCurveTo((a[2] + b[2]) / 2, (a[3] + b[3]) / 2 + (k === 4 ? 30 : -14), b[2], b[3]); ctx.stroke();
+        if (on) for (var q = 0; q < 3; q++) { var f = (t * .45 + q / 3) % 1, mx = (a[2] + b[2]) / 2, my = (a[3] + b[3]) / 2 + (k === 4 ? 30 : -14), px = (1 - f) * (1 - f) * a[2] + 2 * (1 - f) * f * mx + f * f * b[2], py = (1 - f) * (1 - f) * a[3] + 2 * (1 - f) * f * my + f * f * b[3]; glow(ctx, px, py, 7, GOLD, .9); }
+      });
+      N.forEach(function (n, k) {
+        var hot = k === cur || (cur === 1 && k === 2) || (cur === 0 && k === 0);
+        if (hot) glow(ctx, n[2], n[3], 46, k === 3 && s === 2 ? "rgba(251,113,133,1)" : "rgba(255,207,110,1)", .35 + .15 * Math.sin(t * 3));
+        ctx.fillStyle = hot ? "rgba(30,24,60,.95)" : "rgba(15,20,40,.9)"; ctx.strokeStyle = hot ? GOLD : "rgba(255,255,255,.18)"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(n[2] - 54, n[3] - 22, 108, 44, 12); else ctx.rect(n[2] - 54, n[3] - 22, 108, 44); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.scale(u, u); text(ctx, n[0], n[2] / u, (n[3] - 7) / u, 12.5, "#fff", "center", 700); text(ctx, n[1], n[2] / u, (n[3] + 9) / u, 10.5, "#a9b6cf", "center", 500); ctx.restore();
+      });
+      // bars from Figure 3
+      var bx0 = 40, bw = 400, by0 = 262, gh = 66, vmax = 420, vis = [[0], [0, 1], [0, 1, 2], [0, 1, 2, 3]][s];
+      ctx.save(); ctx.scale(u, u); text(ctx, "force RMSE vs DFT+U (meV/Å)", bx0 / u, (by0 - 10) / u, 11.5, "#a9b6cf", "left", 600); ctx.restore();
+      BARS.groups.forEach(function (gname, gi) {
+        var gy = by0 + gi * gh;
+        ctx.save(); ctx.scale(u, u); text(ctx, gname, bx0 / u, (gy + 8) / u, 10.5, gi >= 2 ? "#fda4af" : "#dfe7f5", "left", 600); ctx.restore();
+        BARS.models.forEach(function (md, mi) {
+          var v = BARS.v[gi][mi]; if (v == null) return;
+          var show = vis.indexOf(mi) >= 0, g = show ? ease((now() - tChange - mi * .12) / .9) : 0, w = (bw - 150) * Math.min(v, vmax) / vmax * g;
+          var y = gy + 16 + mi * 11; ctx.fillStyle = md[1]; ctx.globalAlpha = .9; ctx.fillRect(bx0 + 150, y, w, 7); ctx.globalAlpha = 1;
+          if (show && w > 0 && g > .9) { ctx.save(); ctx.scale(u, u); text(ctx, String(v), (bx0 + 154 + w) / u, (y + 3.5) / u, 10, "#cbd5e1", "left", 600, MONO); ctx.restore(); }
+        });
+      });
+      ctx.save(); ctx.scale(u, u); var lx = bx0; BARS.models.forEach(function (md) { ctx.fillStyle = md[1]; ctx.fillRect(lx / u, (H - 12) / u - 3, 12, 6); text(ctx, md[0], lx / u + 16, (H - 12) / u, 10.5, "#dfe7f5", "left", 600); lx += 96 * u; }); ctx.restore();
+    }, { minW: 420, still: 1 });
+    cap.textContent = ST[0].cap;
+    if (reduce) { s = 3; pick(3); parity.t = 99; tChange = 0; parity.render(); }
+  })();
+
+  // ===== 3. phonon band =====
+  (function () {
+    var cv = document.querySelector("canvas.ph"); if (!cv) return;
+    var W = 960, H = 440, on = { dft: true, mp0: true, v3: true }, PER = 7;
+    var SER = [["mp0", BLUE, "MACE-MP-0 small"], ["v3", GOLD, "fine-tuned v3"], ["dft", WHITE, "DFT+U"]];
+    var A = new Anim(cv, W, H, function (ctx, A) {
+      var u = A.u, x0 = 70, x1 = 930, y0 = 30, y1 = 390, f0 = 760, f1 = 1035, sweep = clamp((A.t % (PER + 3)) / PER, 0, 1);
+      function X(q) { return x0 + q * (x1 - x0); } function Y(f) { return y1 - (f - f0) / (f1 - f0) * (y1 - y0); }
+      bg(ctx, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; [800, 850, 900, 950, 1000].forEach(function (f) { ctx.beginPath(); ctx.moveTo(x0, Y(f)); ctx.lineTo(x1, Y(f)); ctx.stroke(); });
+      D.ph_ticks.forEach(function (tk) { ctx.strokeStyle = "rgba(255,255,255,.1)"; ctx.beginPath(); ctx.moveTo(X(tk[0]), y0); ctx.lineTo(X(tk[0]), y1); ctx.stroke(); });
+      var band = ctx.createLinearGradient(0, Y(1020), 0, Y(990)); band.addColorStop(0, "rgba(255,207,110,.10)"); band.addColorStop(1, "rgba(255,207,110,0)"); ctx.fillStyle = band; ctx.fillRect(x0, Y(1020), x1 - x0, Y(990) - Y(1020));
+      ctx.globalCompositeOperation = "lighter";
+      SER.forEach(function (sr) {
+        if (!on[sr[0]]) return; var pts = D["ph_" + sr[0]], col = sr[1];
+        ctx.fillStyle = col;
+        for (var i = 0; i < pts.length; i++) { var p = pts[i]; if (p[0] > sweep) continue; var near = Math.max(0, 1 - (sweep - p[0]) / .04); ctx.globalAlpha = .55 + .45 * near; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), sr[0] === "dft" ? 1.7 + 2 * near : 1.5 + 2 * near, 0, 6.283); ctx.fill(); }
+      });
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      if (sweep < 1) { var g = ctx.createLinearGradient(X(sweep) - 40, 0, X(sweep), 0); g.addColorStop(0, "rgba(196,181,253,0)"); g.addColorStop(1, "rgba(196,181,253,.25)"); ctx.fillStyle = g; ctx.fillRect(X(sweep) - 40, y0, 40, y1 - y0); }
+      ctx.save(); ctx.scale(u, u);
+      D.ph_ticks.forEach(function (tk) { text(ctx, tk[1], X(tk[0]) / u, (y1 + 16) / u, 13, "#dfe7f5", "center", 700); });
+      [800, 900, 1000].forEach(function (f) { text(ctx, String(f), (x0 - 8) / u, Y(f) / u, 11.5, "#8fa2c4", "right"); });
+      ctx.translate(18 / u, ((y0 + y1) / 2) / u); ctx.rotate(-Math.PI / 2); text(ctx, "frequency (cm⁻¹)", 0, 0, 12, "#a9b6cf", "center", 600); ctx.rotate(Math.PI / 2); ctx.translate(-18 / u, -((y0 + y1) / 2) / u);
+      var lx = x0; SER.slice().reverse().forEach(function (sr) { ctx.fillStyle = sr[1]; ctx.globalAlpha = on[sr[0]] ? 1 : .3; ctx.beginPath(); ctx.arc(lx / u + 5, (H - 14) / u, 5, 0, 6.283); ctx.fill(); text(ctx, sr[2], lx / u + 14, (H - 14) / u, 12, "#dfe7f5", "left", 600); ctx.globalAlpha = 1; lx += 170 * u; });
+      if (sweep > .62 && on.mp0) text(ctx, "MACE-MP-0 stays soft, ≈ 925–965", X(.71) / u, Y(915) / u, 12, BLUE, "center", 700);
+      if (sweep > .62) text(ctx, "DFT+U ≈ 1015 · fine-tuned ≈ 1000", X(.71) / u, Y(1027) / u, 12, GOLD, "center", 700);
+      ctx.restore();
+    }, { minW: 640, still: 9 });
+    cv.parentNode.querySelectorAll(".tog button").forEach(function (b) { b.addEventListener("click", function () { on[b.dataset.k] = !on[b.dataset.k]; b.setAttribute("aria-pressed", on[b.dataset.k]); A.render(); }); });
+  })();
+
+  // ===== 4. water density, synchronized with a side view =====
+  (function () {
+    var cv = document.querySelector("canvas.rho"); if (!cv) return;
+    var W = 960, H = 420, Z = D.rho_z, r = rng(8), mols = [];
+    var SER = [["clayff", "#cbd5e1", "ClayFF (classical)"], ["v1", GREEN, "fine-tuned v1"], ["v3", GOLD, "fine-tuned v3"]];
+    // molecules placed by sampling the fine-tuned v3 density
+    var cum = [], tot = 0; D.rho_v3.forEach(function (v) { tot += Math.max(0, v); cum.push(tot); });
+    for (var i = 0; i < 70; i++) { var q = r() * tot, k = 0; while (cum[k] < q) k++; mols.push({ z: Z[k] + (r() - .5) * .05, x: r(), a: r() * 6.28, ph: r() * 6 }); }
+    new Anim(cv, W, H, function (ctx, A) {
+      var u = A.u, t = A.t;
+      bg(ctx, W, H);
+      // left: side view; right: profile
+      var sx0 = 20, sx1 = 330, zy = function (z) { return 380 - z / 10 * 330; };
+      var g = ctx.createLinearGradient(0, 380, 0, 420); g.addColorStop(0, "#1e2a4d"); g.addColorStop(1, "#0b1226"); ctx.fillStyle = g; ctx.fillRect(sx0, 380, sx1 - sx0, 40);
+      for (var c = 0; c < 9; c++) { atom(ctx, sx0 + 18 + c * 36, 392, c % 2 ? "Mg" : "Si"); atom(ctx, sx0 + 36 + c * 36, 382, "O"); }
+      var zc = 10 * (.5 - .5 * Math.cos(t * .35));
+      ctx.fillStyle = "rgba(255,207,110,.08)"; ctx.fillRect(sx0, zy(zc + .25), sx1 - sx0, zy(zc - .25) - zy(zc + .25));
+      mols.forEach(function (m) {
+        var x = sx0 + 14 + m.x * (sx1 - sx0 - 28) + 4 * Math.sin(t * .9 + m.ph), y = zy(m.z) + 2 * Math.cos(t * 1.3 + m.ph), aa = m.a + .4 * Math.sin(t + m.ph), hl = Math.abs(m.z - zc) < .25;
+        atom(ctx, x + 8 * Math.cos(aa - .9), y + 8 * Math.sin(aa - .9), "H", hl ? 1 : .55); atom(ctx, x + 8 * Math.cos(aa + .9), y + 8 * Math.sin(aa + .9), "H", hl ? 1 : .55); atom(ctx, x, y, "O", hl ? 1 : .55);
+        if (hl) glow(ctx, x, y, 14, GOLD, .5);
+      });
+      // profile plot (density horizontal, distance vertical, sharing the z axis)
+      var px0 = 400, px1 = 930, dmax = 4;
+      function PX(v) { return px0 + v / dmax * (px1 - px0); }
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; [0, 2, 4, 6, 8, 10].forEach(function (z) { ctx.beginPath(); ctx.moveTo(sx0, zy(z)); ctx.lineTo(px1, zy(z)); ctx.stroke(); });
+      [1, 2, 3, 4].forEach(function (v) { ctx.beginPath(); ctx.moveTo(PX(v), zy(10)); ctx.lineTo(PX(v), zy(0)); ctx.stroke(); });
+      var reveal = clamp(t / 3, 0, 1);
+      SER.forEach(function (sr, n) {
+        var arr = D["rho_" + sr[0]], lim = Math.floor(arr.length * reveal);
+        ctx.strokeStyle = sr[1]; ctx.lineWidth = n === 0 ? 2.6 : 2; if (n) ctx.setLineDash([7, 4]);
+        if (n === 0) { ctx.fillStyle = "rgba(203,213,225,.07)"; ctx.beginPath(); ctx.moveTo(PX(0), zy(0)); for (var i = 0; i < lim; i++) ctx.lineTo(PX(Math.max(0, arr[i])), zy(Z[i])); ctx.lineTo(PX(0), zy(Z[Math.max(0, lim - 1)])); ctx.fill(); }
+        ctx.beginPath(); for (var j = 0; j < lim; j++) ctx[j ? "lineTo" : "moveTo"](PX(Math.max(0, arr[j])), zy(Z[j])); ctx.stroke(); ctx.setLineDash([]);
+      });
+      // synchronized cursor
+      ctx.strokeStyle = "rgba(255,207,110,.8)"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(sx0, zy(zc)); ctx.lineTo(px1, zy(zc)); ctx.stroke(); ctx.setLineDash([]);
+      var idx = clamp(Math.round(zc / .05), 0, Z.length - 1);
+      SER.forEach(function (sr) { var v = Math.max(0, D["rho_" + sr[0]][idx]); glow(ctx, PX(v), zy(zc), 10, sr[1], .9); });
+      ctx.save(); ctx.scale(u, u);
+      [0, 2, 4, 6, 8, 10].forEach(function (z) { text(ctx, z + " Å", (px0 - 10) / u, zy(z) / u, 11, "#8fa2c4", "right"); });
+      [0, 1, 2, 3, 4].forEach(function (v) { text(ctx, String(v), PX(v) / u, (zy(0) + 16) / u, 11, "#8fa2c4", "center"); });
+      text(ctx, "water O density (g cm⁻³)", ((px0 + px1) / 2) / u, (H - 10) / u, 12, "#a9b6cf", "center", 600);
+      text(ctx, "Fo(010), bare · 300 K", sx0 / u, 22 / u, 13, "#fff", "left", 700);
+      var bx = (px1 - 230) / u, by = 18 / u; ctx.fillStyle = "rgba(5,10,24,.8)"; ctx.fillRect(bx, by, 230, 88);
+      text(ctx, "z = " + zc.toFixed(2) + " Å", bx + 12, by + 14, 13, GOLD, "left", 700, MONO);
+      SER.forEach(function (sr, n) { text(ctx, sr[2], bx + 12, by + 36 + n * 17, 11.5, sr[1], "left", 600); text(ctx, Math.max(0, D["rho_" + sr[0]][idx]).toFixed(2), bx + 218, by + 36 + n * 17, 11.5, "#fff", "right", 600, MONO); });
+      ctx.restore();
+    }, { minW: 640, still: 6 });
+  })();
+})();
+</script>

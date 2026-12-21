@@ -38,10 +38,11 @@ DESC = {
  "rtpinn": "Reactive transport PINN models from ψ*lab Program 3: physics-informed neural networks trained on CrunchFlow simulations of olivine serpentinization to lizardite, magnetite and brucite, running in the browser, with an animated illustration of the reaction front and the network.",
  "drug": "Molecular-dynamics study from ψ*lab Program 5 of doxorubicin and curcumin co-loaded on graphene oxide at pH 7.4 and 5.0, testing pH-triggered selective drug release, with animated illustrations of the molecules and of the carrier's path into a tumour cell.",
  "lithium": "ψ*lab Program 7, critical minerals: a 2-D CrunchFlow reactive transport study of in-situ sulfuric acid leaching of spodumene for lithium, with animated maps, synchronized well data and four kinetic cases.",
+ "mlip": "ψ*lab Program 8, machine learning in materials science: a MACE-MP-0 foundation potential fine-tuned on DFT+U data for Fe-bearing olivine–water interfaces and refined by active learning, with animated message passing, digitized force errors, phonons and interfacial water.",
  "olivine": "Molecular-dynamics movies of water at forsterite and fayalite olivine (010) surfaces, bare and hydroxylated, from ψ*lab Program 3 on reservoirs and subsurface energy.",
  "geo": "Subsurface projects of ψ*lab Program 3 with animated illustrations: CO₂ storage in saline aquifers, underground hydrogen storage, geothermal heat from fractured rock and contaminant plumes in aquifers, modelled with reservoir simulation, fracture networks, percolation theory and ML surrogates.",
 }
-pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html", "geo": "subsurface.html", "rtpinn": "reactive-transport-pinn.html", "drug": "drug-delivery.html", "lithium": "lithium-leaching.html"}
+pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html", "geo": "subsurface.html", "rtpinn": "reactive-transport-pinn.html", "drug": "drug-delivery.html", "lithium": "lithium-leaching.html", "mlip": "ml-potentials.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
 import shutil
@@ -71,6 +72,7 @@ def movie(mid, title, text, tags):
         frame = f'<div class="pending">{SLAB}<span>Movie in preparation</span></div>'
     t = "".join(f"<span>{x}</span>" for x in tags)
     return f'    <figure class="mov"><div class="frame">{frame}</div><figcaption><b>{title}</b><span>{text}</span><div class="tags">{t}</div></figcaption></figure>'
+art["MACEDATA"] = (root / "assets" / "data" / "mace_olivine.json").read_text().strip()
 art["LIDATA"] = (root / "assets" / "data" / "li_leach.json").read_text().strip()
 art["MOVIES"] = "\n".join(movie(*m) for m in MOVIES)
 for key, out in pages.items():
@@ -96,7 +98,7 @@ for key, out in pages.items():
            f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
            f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
     # internal links use clean URLs too, so no link points at an address that redirects
-    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface|reactive-transport-pinn|drug-delivery|lithium-leaching)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
+    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface|reactive-transport-pinn|drug-delivery|lithium-leaching|ml-potentials)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
 (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
