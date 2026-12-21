@@ -1,0 +1,319 @@
+<!--TITLE Enhanced rock weathering: following the charge | SaiStar Program 4 -->
+<!--SEARCH Project page of ψ*lab Program 4, groundwater and environment: an exploratory, time-resolved reanalysis of leachate cation charge and alkalinity in a public 64-day enhanced rock weathering soil column dataset (te Pas et al.) with olivine, basalt, wollastonite, anorthite and albite, and a one-dimensional CrunchFlow reactive transport calibration. Cation charge exceeded alkalinity in all 11 columns; an early flush also present in the control, a wollastonite pulse of 12–17 meq/L, and later differences carried by Mg with olivine, Na with basalt and K with wollastonite. Includes an animated soil column synchronized with digitized cation-charge and alkalinity curves, the charge gap by period and the cation fingerprint of each rock, relevant to carbon dioxide removal verification (MRV). -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:12px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.earth{background:radial-gradient(1100px 520px at 85% -10%,rgba(52,211,153,.14),transparent 60%),radial-gradient(900px 520px at 0% 110%,rgba(251,191,36,.12),transparent 60%),#04100d;color:#e5f1ec}
+.earth .intro h2{color:#fff}.earth .intro p{color:#a8c2b8}.earth .kicker{color:#fbbf24}
+.glass{border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);padding:20px}
+.glass canvas{display:block;width:100%;border-radius:16px;background:#06140f}
+.glass .cap{margin:0 0 14px;color:#c6dcd3;font-size:16px;min-height:2.8em}
+.glass .fine{margin:12px 0 0;font-size:13.5px;color:#8fb0a3}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(255,255,255,.02))}
+.kpis b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,#fde68a,#fbbf24 45%,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:8px;font-size:14.5px;color:#a8c2b8}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl button{background:rgba(255,255,255,.05);color:#e5f1ec;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#1a1300;border-color:transparent;font-weight:600}
+.ctl button:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+.ctl .sp{flex:1}
+.ctl .day{font:600 15px 'Geist Mono',monospace;color:#fde68a;min-width:80px;text-align:right}
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#a8c2b8}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.look .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.look .card h3{color:#fff}.look .card p{color:#a8c2b8}.look .card .ico{color:#fbbf24}
+.cite{border-left:3px solid #fbbf24;padding:6px 0 6px 16px;color:#a8c2b8;font-size:15px;margin-top:22px}
+.earth .note{color:#a8c2b8}.earth .note a.more{color:#fbbf24}
+@media(max-width:980px){.sysfacts{margin-top:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:minmax(0,1fr)}.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.glass{padding:14px}.kpis b{font-size:24px}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 4 · Groundwater and environment</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 4 project</span>
+    <h1>Enhanced rock weathering: following the charge</h1>
+    <p class="sub">Spreading crushed silicate rock on soil could remove CO₂, but proving it means tracking what leaves the soil in water. Verification usually assumes that the calcium, magnesium and other cations released by weathering leave together with bicarbonate. We tested that assumption, sample by sample, in a public soil-column experiment with five rocks.</p>
+    <div class="ctas"><a class="btn grad" href="#column">Watch a column drain</a><a class="btn line" href="#gap">See the charge gap</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Data</dt><dd>Public 64-day soil columns (te Pas et al.): olivine, basalt, wollastonite, anorthite, albite and a control</dd></div>
+    <div><dt>Measures</dt><dd>Ca, Mg, K and Na charge against titrated alkalinity, paired on nine sampling days</dd></div>
+    <div><dt>Model</dt><dd>One-dimensional CrunchFlow with cation exchange</dd></div>
+    <div><dt>Design</dt><dd>Pre-registered calibration; exploratory charge budget</dd></div>
+  </dl>
+</div></section>
+
+<section class="band earth"><div class="wrap">
+  <div class="kpis">
+    <div><b>11 of 11</b><span>Columns where cation charge exceeded alkalinity at day 64</span></div>
+    <div><b>12–17 meq/L</b><span>Early wollastonite pulse at pH 4.4–4.6</span></div>
+    <div><b>≈ 0.3 meq</b><span>Olivine and basalt excess over the control after day 8</span></div>
+    <div><b>0 of 1782</b><span>Model runs that matched the olivine columns</span></div>
+  </div>
+</div></section>
+
+<section class="band earth" id="column"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · digitized data</span><h2>What drains from a column, day by day</h2></div><p>Water is added every few days and percolates through a rock layer and the soil beneath it. Every cation that leaves must carry a matching negative charge. Alkalinity, mostly bicarbonate, is the part we can count; whatever is left over is charge nobody measured.</p></div>
+  <div class="glass">
+    <div class="ctl">
+      <button type="button" data-r="control" aria-pressed="false">Control</button>
+      <button type="button" data-r="olivine" aria-pressed="true">Olivine</button>
+      <button type="button" data-r="basalt" aria-pressed="false">Basalt</button>
+      <button type="button" data-r="wollastonite" aria-pressed="false">Wollastonite</button>
+      <span class="sp"></span>
+      <button type="button" class="play" aria-pressed="false">Pause</button>
+      <span class="day">Day 1</span>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <div class="duo">
+      <canvas class="col" role="img" aria-label="A soil column with a rock layer on top. Water drops in, coloured cations and amber bicarbonate ions move down and drip into a beaker, and a balance below compares cation charge with alkalinity, leaving a question mark for unmeasured anions."></canvas>
+      <canvas class="ts" role="img" aria-label="Cation charge and alkalinity in leachate on the nine sampling days for the selected rock, drawn up to the current day on a logarithmic time axis, with the gap between them shaded."></canvas>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#f472b6"></i>Ca²⁺</li><li><i style="background:#34d399"></i>Mg²⁺</li><li><i style="background:#a78bfa"></i>K⁺</li><li><i style="background:#60a5fa"></i>Na⁺</li><li><i style="background:#fbbf24"></i>HCO₃⁻ (alkalinity)</li><li><i style="background:#e5e7eb;opacity:.5"></i>unmeasured anions</li>
+    </ul>
+    <p class="fine">Curves digitized from Figure 1 of the manuscript, with control and olivine values from day 12 taken from Table S9 (both replicates; the control has one column). The ion mix in the column is schematic and follows the measured totals and each rock's main cation; the vertical scale is linear below 1 meq/L and logarithmic above.</p>
+  </div>
+</div></section>
+
+<section class="band earth" id="gap"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Digitized result</span><h2>The charge gap, period by period</h2></div><p>Cation charge minus alkalinity in each column. An early flush appears in every column, the control included; wollastonite adds a large early pulse; the later, smaller excess is where a weathering signal could hide.</p></div>
+  <div class="glass">
+    <canvas class="bars" role="img" aria-label="Stacked bars for eleven columns showing cation charge minus alkalinity in days 0 to 8, 8 to 33 and 33 to 64; wollastonite columns reach about 1.8 meq, other rocks 0.1 to 0.5, the control about 0.1."></canvas>
+    <div class="ctl" style="margin:12px 0 0"><button type="button" class="replay">Replay</button></div>
+    <p class="fine">Digitized from Figure 2 of the manuscript (shared sampling schedule, meq per column). An = anorthite, Al = albite, Ba = basalt, Ol = olivine, Wo = wollastonite; 1 and 2 are replicates.</p>
+  </div>
+</div></section>
+
+<section class="band earth"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Public data · day 64</span><h2>Each rock leaves a fingerprint</h2></div><p>Cumulative cations leached after 64 days. Olivine releases magnesium, the feldspars and basalt sodium, and the wollastonite waste stream, which contains diopside and potassium, a large flush of potassium and calcium.</p></div>
+  <div class="glass">
+    <canvas class="fp" role="img" aria-label="Animated horizontal stacked bars of cumulative Ca, Mg, K and Na charge leached from each column by day 64, with each rock's dominant cation highlighted."></canvas>
+    <p class="fine">From Table S4 of the supplement (te Pas et al. data), converted from mg/kg soil to meq/kg.</p>
+  </div>
+</div></section>
+
+<section class="band earth"><div class="wrap">
+  <div class="intro"><div><span class="kicker">What it means</span><h2>Lessons for carbon-removal verification</h2></div><p>An exploratory reanalysis: the calibration it was registered for failed, and no anions were measured in the original experiment.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">±</div><h3>Charge must balance</h3><p>Cations leaving the soil are not automatically matched by bicarbonate. Nitrate, sulfate, chloride and organic anions can carry part of the charge, and counting cations alone can overstate removal.</p></article>
+    <article class="card"><div class="ico">t</div><h3>Timing matters</h3><p>Cations and alkalinity were sampled on different days. Pairing them on the same days removes shared errors; a single day-64 total hides a flush, a pulse and a small late signal.</p></article>
+    <article class="card"><div class="ico">✓</div><h3>A testable lead</h3><p>Same-day sampling of cations, alkalinity and anions, with replicated controls, would show whether the late olivine and basalt excess is real weathering.</p></article>
+  </div>
+  <p class="cite">Moradi, R. Leachate cation charge and alkalinity in enhanced weathering soil columns: an exploratory time-resolved reanalysis and a model calibration. Manuscript in preparation. Data: te Pas et al. (2023, 2024, 2025).</p>
+  <p class="note">Related: <a class="more" href="lithium-leaching.html">reactive transport of in-situ leaching</a> · <a class="more" href="olivine-water.html">water at olivine surfaces</a> · <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+<script>
+(function () {
+  "use strict";
+  var D = {{ERWDATA}};
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  var ION = { Ca: "#f472b6", Mg: "#34d399", K: "#a78bfa", Na: "#60a5fa", HCO3: "#fbbf24" }, CAT = "#38bdf8", ALK = "#fbbf24", AMBER = "#fde68a";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function text(ctx, s, x, y, size, col, align, weight, font) { ctx.font = (weight || 500) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+  function glow(ctx, x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function bg(ctx, W, H) { var g = ctx.createRadialGradient(W * .7, -40, 20, W * .5, H * .4, W); g.addColorStop(0, "#0f2a22"); g.addColorStop(1, "#04100c"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  function Anim(cv, W, H, draw, opts) {
+    opts = opts || {}; var self = this; cv.style.aspectRatio = W + " / " + H;
+    this.ctx = cv.getContext("2d"); this.t = reduce ? (opts.still || 30) : 0; this.visible = false; this.raf = 0; this.paused = false;
+    function size() { var w = cv.clientWidth || W, d = Math.min(devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, (opts.minW || 480) / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); self.render(); }
+    this.render = function () { self.ctx.setTransform(self.S, 0, 0, self.S, 0, 0); self.ctx.lineWidth = 1; self.ctx.globalAlpha = 1; self.ctx.setLineDash([]); draw(self.ctx, self); };
+    this.kick = function () {
+      if (self.raf || reduce || !self.visible || document.hidden) { if (reduce) self.render(); return; }
+      var last = null; self.raf = requestAnimationFrame(function f(ts) {
+        if (!self.visible || document.hidden) { self.raf = 0; return; }
+        if (last !== null && !self.paused) self.t += Math.min(.05, (ts - last) / 1000); last = ts; self.render(); self.raf = requestAnimationFrame(f);
+      });
+    };
+    addEventListener("resize", size); document.addEventListener("visibilitychange", this.kick);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .05 }).observe(cv);
+    size();
+  }
+  var DAYS = D.days, LD = DAYS.map(function (d) { return Math.log(d); });
+  function mean(reps, i) { var s = 0, n = 0; reps.forEach(function (r) { if (r[i] != null) { s += r[i]; n++; } }); return n ? s / n : null; }
+  function interp(reps, d) {                                 // replicate mean, linear in log(day)
+    var ld = Math.log(clamp(d, 1, 64)), i = 0; while (i < LD.length - 2 && LD[i + 1] < ld) i++;
+    var a = mean(reps, i), b = mean(reps, i + 1); if (a == null) a = b; if (b == null) b = a;
+    return lerp(a, b, clamp((ld - LD[i]) / (LD[i + 1] - LD[i]), 0, 1));
+  }
+  // ===== 1. column + synchronized curves =====
+  (function () {
+    var root = document.querySelector("#column"); if (!root) return;
+    var rock = "olivine", PER = 16, playing = !reduce, cap = root.querySelector(".cap"), dayEl = root.querySelector(".day");
+    var MIX = { control: { Ca: .45, Mg: .25, K: .15, Na: .15 }, olivine: { Ca: .25, Mg: .55, K: .1, Na: .1 }, basalt: { Ca: .3, Mg: .2, K: .1, Na: .4 }, wollastonite: { Ca: .35, Mg: .1, K: .45, Na: .1 } };
+    var ROCKC = { control: "#3a2f25", olivine: "#5b7a3a", basalt: "#2f3338", wollastonite: "#d9d2c3" };
+    var r = rng(3), parts = []; for (var i = 0; i < 150; i++) parts.push({ x: r(), y: r(), s: .4 + r() * .6, k: r(), ph: r() * 6 });
+    var drops = []; for (i = 0; i < 6; i++) drops.push({ x: .3 + r() * .4, o: r() });
+    function day(t) { var f = (t % (PER + 2.5)) / PER; return f >= 1 ? 64 : Math.exp(Math.log(64) * f); }
+    var colA = new Anim(root.querySelector("canvas.col"), 420, 520, function (ctx, A) {
+      var W = 420, H = 520, u = A.u, d = day(A.t), cat = interp(D["f1_" + rock + "_cat"], d), alk = interp(D["f1_" + rock + "_alk"], d), mix = MIX[rock];
+      if (rock === "wollastonite" && d < 9) mix = { Ca: .35, Mg: .05, K: .55, Na: .05 };
+      bg(ctx, W, H);
+      var cx0 = 110, cx1 = 310, top = 70, rockB = 120, bot = 360;
+      // water drops
+      drops.forEach(function (dr) { var f = (A.t * .55 + dr.o) % 1, y = lerp(10, top, f); ctx.fillStyle = "rgba(125,211,252," + (1 - f * .4) + ")"; ctx.beginPath(); ctx.ellipse(lerp(cx0, cx1, dr.x), y, 4, 6, 0, 0, 6.283); ctx.fill(); });
+      // column body
+      var g = ctx.createLinearGradient(cx0, 0, cx1, 0); g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(.5, "rgba(255,255,255,.02)"); g.addColorStop(1, "rgba(255,255,255,.08)");
+      ctx.fillStyle = ROCKC[rock]; if (rock !== "control") ctx.fillRect(cx0, top, cx1 - cx0, rockB - top);
+      var sg = ctx.createLinearGradient(0, rock === "control" ? top : rockB, 0, bot); sg.addColorStop(0, "#5a4632"); sg.addColorStop(1, "#3b2d20"); ctx.fillStyle = sg; ctx.fillRect(cx0, rock === "control" ? top : rockB, cx1 - cx0, bot - (rock === "control" ? top : rockB));
+      for (i = 0; i < 90; i++) { var gx = cx0 + ((i * 37) % 200), gy = rockB + 8 + ((i * 53) % (bot - rockB - 12)); ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.arc(gx, gy, 2 + (i % 3), 0, 6.283); ctx.fill(); }
+      if (rock !== "control") for (i = 0; i < 40; i++) { var rx = cx0 + ((i * 47) % 196) + 2, ry = top + 6 + ((i * 29) % 40); ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(rx, ry, 4, 3); }
+      ctx.fillStyle = g; ctx.fillRect(cx0, top, cx1 - cx0, bot - top);
+      ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2; ctx.strokeRect(cx0, top, cx1 - cx0, bot - top);
+      // ions percolating: number scales with charge, colour with the rock's cation mix; HCO3 with alkalinity
+      var nC = Math.round(clamp(cat, 0, 18) / 18 * 110 + 8 * Math.min(1, cat)), nA = Math.round(clamp(alk, 0, 3) / 3 * 40), keys = ["Ca", "Mg", "K", "Na"];
+      parts.forEach(function (p, j) {
+        var isA = j < nA, isC = !isA && j < nA + nC; if (!isA && !isC) return;
+        var y = top + ((p.y + A.t * .05 * p.s) % 1) * (bot - top), x = cx0 + 8 + p.x * (cx1 - cx0 - 16) + 3 * Math.sin(A.t * 2 + p.ph), c;
+        if (isA) c = ION.HCO3; else { var acc = 0, k = 0; for (; k < 4; k++) { acc += mix[keys[k]]; if (p.k < acc) break; } c = ION[keys[Math.min(k, 3)]]; }
+        glow(ctx, x, y, 6, c, .55); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, isA ? 2.6 : 2.2, 0, 6.283); ctx.fill();
+      });
+      // outlet drip and beaker
+      ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fillRect((cx0 + cx1) / 2 - 6, bot, 12, 10);
+      var df = (A.t * .9) % 1; ctx.fillStyle = "rgba(125,211,252,.9)"; ctx.beginPath(); ctx.arc((cx0 + cx1) / 2, bot + 12 + df * 26, 3, 0, 6.283); ctx.fill();
+      // charge balance
+      var by = 410, bx = 210, tilt = clamp(Math.atan((cat - alk) / 2.2), -.25, .25);
+      ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + 60); ctx.stroke();
+      ctx.save(); ctx.translate(bx, by); ctx.rotate(tilt); ctx.beginPath(); ctx.moveTo(-120, 0); ctx.lineTo(120, 0); ctx.stroke();
+      ctx.fillStyle = "rgba(56,189,248,.25)"; ctx.fillRect(-150, 4, 62, 26); ctx.fillStyle = "rgba(251,191,36,.25)"; ctx.fillRect(88, 4, 62, 26); ctx.restore();
+      var lyL = by - 120 * Math.sin(tilt), lyR = by + 120 * Math.sin(tilt);
+      ctx.save(); ctx.scale(u, u);
+      text(ctx, "+ " + cat.toFixed(2), (bx - 119) / u, (lyL + 17) / u, 12, CAT, "center", 700, MONO);
+      text(ctx, "− " + alk.toFixed(2), (bx + 119) / u, (lyR + 17) / u, 12, ALK, "center", 700, MONO);
+      text(ctx, "cations", (bx - 119) / u, (lyL + 42) / u, 11, "#a8c2b8", "center", 600); text(ctx, "alkalinity", (bx + 119) / u, (lyR + 42) / u, 11, "#a8c2b8", "center", 600);
+      var gap = cat - alk; text(ctx, gap > 0 ? "gap " + gap.toFixed(2) + " meq/L: unmeasured anions?" : "alkalinity ≥ cations", bx / u, (H - 14) / u, 12, gap > 0 ? "#e5e7eb" : ALK, "center", 700);
+      text(ctx, rock === "control" ? "soil only" : "rock layer", (cx1 + 8) / u, ((top + rockB) / 2) / u, 11.5, "#d1e7de", "left", 600);
+      text(ctx, "sandy soil", (cx1 + 8) / u, ((rockB + bot) / 2) / u, 11.5, "#d1e7de", "left", 600);
+      text(ctx, "40 mL water, every 2–4 days", (W / 2) / u, 14 / u, 11.5, "#7dd3fc", "center", 600);
+      text(ctx, "leachate", ((cx0 + cx1) / 2 + 12) / u, (bot + 26) / u, 11, "#7dd3fc", "left", 600);
+      ctx.restore();
+    }, { minW: 420 });
+    var tsA = new Anim(root.querySelector("canvas.ts"), 600, 520, function (ctx, A) {
+      var W = 600, H = 520, u = A.u, d = day(colA.t), x0 = 64, x1 = 580, y0 = 40, y1 = 460;
+      function X(dd) { return x0 + Math.log(dd) / Math.log(64) * (x1 - x0); }
+      function Y(v) { v = Math.max(0, v); var tv = v <= 1 ? v * 1.111 : 1.111 + Math.log10(v); return y1 - tv / (1.111 + Math.log10(20)) * (y1 - y0); }
+      bg(ctx, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; [0, .5, 1, 2, 5, 10, 20].forEach(function (v) { ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke(); });
+      DAYS.forEach(function (dd) { ctx.beginPath(); ctx.moveTo(X(dd), y0); ctx.lineTo(X(dd), y1); ctx.stroke(); });
+      var cR = D["f1_" + rock + "_cat"], aR = D["f1_" + rock + "_alk"];
+      // shaded gap between replicate-mean curves, up to the current day
+      ctx.beginPath(); var pts = [];
+      for (var dd = 1; dd <= d; dd *= 1.04) pts.push(dd); pts.push(d);
+      pts.forEach(function (q, k) { ctx[k ? "lineTo" : "moveTo"](X(q), Y(interp(cR, q))); });
+      pts.slice().reverse().forEach(function (q) { ctx.lineTo(X(q), Y(interp(aR, q))); }); ctx.closePath();
+      ctx.fillStyle = "rgba(229,231,235,.08)"; ctx.fill();
+      [[cR, CAT], [aR, ALK]].forEach(function (S) {
+        S[0].forEach(function (rep, ri) {
+          ctx.strokeStyle = S[1]; ctx.lineWidth = 2.4; if (ri) ctx.setLineDash([6, 4]); ctx.beginPath(); var started = false;
+          DAYS.forEach(function (dd, k) { if (dd > d || rep[k] == null) return; ctx[started ? "lineTo" : "moveTo"](X(dd), Y(rep[k])); started = true; });
+          ctx.stroke(); ctx.setLineDash([]);
+          DAYS.forEach(function (dd, k) { if (dd > d || rep[k] == null) return; var fresh = clamp(1 - (Math.log(d) - Math.log(dd)) / .25, 0, 1); glow(ctx, X(dd), Y(rep[k]), 6 + 10 * fresh, S[1], .5 + .4 * fresh); ctx.fillStyle = S[1]; ctx.beginPath(); ctx.arc(X(dd), Y(rep[k]), 4, 0, 6.283); ctx.fill(); });
+        });
+      });
+      ctx.strokeStyle = "rgba(253,230,138,.7)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(d), y0); ctx.lineTo(X(d), y1); ctx.stroke();
+      ctx.save(); ctx.scale(u, u);
+      [0, 1, 5, 10, 20].forEach(function (v) { text(ctx, String(v), (x0 - 8) / u, Y(v) / u, 11, "#8fb0a3", "right"); });
+      [1, 3, 8, 17, 33, 64].forEach(function (dd) { text(ctx, String(dd), X(dd) / u, (y1 + 16) / u, 11, "#8fb0a3", "center"); });
+      text(ctx, "meq/L", (x0 - 8) / u, (y0 - 16) / u, 11, "#8fb0a3", "right", 600); text(ctx, "day (log scale)", x1 / u, (y1 + (u > 1.05 ? 52 : 36)) / u, 11, "#8fb0a3", "right", 600);
+      text(ctx, rock[0].toUpperCase() + rock.slice(1), x0 / u, 18 / u, 14, "#fff", "left", 700);
+      var small = u > 1.05, lgx = small ? x0 / u : (x0 + 130) / u, lgy = small ? (y1 + 36) / u : 18 / u;
+      ctx.fillStyle = CAT; ctx.fillRect(lgx, lgy - 2, 14, 4); text(ctx, "cation charge", lgx + 20, lgy, 11.5, "#d1e7de", "left", 600);
+      ctx.fillStyle = ALK; ctx.fillRect(lgx + 120, lgy - 2, 14, 4); text(ctx, "alkalinity", lgx + 140, lgy, 11.5, "#d1e7de", "left", 600);
+      if (!small) text(ctx, "solid / dashed: replicates", x1 / u, 18 / u, 10.5, "#8fb0a3", "right", 500);
+      ctx.restore();
+    }, { minW: 520 });
+    function caption(d) {
+      var c = { control: [d < 10 ? "The unamended control flushes about 1 meq/L of cations in the first week, far more than its alkalinity: an initial salt flush, not weathering." : "By day 24 control cations fall to about 0.3 meq/L and roughly match alkalinity for the rest of the run."],
+        olivine: [d < 10 ? "Olivine starts like the control: an early flush of cations with little alkalinity." : d < 30 ? "From about day 12 alkalinity climbs as olivine weathers and the soil water turns less acidic." : "Late on, cation charge, carried mostly by magnesium, runs ahead of alkalinity again: the excess that might be weathering balanced by other anions."],
+        basalt: [d < 10 ? "Basalt also begins with the common early flush." : "Later the replicates diverge, and the excess over alkalinity is carried mostly by sodium."],
+        wollastonite: [d < 10 ? "The wollastonite waste stream releases a pulse of 12–17 meq/L at pH 4.4–4.6, with almost no alkalinity: acidic, potassium-rich and not bicarbonate-balanced." : "After the pulse, alkalinity recovers and the two curves converge near 1–2 meq/L."] };
+      return c[rock][0];
+    }
+    var btns = root.querySelectorAll(".ctl button[data-r]"), playB = root.querySelector(".play");
+    btns.forEach(function (b) { b.addEventListener("click", function () { rock = b.dataset.r; btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); colA.t = 0; colA.render(); tsA.render(); }); });
+    playB.addEventListener("click", function () { playing = !playing; colA.paused = !playing; playB.textContent = playing ? "Pause" : "Play"; });
+    var lastCap = "";
+    (function tick() { var d = day(colA.t); var s = "Day " + Math.round(d); if (dayEl.textContent !== s) dayEl.textContent = s; var c = caption(d); if (c !== lastCap) { cap.textContent = c; lastCap = c; } requestAnimationFrame(tick); })();
+    if (reduce) { colA.t = 30; colA.render(); tsA.render(); playB.textContent = "Play"; }
+  })();
+
+  // ===== 2. charge gap by period =====
+  (function () {
+    var cv = document.querySelector("canvas.bars"); if (!cv) return;
+    var W = 960, H = 440, COLS = D.f2_cols, B = D.f2_bars, PC = ["#94a3b8", "#38bdf8", "#fbbf24"], PN = ["Days 0–8", "Days 8–33", "Days 33–64"];
+    var A = new Anim(cv, W, H, function (ctx, A) {
+      var u = A.u, x0 = 70, x1 = 940, y0 = 40, y1 = 370, vmin = -.1, vmax = 2;
+      function Y(v) { return y1 - (v - vmin) / (vmax - vmin) * (y1 - y0); }
+      bg(ctx, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; [0, .5, 1, 1.5, 2].forEach(function (v) { ctx.beginPath(); ctx.moveTo(x0, Y(v)); ctx.lineTo(x1, Y(v)); ctx.stroke(); });
+      ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
+      var bw = (x1 - x0) / COLS.length;
+      COLS.forEach(function (c, k) {
+        var x = x0 + k * bw + bw * .2, w = bw * .6, pos = 0, neg = 0;
+        for (var p = 0; p < 3; p++) {
+          var g = ease((A.t - p * 1.1 - k * .06) / .9), v = B[k][p] * g; if (!v) continue;
+          var ya, yb; if (v >= 0) { ya = Y(pos + v); yb = Y(pos); pos += v; } else { ya = Y(neg); yb = Y(neg + v); neg += v; }
+          var gr = ctx.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, PC[p]); gr.addColorStop(1, "rgba(255,255,255,.25)");
+          ctx.fillStyle = PC[p]; ctx.globalAlpha = .9; ctx.fillRect(x, ya, w, yb - ya); ctx.globalAlpha = .25; ctx.fillStyle = gr; ctx.fillRect(x, ya, w, yb - ya); ctx.globalAlpha = 1;
+          if (p === 2 && g > .95) { var tot = B[k][0] + B[k][1] + B[k][2]; glow(ctx, x + w / 2, Y(pos) - 4, 14, PC[2], .35); ctx.save(); ctx.scale(u, u); text(ctx, tot.toFixed(2), (x + w / 2) / u, (Y(Math.max(pos, 0)) - 12) / u, 10.5, "#fde68a", "center", 700, MONO); ctx.restore(); }
+        }
+        ctx.save(); ctx.scale(u, u); text(ctx, c, (x + w / 2) / u, (y1 + 18) / u, 11.5, c[0] === "W" ? "#fde68a" : c === "Control" ? "#cbd5e1" : "#d1e7de", "center", 700); ctx.restore();
+      });
+      ctx.save(); ctx.scale(u, u);
+      [0, .5, 1, 1.5, 2].forEach(function (v) { text(ctx, v.toFixed(1), (x0 - 8) / u, Y(v) / u, 11, "#8fb0a3", "right"); });
+      text(ctx, "cations − alkalinity (meq per column)", x0 / u, 18 / u, 12, "#d1e7de", "left", 700);
+      var lx = x0; PN.forEach(function (n, p) { ctx.fillStyle = PC[p]; ctx.fillRect(lx / u, (H - 22) / u - 5, 14, 10); text(ctx, n, lx / u + 20, (H - 22) / u, 12, "#d1e7de", "left", 600); lx += 150 * u; });
+      ctx.restore();
+    }, { minW: 640, still: 9 });
+    cv.parentNode.querySelector(".replay").addEventListener("click", function () { A.t = 0; A.render(); A.kick(); });
+  })();
+
+  // ===== 3. cation fingerprint (Table S4) =====
+  (function () {
+    var cv = document.querySelector("canvas.fp"); if (!cv) return;
+    var W = 960, H = 470, S4 = D.s4, COLS = D.f2_cols, EQ = { Ca: 20.04, Mg: 12.15, K: 39.10, Na: 22.99 }, KEYS = ["Ca", "Mg", "K", "Na"];
+    var rows = COLS.map(function (c) { var v = S4[c]; return { c: c, m: KEYS.map(function (k, i) { return v[i] / EQ[k]; }) }; });
+    new Anim(cv, W, H, function (ctx, A) {
+      var u = A.u, x0 = 110, x1 = 900, y0 = 30, rh = 36, vmax = 20;
+      bg(ctx, W, H);
+      ctx.strokeStyle = "rgba(255,255,255,.07)"; [0, 4, 8, 12, 16, 20].forEach(function (v) { var x = x0 + v / vmax * (x1 - x0); ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + rh * rows.length); ctx.stroke(); });
+      rows.forEach(function (r, k) {
+        var y = y0 + k * rh + 8, h = rh - 16, acc = 0, g = ease((A.t - k * .12) / 1.4), dom = r.m.indexOf(Math.max.apply(null, r.m));
+        r.m.forEach(function (v, i) {
+          var w = v / vmax * (x1 - x0) * g, x = x0 + acc / vmax * (x1 - x0) * g; acc += v;
+          ctx.fillStyle = ION[KEYS[i]]; ctx.globalAlpha = i === dom ? 1 : .55; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1;
+          if (i === dom && g > .95) glow(ctx, x + w / 2, y + h / 2, 18, ION[KEYS[i]], .25 + .1 * Math.sin(A.t * 2 + k));
+        });
+        ctx.save(); ctx.scale(u, u);
+        text(ctx, r.c, (x0 - 12) / u, (y + h / 2) / u, 12, r.c[0] === "O" ? "#6ee7b7" : "#d1e7de", "right", 700);
+        if (g > .95) text(ctx, acc.toFixed(1) + " · " + KEYS[dom], (x0 + acc / vmax * (x1 - x0) + 8) / u, (y + h / 2) / u, 11, "#e5f1ec", "left", 600, MONO);
+        ctx.restore();
+      });
+      ctx.save(); ctx.scale(u, u);
+      [0, 4, 8, 12, 16, 20].forEach(function (v) { text(ctx, String(v), (x0 + v / vmax * (x1 - x0)) / u, (y0 + rh * rows.length + 14) / u, 11, "#8fb0a3", "center"); });
+      text(ctx, "cumulative charge leached by day 64 (meq/kg soil)", x1 / u, (y0 + rh * rows.length + 34) / u, 11.5, "#8fb0a3", "right", 600);
+      var lx = x0; KEYS.forEach(function (k) { ctx.fillStyle = ION[k]; ctx.beginPath(); ctx.arc(lx / u + 6, (H - 16) / u, 6, 0, 6.283); ctx.fill(); text(ctx, k + (k === "K" || k === "Na" ? "⁺" : "²⁺"), lx / u + 16, (H - 16) / u, 12, "#d1e7de", "left", 600); lx += 90 * u; });
+      ctx.restore();
+    }, { minW: 640, still: 9 });
+  })();
+})();
+</script>
