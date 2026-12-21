@@ -377,7 +377,7 @@ a.more::after{content:" →"}
     <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 9 · emerging</span>
     <h1>Geologic Hydrogen and Planetary Energy &amp; Mining</h1>
     <p class="sub">When water meets iron-rich rock deep underground, the iron rusts and the water gives up hydrogen gas. Nature does this slowly. Stimulated geologic hydrogen tries to make it fast enough to drill for: pump water into the right rock, under the right conditions, and collect hydrogen with almost no carbon footprint. Our program asks which conditions actually work, and how much gas a well would give.</p>
-    <div class="ctas"><a class="btn grad" href="#atoms">Watch the reaction</a><a class="btn line" href="#levers">Stack the levers</a></div>
+    <div class="ctas"><a class="btn grad" href="#atoms">Watch the reaction</a><a class="btn line" href="#planets">Beyond Earth</a></div>
   </div>
   <dl class="sysfacts">
     <div><dt>Reaction</dt><dd>Serpentinization: Fe²⁺ in olivine is oxidized by water, releasing H₂</dd></div>
@@ -446,6 +446,20 @@ a.more::after{content:" →"}
   </div>
 </div></section>
 
+<section class="band hy" id="planets"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · beyond Earth</span><h2>Planetary energy and mining</h2></div><p>Water meeting rock makes hydrogen on other worlds too, and hydrogen is also a tool for mining them. The same models that forecast a well on Earth can screen hydrogen and water sources across the solar system, and the processes that turn local rock into fuel and oxygen.</p></div>
+  <div class="glass">
+    <div class="ctl">
+      <button type="button" data-w="enceladus" aria-pressed="true">Enceladus</button>
+      <button type="button" data-w="mars" aria-pressed="false">Mars</button>
+      <button type="button" data-w="moon" aria-pressed="false">Moon</button>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="pl" role="img" aria-label="Animated cross-sections. Enceladus: an ice shell over a global ocean with hydrothermal vents on a rocky seafloor, and plumes at the south polar fractures carrying hydrogen into space as the Cassini spacecraft flies through. Mars: olivine-rich crust with serpentine veins and buried ice, hydrogen rising through fractures to a surface plant that makes fuel. Moon: a rover carries regolith from the surface and a shadowed icy crater to a reactor where hydrogen reduces ilmenite to iron and water, and the water is split into oxygen and hydrogen that is recycled."></canvas>
+    <p class="fine">Schematic and not to scale. Enceladus plume hydrogen: Waite et al. (2017). Serpentine on Mars: Ehlmann et al. (2010). Water ice in a lunar polar crater: Colaprete et al. (2010). Hydrogen reduction of ilmenite is a long-studied route to lunar oxygen.</p>
+  </div>
+</div></section>
+
 <section class="band hy"><div class="wrap">
   <div class="intro"><div><span class="kicker">Our approach</span><h2>From atoms to a well forecast</h2></div><p>The program connects three scales that are usually studied apart, reusing models we already have for olivine and water.</p></div>
   <div class="look">
@@ -458,6 +472,8 @@ a.more::after{content:" →"}
     <li>Prinzhofer, A., Tahara Cissé, C. S. &amp; Diallo, A. B. (2018). Discovery of a large accumulation of natural hydrogen in Bourakébougou (Mali). <i>International Journal of Hydrogen Energy</i> 43, 19315–19326.</li>
     <li>C2ES (2026). Hydrogen Underground: The Prospects and Policy of Subsurface Hydrogen.</li>
     <li>ARPA-E (2024). Geologic hydrogen program project descriptions.</li>
+    <li>Ehlmann, B. L., Mustard, J. F. &amp; Murchie, S. L. (2010). Geologic setting of serpentine deposits on Mars. <i>Geophysical Research Letters</i> 37, L06201.</li>
+    <li>Colaprete, A. et al. (2010). Detection of water in the LCROSS ejecta plume. <i>Science</i> 330, 463–468.</li>
     <li>Waite, J. H. et al. (2017). Cassini finds molecular hydrogen in the Enceladus plume: evidence for hydrothermal processes. <i>Science</i> 356, 155–159.</li>
   </ol>
   <p class="note">Program 9 is at concept stage (TRL 2 → 4) and open to partners: rock owners, drilling and geologic-hydrogen companies, space-resource companies and national labs. <a class="more" href="./#contact">Contact ψ*lab</a> · <a class="more" href="./#programs">All programs</a></p>
@@ -661,6 +677,116 @@ a.more::after{content:" →"}
       ctx.fillStyle = "rgba(3,12,20,.72)"; ctx.beginPath(); ctx.roundRect(420, 62, 230 * Math.min(u, 1.6), 64, 14); ctx.fill();
       text(ctx, "H₂ produced (schematic)", 434, 84, 12.5 * u, "#9fb6c8", "left", 500); text(ctx, produced + " units", 434, 110, 20 * Math.min(u, 1.2), "#e0f2fe", "left", 700, MONO);
     }, { still: 15, minW: 760 });
+  })();
+
+  // ===== 5. planets =====
+  (function () {
+    var root = document.querySelector("#planets"); if (!root) return;
+    var cap = root.querySelector(".cap"), world = "enceladus", t0 = 0, btns = [].slice.call(root.querySelectorAll(".ctl button"));
+    var CAPS = {
+      enceladus: "Saturn's moon Enceladus: under an ice shell lies a global ocean. Water reacting with the rocky seafloor makes hydrogen, which Cassini found in the plumes jetting from the south pole.",
+      mars: "Mars: orbiters have mapped serpentine in olivine-rich ancient crust. Water–rock reactions there can make hydrogen, and buried ice and hydrogen could become rocket fuel made on site.",
+      moon: "The Moon: hydrogen pulls oxygen out of the mineral ilmenite as water; splitting that water gives oxygen to breathe and burn, and the hydrogen goes round again. Shadowed polar craters hold water ice."
+    };
+    var W = 1000, H = 520, r = rng(77), stars = []; for (var i = 0; i < 90; i++) stars.push({ x: r() * W, y: r() * 200, s: r() * 1.4 + .3, p: r() * 6 });
+    var P = []; for (i = 0; i < 70; i++) P.push({ a: r(), b: r(), c: r(), o: r() });
+    function space(ctx, A, h) { var g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#02050c"); g.addColorStop(1, "#071426"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, h); stars.forEach(function (s) { if (s.y > h) return; ctx.globalAlpha = .4 + .4 * Math.sin(A.t * 1.5 + s.p); ctx.fillStyle = "#fff"; ctx.fillRect(s.x, s.y, s.s, s.s); }); ctx.globalAlpha = 1; }
+    function label(ctx, s, x, y, u, col) { text(ctx, s, x, y, 13 * u, col || "#c4d6e4", "left", 600); }
+    function arrowDots(ctx, pts, A, col, n, spd) { // particles along a polyline
+      var L = [0], i; for (i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      ctx.strokeStyle = col; ctx.globalAlpha = .25; ctx.lineWidth = 2; ctx.setLineDash([5, 6]); ctx.beginPath(); pts.forEach(function (p, k) { k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      for (var k = 0; k < n; k++) { var d = ((A.t * spd + k / n) % 1) * L[L.length - 1], j = 1; while (j < L.length - 1 && L[j] < d) j++; var f = (d - L[j - 1]) / (L[j] - L[j - 1] || 1), x = lerp(pts[j - 1][0], pts[j][0], f), y = lerp(pts[j - 1][1], pts[j][1], f); glow(ctx, x, y, 9, col, .7); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.283); ctx.fill(); }
+    }
+    function enceladus(ctx, A, u) {
+      space(ctx, A, 200);
+      // Saturn
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 200); ctx.clip();
+      var sg = ctx.createRadialGradient(860, 60, 10, 880, 90, 120); sg.addColorStop(0, "#f5deb3"); sg.addColorStop(1, "#8a6d45"); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(880, 90, 70, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(245,222,179,.55)"; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(880, 92, 130, 22, -.18, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1; ctx.restore();
+      text(ctx, "Saturn", 880, 182, 12 * u, "#d6c4a0", "center", 500, MONO);
+      // ice shell
+      var ig = ctx.createLinearGradient(0, 200, 0, 300); ig.addColorStop(0, "#f0f9ff"); ig.addColorStop(1, "#9cc9e6"); ctx.fillStyle = ig; ctx.fillRect(0, 200, W, 100);
+      // ocean
+      var og = ctx.createLinearGradient(0, 300, 0, 430); og.addColorStop(0, "#0e4a7a"); og.addColorStop(1, "#06243f"); ctx.fillStyle = og; ctx.fillRect(0, 300, W, 130);
+      // seafloor
+      ctx.fillStyle = "#4a3a2a"; ctx.beginPath(); ctx.moveTo(0, 430); for (var x = 0; x <= W; x += 20) ctx.lineTo(x, 430 + Math.sin(x / 70) * 8); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+      label(ctx, "ice shell", 16, 228, u, "#0b2a44"); label(ctx, "global ocean", 16, 322, u); label(ctx, "rocky core", 16, H - 18, u, "#e7d3b5");
+      // tiger-stripe fractures + plumes
+      [300, 470, 640].forEach(function (fx, k) {
+        ctx.strokeStyle = "#5b8db3"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx, 300); ctx.lineTo(fx - 8, 260); ctx.lineTo(fx + 6, 230); ctx.lineTo(fx, 200); ctx.stroke(); ctx.lineWidth = 1;
+        var pg = ctx.createLinearGradient(0, 200, 0, 20); pg.addColorStop(0, "rgba(224,242,254,.55)"); pg.addColorStop(1, "rgba(224,242,254,0)"); ctx.fillStyle = pg; ctx.beginPath(); ctx.moveTo(fx - 6, 200); ctx.lineTo(fx - 50 - k * 6, 20); ctx.lineTo(fx + 50 + k * 6, 20); ctx.lineTo(fx + 6, 200); ctx.fill();
+      });
+      P.forEach(function (p, k) { var fx = [300, 470, 640][k % 3], f = (A.t * .25 + p.o) % 1, y = lerp(200, 10, f), x = fx + (p.a - .5) * 90 * f; if (k % 4 === 0) h2(ctx, x, y, .6, 1 - f); else { ctx.globalAlpha = (1 - f) * .8; ctx.fillStyle = "#e0f2fe"; ctx.fillRect(x, y, 2, 2); ctx.globalAlpha = 1; } });
+      // vents and rising H2 in ocean
+      [[200, .1], [470, .5], [760, .8]].forEach(function (v) {
+        var vx = v[0], vy = 430 + Math.sin(vx / 70) * 8; ctx.fillStyle = "#2a1f16"; ctx.beginPath(); ctx.moveTo(vx - 16, vy + 4); ctx.lineTo(vx - 5, vy - 26); ctx.lineTo(vx + 5, vy - 26); ctx.lineTo(vx + 16, vy + 4); ctx.fill();
+        glow(ctx, vx, vy - 28, 30, "rgba(251,146,60,.9)", .6 + .2 * Math.sin(A.t * 4 + vx));
+        for (var j = 0; j < 4; j++) { var f = (A.t * .3 + v[1] + j / 4) % 1; h2(ctx, vx + Math.sin(f * 9 + j) * 10, lerp(vy - 30, 305, f), .65, 1 - f * .6); }
+      });
+      // Cassini
+      var cx = lerp(-60, W + 60, (A.t * .06) % 1), cy = 70 + Math.sin(A.t * .5) * 8;
+      ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = "#d1d5db"; ctx.beginPath(); ctx.ellipse(0, 0, 14, 5, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = "#fbbf24"; ctx.fillRect(-4, 2, 8, 12); ctx.strokeStyle = "#d1d5db"; ctx.beginPath(); ctx.moveTo(4, 8); ctx.lineTo(24, 8); ctx.stroke(); ctx.restore();
+      text(ctx, "Cassini", cx, cy - 18, 12 * u, "#e5e7eb", "center", 600, MONO);
+      text(ctx, "H₂ in plume", 660, 40, 13 * u, "#e0f2fe", "left", 700, MONO);
+    }
+    function mars(ctx, A, u) {
+      var sk = ctx.createLinearGradient(0, 0, 0, 200); sk.addColorStop(0, "#3b1d17"); sk.addColorStop(1, "#c9845b"); ctx.fillStyle = sk; ctx.fillRect(0, 0, W, 200);
+      ctx.fillStyle = "#fde7c7"; ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(140, 50, 16, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+      // regolith surface
+      ctx.fillStyle = "#a4502e"; ctx.beginPath(); ctx.moveTo(0, 180); for (var x = 0; x <= W; x += 25) ctx.lineTo(x, 180 + Math.sin(x / 90) * 6); ctx.lineTo(W, 250); ctx.lineTo(0, 250); ctx.fill();
+      // ice lens
+      ctx.fillStyle = "#cfe8f7"; ctx.beginPath(); ctx.ellipse(250, 270, 170, 22, 0, 0, 6.283); ctx.fill();
+      // olivine crust
+      var cg = ctx.createLinearGradient(0, 250, 0, H); cg.addColorStop(0, "#4b5a35"); cg.addColorStop(1, "#283020"); ctx.fillStyle = cg; ctx.fillRect(0, 290, W, H - 290); ctx.fillStyle = "#7a3b22"; ctx.fillRect(0, 248, W, 42);
+      ctx.fillStyle = "#cfe8f7"; ctx.beginPath(); ctx.ellipse(250, 270, 170, 20, 0, 0, 6.283); ctx.fill();
+      // serpentine veins
+      ctx.strokeStyle = "rgba(190,242,100,.7)"; ctx.lineWidth = 2.5;
+      [[80, 330, 300, 470], [320, 320, 520, 500], [560, 300, 700, 480], [720, 340, 940, 450]].forEach(function (v) { ctx.beginPath(); ctx.moveTo(v[0], v[1]); ctx.bezierCurveTo((v[0] + v[2]) / 2, v[1] + 60, (v[0] + v[2]) / 2 - 40, v[3] - 40, v[2], v[3]); ctx.stroke(); });
+      ctx.lineWidth = 1;
+      label(ctx, "regolith", 16, 228, u, "#fde7c7"); label(ctx, "buried ice", 110, 270, u, "#0b2a44"); label(ctx, "olivine-rich crust with serpentine veins", 16, H - 18, u, "#d9f99d");
+      // H2 rising through fracture to plant
+      arrowDots(ctx, [[460, 480], [600, 380], [700, 300], [760, 200]], A, "#e0f2fe", 6, .18);
+      arrowDots(ctx, [[300, 290], [420, 230], [740, 200]], A, "#7dd3fc", 4, .14);
+      for (var k = 0; k < 6; k++) { var f = (A.t * .2 + k / 6) % 1; h2(ctx, 420 + k * 70 + Math.sin(f * 8) * 8, lerp(480, 300, f), .6, 1 - f); }
+      // ISRU plant
+      ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.roundRect(720, 140, 120, 46, 8); ctx.fill(); ctx.fillStyle = "#94a3b8"; ctx.fillRect(740, 120, 20, 22); ctx.beginPath(); ctx.arc(800, 140, 18, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(860, 110, 26, 76); ctx.fillStyle = "#e0f2fe"; ctx.fillRect(860, 186 - 70 * ((A.t * .08) % 1), 26, 70 * ((A.t * .08) % 1));
+      text(ctx, "fuel plant", 780, 104, 12.5 * u, "#fff7ed", "center", 600, MONO); if (u < 1.2) text(ctx, "H₂", 873, 100, 12.5 * u, "#e0f2fe", "center", 700, MONO);
+      // drill rig
+      ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(700, 186); ctx.lineTo(700, 120); ctx.moveTo(688, 186); ctx.lineTo(700, 120); ctx.lineTo(712, 186); ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(700, 186); ctx.lineTo(700, 300); ctx.stroke(); ctx.lineWidth = 1;
+    }
+    function moon(ctx, A, u) {
+      space(ctx, A, 230);
+      var eg = ctx.createRadialGradient(150, 70, 4, 160, 80, 44); eg.addColorStop(0, "#93c5fd"); eg.addColorStop(.6, "#1d4ed8"); eg.addColorStop(1, "#0b1d4a"); ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(160, 80, 38, 0, 6.283); ctx.fill(); text(ctx, "Earth", 160, 134, 12 * u, "#93c5fd", "center", 500, MONO);
+      // surface with crater
+      ctx.fillStyle = "#8b8f97"; ctx.beginPath(); ctx.moveTo(0, 230); ctx.lineTo(400, 230); ctx.quadraticCurveTo(490, 360, 600, 230); ctx.lineTo(W, 230); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+      ctx.fillStyle = "#0e1117"; ctx.beginPath(); ctx.moveTo(400, 230); ctx.quadraticCurveTo(490, 360, 600, 230); ctx.closePath(); ctx.fill();
+      for (var k = 0; k < 14; k++) { var ix = 440 + (k * 37) % 130, iy = 250 + (k * 23) % 40; ctx.fillStyle = "rgba(186,230,253," + (.5 + .5 * Math.sin(A.t * 2 + k)) + ")"; ctx.fillRect(ix, iy, 3, 3); }
+      text(ctx, "shadowed crater · water ice", 500, 214, 12.5 * u, "#bae6fd", "center", 600, MONO);
+      ctx.fillStyle = "#6b7280"; for (k = 0; k < 30; k++) { ctx.beginPath(); ctx.arc((k * 131) % W, 260 + (k * 53) % 240, 2 + (k % 3), 0, 6.283); ctx.fill(); }
+      label(ctx, "regolith with ilmenite (FeTiO₃)", 16, H - 18, u, "#e5e7eb");
+      // rover shuttling
+      var f = (Math.sin(A.t * .5) + 1) / 2, rx = lerp(90, 330, f);
+      ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.roundRect(rx - 28, 204, 56, 16, 4); ctx.fill(); ctx.fillStyle = "#374151"; [-18, 0, 18].forEach(function (d) { ctx.beginPath(); ctx.arc(rx + d, 224, 6, 0, 6.283); ctx.fill(); }); ctx.fillStyle = "#9ca3af"; ctx.fillRect(rx - 6, 194, 12, 10);
+      // reactor loop
+      var bx = 820, by = 300;
+      ctx.fillStyle = "rgba(4,11,19,.85)"; ctx.strokeStyle = "rgba(125,211,252,.5)"; ctx.beginPath(); ctx.roundRect(bx - 150, by - 30, 300, 200, 18); ctx.fill(); ctx.stroke();
+      var rg = ctx.createRadialGradient(bx - 70, by + 40, 5, bx - 70, by + 40, 50); rg.addColorStop(0, "#fb923c"); rg.addColorStop(1, "#7c2d12"); ctx.fillStyle = rg; ctx.beginPath(); ctx.roundRect(bx - 110, by + 10, 80, 60, 10); ctx.fill();
+      ctx.fillStyle = "#0ea5e9"; ctx.beginPath(); ctx.roundRect(bx + 30, by + 10, 80, 60, 10); ctx.fill();
+      text(ctx, "reactor", bx - 70, by + 40, 12 * u, "#fff7ed", "center", 700, MONO); text(ctx, "split", bx + 70, by + 40, 12 * u, "#e0f2fe", "center", 700, MONO);
+      text(ctx, "FeTiO₃ + H₂ → Fe + TiO₂ + H₂O", bx, by - 10, 12.5 * u, "#fde68a", "center", 600, MONO);
+      text(ctx, "2 H₂O → 2 H₂ + O₂", bx, by + 98, 12.5 * u, "#7dd3fc", "center", 600, MONO);
+      arrowDots(ctx, [[bx - 30, by + 30], [bx + 30, by + 30]], A, "#7dd3fc", 3, .35);
+      arrowDots(ctx, [[bx + 70, by + 70], [bx + 70, by + 130], [bx - 70, by + 130], [bx - 70, by + 70]], A, "#e0f2fe", 4, .25);
+      arrowDots(ctx, [[bx + 110, by + 40], [bx + 140, by + 40], [bx + 140, by - 60]], A, "#86efac", 3, .3);
+      text(ctx, "O₂", bx + 140, by - 72, 13 * u, "#86efac", "center", 700, MONO); text(ctx, "H₂ recycled", bx, by + 150, 12 * u, "#e0f2fe", "center", 600, MONO);
+      arrowDots(ctx, [[rx + 30, 210], [380, 210], [640, 240], [bx - 150, by + 40], [bx - 110, by + 40]], A, "#9ca3af", 4, .2);
+    }
+    var A = new Anim(root.querySelector("canvas.pl"), W, H, function (ctx, A) { var u = A.u; ({ enceladus: enceladus, mars: mars, moon: moon })[world](ctx, A, u);
+      var k = clamp((A.t - t0) / .5, 0, 1); if (k < 1) { ctx.fillStyle = "rgba(3,12,20," + (1 - k) + ")"; ctx.fillRect(0, 0, W, H); } }, { still: 6, minW: 760 });
+    function setW(w) { world = w; t0 = A.t; cap.textContent = CAPS[w]; btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.w === w ? "true" : "false"); }); A.render(); }
+    btns.forEach(function (b) { b.addEventListener("click", function () { setW(b.dataset.w); }); });
+    setW("enceladus");
   })();
 })();
 </script>
