@@ -392,7 +392,7 @@ a.more::after{content:" →"}
 </div></section>
 <div class="strip"><div class="wrap">
   <div><b>U.S. R&amp;D corporation</b><span>U.S.-based SaiStar Solutions Inc., advancing scientific AI since 2026</span></div>
-  <div><b>14 R&amp;D programs</b><span>Eight core and six emerging: energy, materials, subsurface, hydrogen, water, health, minerals, fusion and AI</span></div>
+  <div><b>14 R&amp;D programs</b><span>Eight core and six emerging: energy, materials, subsurface, hydrogen, water, health, minerals, smart materials and AI</span></div>
   <div><b>33,900+ citations</b><span>Combined founders’ research record (OpenAlex)</span></div>
   <div><b>Open to STTR partners</b><span>Universities, national laboratories and industry</span></div>
 </div></div>
@@ -599,17 +599,17 @@ a.more::after{content:" →"}
       </div>
     </article>
     <article class="prog">
-      <svg viewBox="0 0 300 120" aria-hidden="true"><defs><radialGradient id="fug" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0abfc" stop-opacity=".85"/><stop offset=".6" stop-color="#a855f7" stop-opacity=".35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><ellipse cx="150" cy="60" rx="90" ry="34" fill="url(#fug)"/><ellipse cx="150" cy="60" rx="110" ry="44" fill="none" stroke="#d8b4fe" stroke-opacity=".6"/><ellipse cx="150" cy="60" rx="128" ry="52" fill="none" stroke="#9fb6d8" stroke-width="6" stroke-opacity=".5"/><g fill="#e5e7eb"><circle cx="276" cy="56" r="3"/><circle cx="270" cy="38" r="3"/><circle cx="268" cy="78" r="3"/></g><g stroke="#ffcf5c" stroke-width="1.6"><path d="M240 30l-14 10M244 90l-14-8"/></g><text x="14" y="18" fill="#f2a516" font-size="12" font-family="Geist Mono, monospace">W · n · He · FLiBe</text></svg>
+      <svg viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="smg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><g fill="#67e8f9"><circle cx="40" cy="40" r="5"/><circle cx="64" cy="40" r="5"/><circle cx="88" cy="40" r="5"/><circle cx="40" cy="64" r="5"/><circle cx="64" cy="64" r="5"/><circle cx="88" cy="64" r="5"/><circle cx="40" cy="88" r="5"/><circle cx="64" cy="88" r="5"/><circle cx="88" cy="88" r="5"/></g><path d="M104 64h26" stroke="#fde68a" stroke-width="2"/><path d="M126 58l8 6-8 6" fill="#fde68a"/><g fill="#f0abfc"><circle cx="150" cy="40" r="5"/><circle cx="174" cy="40" r="5"/><circle cx="198" cy="40" r="5"/><circle cx="158" cy="64" r="5"/><circle cx="182" cy="64" r="5"/><circle cx="206" cy="64" r="5"/><circle cx="166" cy="88" r="5"/><circle cx="190" cy="88" r="5"/><circle cx="214" cy="88" r="5"/></g><path d="M232 96 C252 96 262 70 266 30" fill="none" stroke="url(#smg)" stroke-width="7" stroke-linecap="round"/><text x="14" y="18" fill="#f2a516" font-size="12" font-family="Geist Mono, monospace">sense · respond · recover</text></svg>
       <div class="pbody">
-        <span class="pid">Program 11 · Fusion and advanced nuclear materials <em class="new">New</em></span>
-        <h3>Materials that survive fusion and molten-salt reactors</h3>
+        <span class="pid">Program 11 · Functional smart materials <em class="new">New</em></span>
+        <h3>Materials that sense, respond and recover</h3>
         <dl>
-          <div><dt>Objective</dt><dd>Predict how tungsten walls, structural alloys and molten-salt loops degrade under neutrons, helium, hydrogen isotopes and corrosive salt, and rank alloys before costly irradiation tests.</dd></div>
-          <div><dt>Innovation</dt><dd>Machine-learned potentials for defects, gas bubbles and salt–metal interfaces, linked to mesoscale corrosion and damage models.</dd></div>
-          <div><dt>Commercial use</dt><dd>Alloy screening and lifetime estimates for fusion companies and advanced-reactor developers.</dd></div>
+          <div><dt>Objective</dt><dd>Design shape-memory alloys, piezo- and ferroelectrics, stimuli-responsive polymers and hydrogels, and self-healing materials whose response to heat, field, light or pH is predicted before synthesis.</dd></div>
+          <div><dt>Innovation</dt><dd>Machine-learned potentials for phase switching and domain motion, linked to phase-field and device models, with inverse design toward a target response.</dd></div>
+          <div><dt>Commercial use</dt><dd>Material screening for actuators, sensors, soft robotics, energy harvesting and medical devices.</dd></div>
         </dl>
-        <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → validated damage model (TRL 2 → 4)</b></div>
-        <div class="tags"><span>DOE FES</span><span>ARPA-E</span><span>DOE NE</span><span>INFUSE</span></div>
+        <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → validated response model (TRL 2 → 4)</b></div>
+        <div class="tags"><span>NSF DMREF</span><span>DOE BES</span><span>DoD ONR/AFOSR</span><span>NIH NIBIB</span></div>
       </div>
     </article>
     <article class="prog">
@@ -1064,27 +1064,31 @@ f.addEventListener('submit',async e=>{e.preventDefault();
       if (nGone < 7 && t > T0) { var tip = C[6 - nGone]; ctx.strokeStyle = "rgba(233,213,255,.9)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex + 20, cy); var lx = ex + 20, ly = cy; for (var k = 0; k < 5; k++) { lx = lerp(lx, tip[0], .4); ly = lerp(ly, tip[1], .4) + (Math.random() - .5) * 16; ctx.lineTo(lx, ly); } ctx.stroke(); ctx.lineWidth = 1; }
       ctx.fillStyle = "rgba(134,239,172,.85)"; ctx.font = "600 11px system-ui"; ctx.fillText("fluoride (F⁻)", W * .14, H * .56 + 18);
       return [Math.round(rel / 15 * 100) + " %", rel + " / 15"]; } });
-  // 11 · Fusion and nuclear materials: plasma in a tokamak, neutrons damaging a tungsten wall
-  S.push({ n: "Fusion and advanced nuclear materials", t: "Materials that survive a star on Earth", d: "Neutrons from the burning plasma knock tungsten atoms out of place and seed helium bubbles; ML potentials predict how long the wall lasts.", go: "./#programs", c: "#e879f9",
-    l: ["Neutron hits", "He bubbles"], init: function () { var r = R(61); this.p = []; for (var i = 0; i < 70; i++) this.p.push({ a: r() * 6.283, r: .3 + r() * .65, s: .6 + r() }); this.hits = []; this.nh = 0; this.he = []; this.dis = {}; },
-    draw: function (t, dt) { var self = this, cx = W * .3, cy = H * .31, rx = W * .17, ry = H * .2;
-      bgGrad("#250a3a", "#07020d", .3, .1);
-      // vessel and plasma
-      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(cx, cy, rx + 16, ry + 16, 0, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1;
-      var pg = ctx.createRadialGradient(cx, cy, 4, cx, cy, ry); pg.addColorStop(0, "rgba(255,240,255,.95)"); pg.addColorStop(.35, "rgba(240,171,252,.75)"); pg.addColorStop(1, "rgba(168,85,247,0)"); ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 6.283); ctx.fill();
-      this.p.forEach(function (p) { var a = p.a + t * p.s; ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rx * p.r, cy + Math.sin(a) * ry * p.r, 1.6, 0, 6.283); ctx.fill(); });
-      // zoomed tungsten wall
-      var bx0 = W * .58, bx1 = W * .95, by0 = H * .08, by1 = H * .55; ctx.strokeStyle = "rgba(226,232,240,.4)"; ctx.strokeRect(bx0, by0, bx1 - bx0, by1 - by0);
-      ctx.beginPath(); ctx.moveTo(cx + rx + 16, cy - 20); ctx.lineTo(bx0, by0); ctx.moveTo(cx + rx + 16, cy + 20); ctx.lineTo(bx0, by1); ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
-      var nx = 7, ny = 9, sx = (bx1 - bx0) / (nx + 1), sy = (by1 - by0) / (ny + 1);
-      for (var j = 1; j <= ny; j++) for (var i = 1; i <= nx; i++) { var k = i + "_" + j, d = this.dis[k], x = bx0 + i * sx + (j % 2) * sx * .5 - sx * .25, y = by0 + j * sy;
-        if (d) { var a = cl((t - d.t) / .6, 0, 1); ctx.strokeStyle = "rgba(250,204,21,.6)"; ctx.beginPath(); ctx.arc(x, y, 6, 0, 6.283); ctx.stroke(); ball(x + d.dx * ease(a), y + d.dy * ease(a), 6, "#cbd5e1"); } else ball(x, y, 6.5, "#94a3b8"); }
-      if (Math.random() < dt * 1.8) { var ti = 1 + Math.floor(Math.random() * nx), tj = 1 + Math.floor(Math.random() * ny); this.hits.push({ t: t, i: ti, j: tj, y0: cy + (Math.random() - .5) * ry }); }
-      this.hits = this.hits.filter(function (h) { var a = (t - h.t) / .5, x = bx0 + h.i * sx + (h.j % 2) * sx * .5 - sx * .25, y = by0 + h.j * sy; if (a >= 1) { self.nh++; var k = h.i + "_" + h.j; if (!self.dis[k]) self.dis[k] = { t: t, dx: (Math.random() - .5) * sx * .9, dy: (Math.random() - .5) * sy * .9 }; if (Math.random() < .4) self.he.push({ x: x + (Math.random() - .5) * sx, y: y + (Math.random() - .5) * sy, t: t }); glow(x, y, 30, "rgba(250,204,21,1)", .7); return false; }
-        var px = lerp(cx + rx, x, a), py = lerp(h.y0, y, a); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - 14, py - 3); ctx.lineTo(px, py); ctx.stroke(); ctx.lineWidth = 1; return true; });
-      this.he.forEach(function (b) { var r = 3 + Math.min(9, (t - b.t) * 3); ctx.strokeStyle = "rgba(186,230,253,.8)"; ctx.fillStyle = "rgba(186,230,253,.15)"; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 6.283); ctx.fill(); ctx.stroke(); });
-      ctx.fillStyle = "rgba(226,232,240,.85)"; ctx.font = "600 11px system-ui"; ctx.fillText("tungsten wall", bx0 + 4, by1 + 15); ctx.fillText("D–T plasma", cx - 30, cy + ry + 34);
-      return [String(this.nh), String(this.he.length)]; } });
+  // 11 · Functional smart materials: a shape-memory lattice switching phase under a stimulus, an actuator bending and recovering
+  S.push({ n: "Functional smart materials", t: "Materials that sense, respond and recover", d: "Heat or a field switches the crystal between two phases; the change bends an actuator and the material snaps back to its remembered shape.", go: "./#programs", c: "#22d3ee",
+    l: ["Stimulus", "Shape recovered"], init: function () { var r = R(91); this.j = []; for (var i = 0; i < 80; i++) this.j.push(r() * 6.283); },
+    draw: function (t) { var self = this, cyc = 6, ph = (t % cyc) / cyc, s = ph < .5 ? ease(ph / .35) : 1 - ease((ph - .5) / .35), cx = W * .3, cy = H * .3, nx = 7, ny = 7, a = Math.min(W, H) * .052, shear = (1 - s) * .55, i, j;
+      bgGrad("#06283a", "#020a12", .3, .1);
+      // stimulus glow (heat / field)
+      var hot = "rgba(" + Math.round(lerp(34, 251, s)) + "," + Math.round(lerp(211, 146, s)) + "," + Math.round(lerp(238, 60, s)) + ",1)";
+      glow(cx, cy, a * 6, hot, .18 + .2 * s);
+      for (i = 0; i < 9; i++) { var fy = cy - a * 4 + i * a, fl = (t * 60 + i * 40) % (W * .5); ctx.strokeStyle = "rgba(253,230,138," + (.08 + .25 * s) + ")"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(W * .04 + fl * .2, fy); ctx.lineTo(W * .04 + fl * .2 + 18, fy); ctx.stroke(); }
+      // lattice: cubic (austenite) when stimulated, sheared twins (martensite) when cool
+      var P = []; for (j = 0; j < ny; j++) { P.push([]); for (i = 0; i < nx; i++) { var tw = (Math.floor(j / 2) % 2 ? -1 : 1), x = cx + (i - (nx - 1) / 2) * a + (j - (ny - 1) / 2) * a * shear * tw * .5, y = cy + (j - (ny - 1) / 2) * a; P[j].push([x + Math.sin(t * 6 + self.j[(i + j * nx) % 80]) * 1.4, y]); } }
+      ctx.strokeStyle = "rgba(103,232,249,.25)"; ctx.lineWidth = 1.2;
+      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var p = P[j][i]; if (i < nx - 1) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(P[j][i + 1][0], P[j][i + 1][1]); ctx.stroke(); } if (j < ny - 1) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(P[j + 1][i][0], P[j + 1][i][1]); ctx.stroke(); } }
+      var col = s > .5 ? "#67e8f9" : "#f0abfc";
+      for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var q = P[j][i]; ball(q[0], q[1], a * .22, (i + j) % 2 ? col : "#e2e8f0"); }
+      ctx.fillStyle = "rgba(226,232,240,.85)"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(s > .5 ? "austenite (hot)" : "martensite twins (cool)", cx, cy + a * 4.4); ctx.textAlign = "left";
+      // actuator strip bending with the phase
+      var bx = W * .66, by = H * .52, L = H * .4, curl = (1 - s) * 1.25; ctx.lineCap = "round";
+      ctx.fillStyle = "#334155"; ctx.fillRect(bx - 24, by, 48, 12);
+      var pts = []; for (i = 0; i <= 24; i++) { var u = i / 24, ang = -Math.PI / 2 + curl * u; pts.push(i ? [pts[i - 1][0] + Math.cos(ang) * L / 24, pts[i - 1][1] + Math.sin(ang) * L / 24] : [bx, by]); }
+      for (i = 1; i < pts.length; i++) { var g = i / pts.length; ctx.strokeStyle = "rgb(" + Math.round(lerp(34, 232, g)) + "," + Math.round(lerp(211, 121, g)) + "," + Math.round(lerp(238, 249, g)) + ")"; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+      var tip = pts[pts.length - 1]; glow(tip[0], tip[1], 26, "rgba(232,121,249,1)", .5); ball(tip[0], tip[1], 8, "#f0abfc");
+      ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - L); ctx.stroke(); ctx.setLineDash([]); ctx.lineCap = "butt";
+      ctx.fillStyle = "rgba(226,232,240,.85)"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; ctx.fillText("remembered shape", bx, by - L - 10); ctx.fillText("actuator", bx, by + 30); ctx.textAlign = "left";
+      return [Math.round(lerp(25, 85, s)) + " °C", Math.round(s * 100) + " %"]; } });
   // 12 · AI agents: closed design–simulate–test–learn loop, candidates improving on a Pareto plot
   S.push({ n: "AI agents for autonomous discovery", t: "A self-driving simulation lab", d: "An AI agent designs a candidate, simulates it, checks it and learns; every loop pushes the best result toward the frontier.", go: "./#programs", c: "#60a5fa",
     l: ["Candidates", "Best score"], init: function () { var r = R(71); this.r = r; this.pts = []; this.best = 0; },
