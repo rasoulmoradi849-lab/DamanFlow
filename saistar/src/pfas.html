@@ -1,0 +1,335 @@
+<!--TITLE PFAS destruction: breaking "forever chemicals" for good | SaiStar Program 10 -->
+<!--SEARCH ψ*lab Program 10, PFAS destruction: how electrochemical oxidation, hydrated electrons from UV/sulfite and plasma break the carbon–fluorine bonds of per- and polyfluoroalkyl substances such as PFOA and PFOS, why complete defluorination and fluoride mass balance matter, and how a concentrate-then-destroy treatment train cleans groundwater to the EPA limit of 4 ng/L, with animated illustrations and first-principles, machine-learned-potential and plume models. -->
+<style>
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:12px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.hy{background:radial-gradient(1100px 520px at 85% -10%,rgba(244,114,182,.12),transparent 60%),radial-gradient(900px 520px at 0% 110%,rgba(52,211,153,.12),transparent 60%),#030c14;color:#e3eef6}
+.hy .intro h2{color:#fff}.hy .intro p{color:#9fb6c8}.hy .kicker{color:#7dd3fc}
+.glass{border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);padding:20px}
+.glass canvas{display:block;width:100%;border-radius:16px;background:#050f18}
+.glass .cap{margin:0 0 14px;color:#c4d6e4;font-size:16px;min-height:2.8em}
+.glass .fine{margin:12px 0 0;font-size:13.5px;color:#86a0b4}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;background:linear-gradient(160deg,rgba(125,211,252,.12),rgba(255,255,255,.02))}
+.kpis b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,#e0f2fe,#7dd3fc 45%,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:8px;font-size:14.5px;color:#9fb6c8}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl button{background:rgba(255,255,255,.05);color:#e3eef6;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:linear-gradient(90deg,#7dd3fc,#38bdf8);color:#03121d;border-color:transparent;font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+.ctl .sp{flex:1}
+.ctl label{font-size:14.5px;color:#c4d6e4;display:flex;align-items:center;gap:10px;flex:1;min-width:240px}
+.ctl input[type=range]{flex:1;accent-color:#7dd3fc}
+.ctl .val{font:600 15px 'Geist Mono',monospace;color:#e0f2fe;min-width:70px;text-align:right}
+.eq{font:500 16px 'Geist Mono',monospace;color:#e0f2fe;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;white-space:nowrap}
+.eq small{color:#86a0b4;font-size:13px;margin-left:12px}
+.levers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:center}
+.lv{display:grid;gap:10px}
+.lv button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.04);color:#e3eef6;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.lv button[aria-pressed="true"]{border-color:#7dd3fc;background:rgba(125,211,252,.1)}
+.lv button:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+.lv .bx{width:22px;height:22px;border-radius:7px;border:1.5px solid #7dd3fc;display:grid;place-items:center;font-size:14px;color:#03121d}
+.lv button[aria-pressed="true"] .bx{background:#7dd3fc}
+.lv b{display:block;font-size:15.5px}.lv small{display:block;color:#9fb6c8;font-size:13.5px;margin-top:2px}
+.lv em{font:600 14px 'Geist Mono',monospace;font-style:normal;color:#6ee7b7}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.look .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.look .card h3{color:#fff}.look .card p{color:#9fb6c8}.look .card .ico{color:#7dd3fc}
+.look .card a{color:#7dd3fc;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#9fb6c8}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.cite{border-left:3px solid #7dd3fc;padding:6px 0 6px 16px;color:#9fb6c8;font-size:14.5px;margin-top:22px}
+.cite li{margin:4px 0}
+.hy .note{color:#9fb6c8}.hy .note a.more{color:#7dd3fc}
+@media(max-width:980px){.sysfacts{margin-top:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.levers,.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.glass{padding:14px}.kpis b{font-size:24px}.eq{font-size:13.5px}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 10 · PFAS destruction</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 10 · emerging</span>
+    <h1>PFAS destruction: breaking "forever chemicals" for good</h1>
+    <p class="sub">PFAS are thousands of man-made chemicals held together by carbon–fluorine bonds, among the strongest in chemistry. They resist heat, water and microbes, so they stay in groundwater and in people for years. Filters can catch them, but that only moves the problem. This program designs treatments that break every C–F bond, leaving harmless fluoride and CO₂.</p>
+    <div class="ctas"><a class="btn grad" href="#unzip">Watch a molecule unzip</a><a class="btn line" href="#train">Concentrate, then destroy</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Problem</dt><dd>PFOA, PFOS and related compounds in drinking water, soil, foam-fighting sites and spent filters</dd></div>
+    <div><dt>Goal</dt><dd>Complete defluorination: every fluorine released as fluoride, no shorter PFAS left behind</dd></div>
+    <div><dt>Routes</dt><dd>Electrochemical oxidation, reduction by hydrated electrons, plasma, hydrothermal and supercritical water</dd></div>
+    <div><dt>Our tools</dt><dd>DFT reaction pathways, reactive ML potentials, catalyst screening, plume and treatment-train models</dd></div>
+  </dl>
+</div></section>
+
+<section class="band hy"><div class="wrap">
+  <div class="kpis">
+    <div><b>4 ng/L</b><span>EPA drinking-water limit for PFOA and for PFOS, set in 2024: about four parts per trillion</span></div>
+    <div><b>15 F</b><span>Fluorine atoms on one PFOA molecule; all must leave as fluoride for complete destruction</span></div>
+    <div><b>$6.5 M</b><span>EPA research call on PFAS destruction technologies, applications due January 20, 2027</span></div>
+    <div><b>1,000s</b><span>Distinct PFAS chemicals in commerce, so a treatment must work on whole families, not one compound</span></div>
+  </div>
+</div></section>
+
+<section class="band hy" id="unzip"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · molecular scale</span><h2>Unzipping a PFOA molecule</h2></div><p>Many destruction routes first knock off the acid head group, then peel the chain back one CF₂ unit at a time, releasing fluoride ions and CO₂. If the process stalls, what is left is not harmless: it is a shorter PFAS, often more mobile in water.</p></div>
+  <div class="glass">
+    <div class="ctl">
+      <button type="button" data-m="full" aria-pressed="true">Complete destruction</button>
+      <button type="button" data-m="part" aria-pressed="false">Incomplete: by-products</button>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="mz" role="img" aria-label="A perfluorooctanoic acid molecule: a zigzag chain of eight carbon atoms, fourteen fluorine atoms on the chain and one more at the tip, and a carboxylic acid head. The head breaks off as carbon dioxide, then carbon–fluorine units peel away one by one, releasing green fluoride ions, while a counter tracks fluoride recovered. In the incomplete case the process stops halfway and a shorter red perfluoro chain remains."></canvas>
+    <ul class="legend"><li><i style="background:#94a3b8"></i>C</li><li><i style="background:#f472b6"></i>F (bound)</li><li><i style="background:#ef4444"></i>O</li><li><i style="background:#4ade80"></i>F⁻ released</li><li><i style="background:#e5e7eb"></i>CO₂</li></ul>
+    <p class="fine">Schematic of a stepwise "unzipping" pathway reported for several destruction routes; real mechanisms branch and depend on the method. Fluoride mass balance, the share of fluorine recovered as F⁻, is the usual test of completeness.</p>
+  </div>
+</div></section>
+
+<section class="band hy" id="routes"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Interactive · three routes</span><h2>Three ways to break a <span style="white-space:nowrap">C–F</span> bond</h2></div><p>Each route attacks the molecule differently, and each has a weakness: energy use, electrode cost, sensitivity to the water matrix, or stalling at short chains. Predicting which works for a given waste stream is where simulation saves years of bench tests.</p></div>
+  <div class="glass">
+    <div class="ctl">
+      <button type="button" data-r="eo" aria-pressed="true">Electrochemical oxidation</button>
+      <button type="button" data-r="red" aria-pressed="false">Hydrated electrons (UV/sulfite)</button>
+      <button type="button" data-r="pl" aria-pressed="false">Plasma at bubbles</button>
+    </div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="rt" role="img" aria-label="Animated reactors. Electrochemical oxidation: PFAS molecules drift to an anode and break, releasing fluoride. Hydrated electrons: an ultraviolet lamp makes electrons in water that attack the molecules. Plasma: PFAS gather at rising gas bubbles where an electric discharge breaks them."></canvas>
+    <p class="fine">Schematic. Our work: reaction energies and barriers from first principles, reactive machine-learned potentials for the molecule–surface and molecule–water steps, and screening of electrode and catalyst materials.</p>
+  </div>
+</div></section>
+
+<section class="band hy" id="train"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · site scale</span><h2>Concentrate, then destroy</h2></div><p>Groundwater carries PFAS at parts per trillion, far too dilute to destroy directly at low cost. A treatment train first concentrates them, by foam fractionation, ion exchange or membranes, then destroys the small concentrated stream. Our plume models from Program 4 tell you how much water to pump, for how long.</p></div>
+  <div class="glass">
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="tr" role="img" aria-label="A PFAS plume in an aquifer is pumped to the surface. Water flows through a foam-fractionation column where bubbles carry PFAS to a small foam stream; clean water leaves on one side, and the concentrated foam goes to a destruction reactor where red PFAS turn into green fluoride and carbon dioxide. Readouts show concentrations before and after."></canvas>
+    <ul class="legend"><li><i style="background:#f43f5e"></i>PFAS</li><li><i style="background:#38bdf8"></i>Treated water</li><li><i style="background:#4ade80"></i>F⁻</li><li><i style="background:#e5e7eb"></i>CO₂</li></ul>
+    <p class="fine">Schematic; concentrations are illustrative. Real influent, removal and volume reduction depend on the site, the PFAS mix and the concentration step.</p>
+  </div>
+</div></section>
+
+<section class="band hy"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Our approach</span><h2>From bond to site cleanup</h2></div><p>Three connected models, so that chemistry choices are judged by what they do at a real site.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">⚛</div><h3>Bonds: pathways</h3><p>DFT and reactive machine-learned potentials map how PFAS break at electrodes, catalysts and plasma interfaces, and where short-chain by-products form.</p><a href="ml-potentials.html">Machine-learned potentials →</a></article>
+    <article class="card"><div class="ico">⚗</div><h3>Reactor: screening</h3><p>Rank electrode and catalyst materials and operating conditions by defluorination per unit energy, across PFAS families and water chemistry.</p><a href="./#programs">All programs →</a></article>
+    <article class="card"><div class="ico">⌖</div><h3>Site: plume and train</h3><p>Aquifer transport of PFAS with uncertainty, tied to the size and run time of the concentrate-and-destroy train.</p><a href="enhanced-weathering.html">Program 4 reactive transport →</a></article>
+  </div>
+  <ol class="cite">
+    <li>U.S. EPA (2024). PFAS National Primary Drinking Water Regulation: maximum contaminant levels of 4.0 ng/L for PFOA and PFOS.</li>
+    <li>U.S. EPA (2026). Research grants for PFAS destruction technologies in environmental media and waste streams; applications due January 20, 2027.</li>
+    <li>Trang, B. et al. (2022). Low-temperature mineralization of perfluorocarboxylic acids. <i>Science</i> 377, 839–845.</li>
+    <li>DoD SERDP and ESTCP. PFAS treatment and destruction program area.</li>
+  </ol>
+  <p class="note">Program 10 is at concept stage (TRL 2 → 4) and open to partners: water utilities, remediation firms, technology developers and military-site programs. <a class="more" href="./#contact">Contact ψ*lab</a> · <a class="more" href="./#programs">All programs</a></p>
+</div></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function text(ctx, s, x, y, size, col, align, weight, font) { ctx.font = (weight || 500) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+  function glow(ctx, x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function bg(ctx, W, H) { var g = ctx.createRadialGradient(W * .7, -40, 20, W * .5, H * .4, W); g.addColorStop(0, "#0c2236"); g.addColorStop(1, "#040b13"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  function Anim(cv, W, H, draw, opts) {
+    opts = opts || {}; var self = this; cv.style.aspectRatio = W + " / " + H;
+    this.ctx = cv.getContext("2d"); this.t = reduce ? (opts.still || 30) : 0; this.visible = false; this.raf = 0;
+    function size() { var w = cv.clientWidth || W, d = Math.min(devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, (opts.minW || 560) / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); self.render(); }
+    this.render = function () { self.ctx.setTransform(self.S, 0, 0, self.S, 0, 0); self.ctx.lineWidth = 1; self.ctx.globalAlpha = 1; self.ctx.setLineDash([]); draw(self.ctx, self); };
+    this.kick = function () {
+      if (self.raf || reduce || !self.visible || document.hidden) { if (reduce) self.render(); return; }
+      var last = null; self.raf = requestAnimationFrame(function f(ts) {
+        if (!self.visible || document.hidden) { self.raf = 0; return; }
+        if (last !== null) self.t += Math.min(.05, (ts - last) / 1000); last = ts; self.render(); self.raf = requestAnimationFrame(f);
+      });
+    };
+    addEventListener("resize", size); document.addEventListener("visibilitychange", this.kick);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .05 }).observe(cv);
+    size();
+  }
+  function h2(ctx, x, y, s, a) { ctx.globalAlpha = a; glow(ctx, x, y, 16 * s, "rgba(224,242,254,.9)", .5 * a); ctx.globalAlpha = a; ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(x - 4 * s, y, 4.2 * s, 0, 6.283); ctx.arc(x + 4 * s, y, 4.2 * s, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+
+  function poly(pts) { var L = [0]; for (var i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts: pts, L: L, len: L[L.length - 1] }; }
+  function at(p, s) { var d = clamp(s, 0, 1) * p.len, j = 1; while (j < p.L.length - 1 && p.L[j] < d) j++; var f = (d - p.L[j - 1]) / (p.L[j] - p.L[j - 1] || 1); return [lerp(p.pts[j - 1][0], p.pts[j][0], f), lerp(p.pts[j - 1][1], p.pts[j][1], f)]; }
+  function ball(ctx, x, y, r, col, a) { ctx.globalAlpha = a == null ? 1 : a; var g = ctx.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); g.addColorStop(0, "#fff"); g.addColorStop(.25, col); g.addColorStop(1, col); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function fion(ctx, x, y, s, a) { glow(ctx, x, y, 14 * s, "rgba(74,222,128,.9)", .5 * a); ball(ctx, x, y, 5.5 * s, "#4ade80", a); }
+  function co2(ctx, x, y, s, a) { ctx.globalAlpha = a; ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(x - 7 * s, y, 3.6 * s, 0, 6.283); ctx.arc(x + 7 * s, y, 3.6 * s, 0, 6.283); ctx.fill(); ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.arc(x, y, 4.2 * s, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function pfas(ctx, x, y, s, a, rot) { // small perfluoro chain icon
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.globalAlpha = a; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2 * s; ctx.beginPath();
+    for (var i = 0; i < 4; i++) { var px = (i - 1.5) * 9 * s, py = (i % 2 ? -4 : 4) * s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    for (i = 0; i < 4; i++) { px = (i - 1.5) * 9 * s; py = (i % 2 ? -4 : 4) * s; ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.arc(px, py - 7 * s, 2.6 * s, 0, 6.283); ctx.arc(px, py + 7 * s, 2.6 * s, 0, 6.283); ctx.fill(); ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(px, py, 3.4 * s, 0, 6.283); ctx.fill(); }
+    ctx.restore(); ctx.globalAlpha = 1; ctx.lineWidth = 1;
+  }
+
+  // ===== 1. unzip =====
+  (function () {
+    var root = document.querySelector("#unzip"); if (!root) return;
+    var cap = root.querySelector(".cap"), mode = "full", btns = [].slice.call(root.querySelectorAll(".ctl button")), last = "", t0 = 0;
+    var W = 1000, H = 400, C = []; for (var i = 0; i < 8; i++) C.push({ x: 170 + i * 92, y: 170 + (i % 2 ? -24 : 24) });
+    var P = 17, TH = 1.6, T0 = 2.8, DT = 1.35;
+    function tUnit(i) { return T0 + (6 - i) * DT; }                       // chain unit i (0..6) leaves at this time
+    function nDone(m) { return m === "full" ? 7 : 4; }
+    var A = new Anim(root.querySelector("canvas.mz"), W, H, function (ctx, A) {
+      var u = A.u, t = reduce ? 14 : (A.t - t0) % P, gone = function (i) { return i >= 7 - nDone(mode) && t > tUnit(i); };
+      bg(ctx, W, H);
+      var released = 0, k, ph;
+      // backbone
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 4;
+      for (i = 0; i < 7; i++) { var a = C[i], b = C[i + 1], headGone = t > TH; if ((i + 1 === 7 && headGone) || gone(i + 1) || gone(i)) continue; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      ctx.lineWidth = 1;
+      var shortLeft = mode === "part" && t > tUnit(3) + 1;
+      // chain carbons + fluorines
+      for (i = 0; i < 7; i++) {
+        var c = C[i], up = i % 2 ? -1 : 1, fs = [[c.x - 14, c.y + up * 44], [c.x + 14, c.y + up * 44]]; if (i === 0) fs = [[c.x - 44, c.y + 10], [c.x - 26, c.y + 44], [c.x - 26, c.y - 30]];
+        if (gone(i)) {
+          var dt = t - tUnit(i);
+          fs.forEach(function (f, j) { var n = released, tx = 640 + (n % 8) * 34, ty = H - 58 + Math.floor(n / 8) * 30, e = ease(dt / 1.1); fion(ctx, lerp(f[0], tx, e), lerp(f[1], ty, e) - Math.sin(e * 3.14) * 40, 1, 1); if (dt < .4) { ctx.strokeStyle = "rgba(253,224,71," + (1 - dt / .4) + ")"; ctx.beginPath(); ctx.arc(f[0], f[1], 10 + dt * 40, 0, 6.283); ctx.stroke(); } released++; });
+          if (dt < 3) co2(ctx, c.x + dt * 18, c.y - dt * 60, 1.1, clamp(1 - dt / 3, 0, 1));
+          continue;
+        }
+        var col = shortLeft ? "#f43f5e" : "#f472b6";
+        fs.forEach(function (f) { ctx.strokeStyle = "rgba(244,114,182,.6)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(f[0], f[1]); ctx.stroke(); ctx.lineWidth = 1; ball(ctx, f[0] + Math.sin(A.t * 6 + i) * .8, f[1], 9, col); });
+        if (shortLeft) glow(ctx, c.x, c.y, 50, "rgba(244,63,94,.7)", .35);
+        ball(ctx, c.x, c.y, 12, "#94a3b8");
+      }
+      // head COOH
+      var h = C[7];
+      if (t <= TH) { ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(h.x + 10, h.y - 44); ctx.moveTo(h.x, h.y); ctx.lineTo(h.x + 46, h.y + 10); ctx.stroke(); ctx.lineWidth = 1; ball(ctx, h.x, h.y, 12, "#94a3b8"); ball(ctx, h.x + 10, h.y - 46, 10, "#ef4444"); ball(ctx, h.x + 48, h.y + 10, 10, "#ef4444"); ball(ctx, h.x + 64, h.y + 22, 5, "#e5e7eb"); text(ctx, "COOH", h.x + 30, h.y + 46, 13 * u, "#fca5a5", "center", 600, MONO); }
+      else { var d2 = t - TH; if (d2 < 3) co2(ctx, h.x + 20 + d2 * 40, h.y - d2 * 50, 1.3, clamp(1 - d2 / 3, 0, 1)); if (d2 < .5) glow(ctx, h.x, h.y, 60, "rgba(253,224,71,.9)", 1 - d2 / .5); }
+      // tray + counter
+      ctx.strokeStyle = "rgba(74,222,128,.35)"; ctx.setLineDash([4, 5]); ctx.beginPath(); ctx.roundRect(620, H - 80, 300, 70, 14); ctx.stroke(); ctx.setLineDash([]);
+      text(ctx, "fluoride (F⁻) recovered", 620, H - 94, 13 * u, "#86efac", "left", 600);
+      var pct = Math.round(released / 15 * 100);
+      text(ctx, released + " / 15 F  ·  " + pct + "%", 40, 40, 22 * Math.min(u, 1.3), pct === 100 ? "#4ade80" : "#fde68a", "left", 700, MONO);
+      text(ctx, "defluorination", 40, 70, 13 * u, "#9fb6c8", "left", 500);
+      if (shortLeft) text(ctx, "short-chain perfluoro fragment left behind", C[1].x, 300, 14 * u, "#fda4af", "center", 700);
+      // captions
+      ph = t < TH ? "PFOA: a chain of eight carbons wrapped in fifteen fluorines, with an acid head that makes it dissolve in water." :
+        t < T0 ? "Step 1: the acid head breaks off as CO₂, leaving a reactive perfluoro chain." :
+        t < tUnit(7 - nDone(mode)) + 1 ? "Step 2: CF₂ units peel off one at a time; each releases its fluorines as harmless fluoride ions." :
+        mode === "full" ? "All 15 fluorines recovered as fluoride: the molecule is fully mineralized to F⁻ and CO₂." : "The process stalled halfway. What remains is a shorter perfluoro chain, still persistent and more mobile in groundwater.";
+      if (ph !== last) { last = ph; cap.textContent = ph; }
+    }, { still: 14, minW: 720 });
+    btns.forEach(function (b) { b.addEventListener("click", function () { mode = b.dataset.m; btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); t0 = A.t; if (reduce) A.render(); }); });
+  })();
+
+  // ===== 2. routes =====
+  (function () {
+    var root = document.querySelector("#routes"); if (!root) return;
+    var cap = root.querySelector(".cap"), mode = "eo", btns = [].slice.call(root.querySelectorAll(".ctl button"));
+    var CAPS = { eo: "Electrochemical oxidation: PFAS anions migrate to a high-potential anode, such as boron-doped diamond, and lose electrons there. Robust for concentrated streams; electrodes are costly and short chains react slowly.",
+      red: "Hydrated electrons: UV light on sulfite makes free electrons in water that cut C–F bonds directly. Strong on many PFAS, but sensitive to oxygen, nitrate and other species that scavenge the electrons.",
+      pl: "Plasma at bubbles: PFAS are surfactants and gather at gas–water surfaces, right where an electric discharge strikes. Fast for long chains; shorter, more soluble chains reach the bubbles less." };
+    var W = 1000, H = 440, r = rng(9), M = [], F = [], E = [], B = [], lastT = null;
+    function spawn(m) { m.x = mode === "eo" ? 150 + r() * 420 : 140 + r() * 720; m.y = mode === "pl" ? 300 + r() * 120 : mode === "red" ? 260 + r() * 160 : 90 + r() * 320; m.st = 0; m.tb = 0; m.rot = r() * 6; m.b = -1; m.vx = (r() - .5) * 20; m.vy = (r() - .5) * 20; }
+    for (var i = 0; i < 9; i++) { M.push({}); spawn(M[i]); }
+    function breakM(m, t) { m.st = 1; m.tb = t; for (var k = 0; k < 4; k++) F.push({ x: m.x, y: m.y, vx: (r() - .5) * 120, vy: (r() - .5) * 120, t: t, c: k < 3 }); }
+    function reset() { M.forEach(spawn); F.length = 0; E.length = 0; B.length = 0; }
+    var A = new Anim(root.querySelector("canvas.rt"), W, H, function (ctx, A) {
+      var u = A.u, t = A.t, dt = lastT === null ? 0 : clamp(t - lastT, 0, .05); lastT = t;
+      var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#082238"); g.addColorStop(1, "#04121f"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (mode === "eo") {
+        ctx.fillStyle = "#334155"; ctx.fillRect(860, 40, 34, 380); ctx.fillStyle = "#475569"; ctx.fillRect(100, 40, 26, 380);
+        glow(ctx, 860, 230, 120, "rgba(125,211,252,.6)", .25);
+        text(ctx, "anode (+)", 877, 26, 13 * u, "#7dd3fc", "center", 700, MONO); text(ctx, "cathode (−)", 113, 26, 13 * u, "#94a3b8", "center", 700, MONO);
+        for (i = 0; i < 6; i++) { var f = (t * .6 + i / 6) % 1; ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(lerp(877, 113, f), 8 + Math.sin(f * 30) * 1.5, 3, 0, 6.283); ctx.fill(); }
+        ctx.strokeStyle = "rgba(253,224,71,.3)"; ctx.beginPath(); ctx.moveTo(877, 40); ctx.lineTo(877, 8); ctx.lineTo(113, 8); ctx.lineTo(113, 40); ctx.stroke();
+        for (i = 0; i < 10; i++) { var oy = 60 + ((i * 41 + t * 30) % 340); ball(ctx, 846 - (i % 3) * 8, oy, 3.5, "#a5f3fc", .8); }
+        text(ctx, "•OH", 820, 420, 12 * u, "#a5f3fc", "center", 600, MONO);
+      } else if (mode === "red") {
+        ctx.fillStyle = "rgba(196,181,253,.9)"; ctx.beginPath(); ctx.roundRect(140, 40, 720, 22, 11); ctx.fill(); glow(ctx, 500, 51, 380, "rgba(167,139,250,.5)", .35);
+        text(ctx, "UV lamp · sulfite in water", 500, 82, 13 * u, "#c4b5fd", "center", 700, MONO);
+        if (r() < dt * 7) E.push({ x: 160 + r() * 680, y: 70, vx: (r() - .5) * 30, vy: 60 + r() * 50, t: t });
+      } else {
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(492, 20, 16, 90); glow(ctx, 500, 120, 90, "rgba(216,180,254,.8)", .4 + .3 * Math.sin(t * 9));
+        text(ctx, "high-voltage electrode", 520, 30, 13 * u, "#d8b4fe", "left", 700, MONO);
+        if (r() < dt * 3) B.push({ x: 180 + r() * 640, y: H + 20, r: 12 + r() * 14, vy: 50 + r() * 30, t: t, popped: 0 });
+        ctx.fillStyle = "#64748b"; ctx.fillRect(150, H - 12, 700, 6); text(ctx, "gas in", 150, H - 24, 12 * u, "#94a3b8", "left", 600, MONO);
+      }
+      // bubbles
+      B.forEach(function (b) { if (b.popped) return; b.y -= b.vy * dt; b.x += Math.sin(t * 2 + b.r) * .3; ctx.strokeStyle = "rgba(186,230,253,.7)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1;
+        if (b.y < 160) { b.popped = t; ctx.strokeStyle = "rgba(233,213,255,.95)"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(500, 110); var lx = 500, ly = 110; for (var k = 0; k < 5; k++) { lx = lerp(lx, b.x, .35) + (r() - .5) * 20; ly = lerp(ly, b.y, .35); ctx.lineTo(lx, ly); } ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.lineWidth = 1; glow(ctx, b.x, b.y, 60, "rgba(233,213,255,.9)", .9);
+          M.forEach(function (m) { if (m.b === B.indexOf(b) && !m.st) breakM(m, t); }); } });
+      // electrons
+      E.forEach(function (e) { e.x += e.vx * dt; e.y += e.vy * dt; if (e.y > H || e.dead) return; glow(ctx, e.x, e.y, 10, "rgba(103,232,249,.9)", .6); ctx.fillStyle = "#67e8f9"; ctx.beginPath(); ctx.arc(e.x, e.y, 3, 0, 6.283); ctx.fill(); text(ctx, "e⁻", e.x + 6, e.y - 6, 10 * u, "#67e8f9", "left", 600, MONO);
+        M.forEach(function (m) { if (!m.st && Math.hypot(m.x - e.x, m.y - e.y) < 22) { breakM(m, t); e.dead = 1; } }); });
+      // molecules
+      M.forEach(function (m, idx) {
+        if (m.st) { if (t - m.tb > 2.2) spawn(m); return; }
+        if (mode === "eo") { m.vx = lerp(m.vx, 110 + (idx % 3) * 25, dt * 2); m.x += m.vx * dt; m.y += Math.sin(t + idx) * .3; if (m.x > 840) breakM(m, t); }
+        else if (mode === "red") { m.x += Math.sin(t * .7 + idx) * .4; m.y -= 6 * dt; if (m.y < 100) m.y = 100; }
+        else { if (m.b < 0) { var best = -1, bd = 60; B.forEach(function (b, bi) { if (!b.popped && b.y < H) { var d = Math.hypot(b.x - m.x, b.y - m.y); if (d < bd) { bd = d; best = bi; } } }); if (best >= 0) m.b = best; m.y -= 4 * dt; m.x += Math.sin(t + idx) * .3; }
+          else { var b = B[m.b]; if (!b || b.popped) { m.b = -1; } else { var ang = idx * 1.7; m.x = lerp(m.x, b.x + Math.cos(ang) * b.r, .2); m.y = lerp(m.y, b.y + Math.sin(ang) * b.r, .2); m.rot = ang; } } }
+        pfas(ctx, m.x, m.y, 1.15, 1, m.rot + Math.sin(t * 2 + idx) * .2);
+      });
+      // fragments
+      F.forEach(function (p) { var a = t - p.t; if (a > 2) return; var x = p.x + p.vx * a * (1 - a / 4), y = p.y + p.vy * a * (1 - a / 4) - (p.c ? 0 : a * 30); if (p.c) fion(ctx, x, y, .9, 1 - a / 2); else co2(ctx, x, y, .9, 1 - a / 2); });
+      if (F.length > 200) F.splice(0, 100); if (E.length > 300) E.splice(0, 150); if (B.length > 60) { B.splice(0, 30); M.forEach(function (m) { m.b = -1; }); }
+    }, { still: 6, minW: 720 });
+    function setM(m) { mode = m; cap.textContent = CAPS[m]; btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.r === m ? "true" : "false"); }); reset(); A.render(); }
+    btns.forEach(function (b) { b.addEventListener("click", function () { setM(b.dataset.r); }); });
+    setM("eo");
+  })();
+
+  // ===== 3. treatment train =====
+  (function () {
+    var root = document.querySelector("#train"); if (!root) return;
+    var cap = root.querySelector(".cap"), last = "";
+    var W = 1000, H = 480, r = rng(41);
+    var P1 = [[330, 380], [330, 150], [400, 150], [470, 200]];
+    var red = poly(P1.concat([[500, 190], [500, 70], [520, 40], [620, 40], [700, 70], [760, 80]]));
+    var blue = poly(P1.concat([[500, 220], [500, 240], [560, 250], [960, 250]]));
+    var CAPS = ["A PFAS plume spreads through the aquifer from a source zone, such as a firefighting-foam training site.", "Pumped groundwater enters a foam-fractionation column: rising air bubbles collect PFAS, which are surfactants.", "Clean water leaves the column; the PFAS-rich foam is only a small fraction of the volume.", "The concentrated foam goes to the destruction reactor, where PFAS become fluoride and CO₂."];
+    var dots = []; for (var i = 0; i < 46; i++) dots.push({ o: r(), red: r() < .4, j: (r() - .5) * 8 });
+    var pl = []; for (i = 0; i < 40; i++) pl.push({ x: 80 + r() * 300, y: 330 + r() * 100, p: r() * 6 });
+    new Anim(root.querySelector("canvas.tr"), W, H, function (ctx, A) {
+      var u = A.u, t = A.t, ph = Math.floor((t / 5) % 4);
+      if (CAPS[ph] !== last) { last = CAPS[ph]; cap.textContent = last; }
+      ctx.fillStyle = "#0a1a2a"; ctx.fillRect(0, 0, W, 280); var gg = ctx.createLinearGradient(0, 280, 0, H); gg.addColorStop(0, "#5a4632"); gg.addColorStop(1, "#2c2219"); ctx.fillStyle = gg; ctx.fillRect(0, 280, W, H - 280);
+      ctx.fillStyle = "#3f6b3a"; ctx.fillRect(0, 272, W, 10);
+      text(ctx, "aquifer", 16, H - 16, 13 * u, "#e7d3b5", "left", 600);
+      // plume
+      var pg = ctx.createRadialGradient(220, 380, 10, 220, 380, 190); pg.addColorStop(0, "rgba(244,63,94,.55)"); pg.addColorStop(1, "rgba(244,63,94,0)"); ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(230, 380, 200, 80, 0, 0, 6.283); ctx.fill();
+      pl.forEach(function (p) { ball(ctx, p.x + Math.sin(t * .6 + p.p) * 6, p.y + Math.cos(t * .5 + p.p) * 4, 3, "#f43f5e", .8); });
+      text(ctx, "PFAS plume", 120, 312, 13 * u, "#fda4af", "left", 700);
+      // well + pipes
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      [P1, [[500, 220], [500, 240], [560, 250], [960, 250]], [[520, 40], [620, 40], [700, 70], [760, 80]]].forEach(function (p) { ctx.beginPath(); p.forEach(function (q, k) { k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); });
+      ctx.lineWidth = 1; ctx.lineCap = "butt"; ctx.lineJoin = "miter";
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(312, 130, 36, 30); text(ctx, "pump", 330, 118, 12 * u, "#cbd5e1", "center", 600, MONO);
+      // column
+      ctx.fillStyle = "rgba(186,230,253,.12)"; ctx.strokeStyle = "rgba(186,230,253,.7)"; ctx.beginPath(); ctx.roundRect(470, 40, 60, 210, 10); ctx.fill(); ctx.stroke();
+      for (i = 0; i < 14; i++) { var f = (t * .5 + i / 14) % 1; ctx.strokeStyle = "rgba(224,242,254,.7)"; ctx.beginPath(); ctx.arc(482 + (i * 13) % 38, lerp(240, 60, f), 3 + (i % 3), 0, 6.283); ctx.stroke(); }
+      ctx.fillStyle = "rgba(255,241,242,.85)"; for (i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(478 + i * 7, 46 + Math.sin(t * 3 + i) * 2, 7, 0, 6.283); ctx.fill(); }
+      text(ctx, "foam column", 500, 268, 12 * u, "#bae6fd", "center", 600, MONO);
+      // reactor
+      var rg = ctx.createLinearGradient(760, 40, 900, 130); rg.addColorStop(0, "#7c3aed"); rg.addColorStop(1, "#db2777"); ctx.fillStyle = rg; ctx.beginPath(); ctx.roundRect(760, 40, 150, 90, 16); ctx.fill(); glow(ctx, 835, 85, 110, "rgba(232,121,249,.8)", .3 + .15 * Math.sin(t * 5));
+      text(ctx, "destroy", 835, 85, 15 * Math.min(u, 1.4), "#fff", "center", 700, MONO);
+      for (i = 0; i < 6; i++) { f = (t * .4 + i / 6) % 1; if (i % 2) fion(ctx, 835 + (i - 3) * 20, lerp(130, 200, f), .8, 1 - f); else co2(ctx, 835 + (i - 3) * 22, lerp(40, -10, f), .8, 1 - f); }
+      text(ctx, "F⁻ + CO₂", 835, 160, 13 * u, "#86efac", "center", 700, MONO);
+      // flow
+      dots.forEach(function (d) { var s = (t * .07 + d.o) % 1, p = d.red ? red : blue, q = at(p, s), x = q[0] + d.j * .3, y = q[1] + d.j * .3;
+        if (d.red) { var inR = q[0] >= 760; if (inR) fion(ctx, x, y, .7, 1); else ball(ctx, x, y, 4, "#f43f5e"); } else ball(ctx, x, y, 4, "#38bdf8"); });
+      // readouts
+      function tag(s, x, y, col) { ctx.font = "600 " + 13 * u + "px " + MONO; var w = ctx.measureText(s).width + 18; ctx.fillStyle = "rgba(3,12,20,.8)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 14, w, 28, 10); ctx.fill(); text(ctx, s, x, y, 13 * u, col, "center", 600, MONO); }
+      tag("in: ~1,000 ng/L", 380, 190, "#fda4af"); tag("treated: < 4 ng/L", 830, 226, "#7dd3fc"); tag("foam ~1% of volume", 640, 18 + 12 * (u - 1), "#fecdd3");
+    }, { still: 8, minW: 760 });
+  })();
+})();
+</script>
+
+{{FOOTER}}
