@@ -29,7 +29,7 @@ art = {"GRIDA": grida, "LAYERS": layers, "SURF": surf, "MOF": mof, "NETFA": "".j
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">'
 SITE = "https://saistars.com"
 DESC = {
- "home": "SaiStar (ψ*) is a U.S.-based scientific research Incorporation. Its R&D division ψ*lab builds machine-learning, quantum-chemistry and multiscale simulation methods for materials, porous media, reservoirs, groundwater and biomedical systems.",
+ "home": "SaiStar (ψ*) is a U.S.-based scientific research company. Its R&D division ψ*lab builds machine-learning, quantum-chemistry and multiscale simulation methods for materials, porous media, reservoirs, groundwater and biomedical systems.",
  "industrial": "Computational R&D for industry from SaiStar: research support, conducted projects and consulting in energy, materials, subsurface, water and life sciences.",
  "academic": "SaiStar academic projects: research collaborations, computational work packages, grant support, graduate mentorship and methods training.",
  "capability": "Capability statement of SaiStar Solutions Inc.: core competencies, R&D programs, key personnel, NAICS codes and contact.",
