@@ -1,0 +1,2 @@
+ec383e5 Add the prototype site for reference
+Copied from github.com/rasoulmoradi849-lab/NuvisCA prototype/. build.py publishes it at saistars.com/nuvisca/ with claude.ai-only messages replaced.

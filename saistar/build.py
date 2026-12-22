@@ -106,6 +106,32 @@ for key, out in pages.items():
     (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface|reactive-transport-pinn|drug-delivery|lithium-leaching|ml-potentials|enhanced-weathering|geologic-hydrogen|pfas-destruction|next-generation-education)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
-(site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "</urlset>\n")
+# Nuvisca prototype (copied from github.com/rasoulmoradi849-lab/NuvisCA prototype/), served at /nuvisca/
+nv = root / "nuvisca"
+if nv.exists():
+    (site / "nuvisca").mkdir()
+    for a in ["curricula.js", "emblem.png", "logo-full.png"]:
+        shutil.copy(nv / a, site / "nuvisca" / a)
+    h = (nv / "index.html").read_text()
+    ASK = "Online accounts are not open yet. To ask about Nuvisca, use the request form at saistars.com."
+    for short in ["Sign in to claude.ai to register", "Sign in to claude.ai to enroll", "Sign in to claude.ai first"]:
+        h = h.replace(short, "Opens soon")
+    h = re.sub(r'<p class="big">Sign in to \w+</p>', '<p class="big">Opening soon</p>', h)
+    h = re.sub(r'[^.<>`"]*claude\.ai[^.<>`"]*\.?', " " + ASK, h)
+    h = re.sub(r'(\s*' + re.escape(ASK) + r')+', " " + ASK, h)
+    bar = ('<div style="background:#0b1f3a;color:#e6ecf7;font:14px/1.45 system-ui,sans-serif;padding:9px 16px;text-align:center">'
+           'Preview of the Nuvisca Institute website, presented by <a href="https://saistars.com/next-generation-education" style="color:#ffcf6e">SaiStar</a>. '
+           'Applications and student accounts are not open yet. <a href="https://saistars.com/next-generation-education#request" style="color:#ffcf6e">Ask about Nuvisca</a></div>')
+    h = h.replace("Sign in to get started", "Accounts opening soon")
+    h = h.replace("Open this page signed in, with access from Nuvisca. ", "").replace("Open this page signed in, with access from Nuvisca.", "")
+    i = h.index("<style>")   # the prototype is an artifact body: give it a full document
+    h = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+         '<meta name="description" content="Nuvisca Institute of Science &amp; Technology: an AI-native institute for the intelligence era, with skills-based programs and verifiable credentials. Website preview presented by SaiStar.">\n'
+         '<link rel="icon" href="emblem.png" type="image/png">\n' + h[:i] + '</head>\n<body>\n' + bar + h[i:] + '\n</body>\n</html>\n')
+    (site / "nuvisca" / "index.html").write_text(h)
+    pages_extra = ["nuvisca/"]
+else:
+    pages_extra = []
+(site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{'' if o == 'index.html' else o[:-5]}</loc></url>\n" for o in pages.values()) + "".join(f"  <url><loc>{SITE}/{x}</loc></url>\n" for x in pages_extra) + "</urlset>\n")
 shutil.make_archive(str(root / "saistars-site"), "zip", site)
 print("built", ", ".join(pages.values()), "+ site/ and saistars-site.zip")
