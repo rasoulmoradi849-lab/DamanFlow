@@ -30,7 +30,7 @@
 .sc-met b{font:600 16px 'Geist Mono',monospace;color:#fff;white-space:nowrap}
 .sc-go{margin-left:auto;font-size:14px;font-weight:600;color:#0b1020;background:var(--sc);padding:9px 14px;border-radius:999px;text-decoration:none;transition:background .6s,transform .2s;white-space:nowrap}
 .sc-go:hover{transform:translateX(3px)}
-.sc-bar{position:absolute;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;z-index:2}
+.sc-bar{position:absolute;left:14px;right:14px;bottom:12px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;z-index:2}
 .sc-bar button{height:10px;padding:3px 0;border:0;background:none;cursor:pointer}
 .sc-bar i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
 .sc-bar i::after{content:"";position:absolute;inset:0;background:var(--sc);transform-origin:left;transform:scaleX(0)}
@@ -55,7 +55,7 @@
     <div class="ctas"><a class="btn grad" href="#programs">Our R&amp;D programs</a><a class="btn line" href="#contact">Partner with us</a></div>
     <div class="chips"><span class="chip">Advanced materials</span><span class="chip">Porous-media flow</span><span class="chip">Reservoirs and aquifers</span><span class="chip">Biomedical transport</span><span class="chip">ML and quantum chemistry</span></div>
   </div>
-  <div class="sim show" aria-roledescription="carousel" aria-label="Animated showcase of the fourteen R&amp;D programs">
+  <div class="sim show" aria-roledescription="carousel" aria-label="Animated showcase of the R&amp;D programs and a catalysis project">
     <canvas id="sim" role="img" aria-label="Animated illustration of the current R&amp;D program"></canvas>
     <div class="sc-top"><span class="sc-chip"><b class="sc-num">01</b><span class="sc-prog">Energy storage</span></span><span class="sc-nav"><button type="button" class="sc-prev" aria-label="Previous program">‹</button><button type="button" class="sc-play" aria-label="Pause slideshow">❚❚</button><button type="button" class="sc-next" aria-label="Next program">›</button></span></div>
     <div class="sc-panel" aria-live="polite">
@@ -812,6 +812,48 @@ f.addEventListener('submit',async e=>{e.preventDefault();
       this.b = this.b.filter(function (b) { b.s += dt; b.r = Math.min(7, b.r + dt * 6); b.x += dt * 90 * b.s; b.y -= dt * 34; if (b.y < H * .12 || b.x > W * .88) return false; ctx.strokeStyle = "rgba(224,242,254,.9)"; ctx.fillStyle = "rgba(224,242,254,.18)"; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill(); ctx.stroke(); return true; });
       ctx.fillStyle = "rgba(255,237,213,.9)"; ctx.font = "600 11px system-ui"; ctx.fillText("two-phase cold plate", W * .13, H * .09); ctx.fillText("AI die", dx0, dy1 + 52);
       return [Math.round(lerp(58, 96, peak)) + " °C", Math.round(lerp(80, 140, peak)) + " W/cm²"]; } });
+
+  // 15 · Catalysis project: single copper atoms in a zeolite window turning methane into methanol over a three-step cycle
+  S.push({ n: "Catalysis · copper in zeolite", t: "Single copper atoms turn methane into methanol", d: "A copper ion in a zeolite window is activated in hot oxygen, grabs methane, and releases methanol in steam.", go: "copper-zeolite-catalysis.html", c: "#38bdf8",
+    l: ["Step", "CH₃OH released"], init: function () { var r = R(97); this.g = []; for (var i = 0; i < 30; i++) this.g.push({ x: r(), y: r(), v: .5 + r(), p: r() * 6 }); this.sp = []; for (i = 0; i < 60; i++) this.sp.push({ a: r() * 6.283, r: r(), s: .4 + r() }); this.cnt = 0; this.last = -1; },
+    draw: function (t) { var self = this, ph = t / 4, s = Math.min(2, Math.floor(ph)), k = ph - s, cx = W * .5, cy = H * .3, Rr = Math.min(W, H * .62) * .3, i;
+      var C0 = [["#5a1a06", "#0d0403", "#fb923c"], ["#064046", "#020c0e", "#2dd4bf"], ["#0c3260", "#030a16", "#7dd3fc"]], st = C0[s], nx = C0[Math.min(2, s + 1)], mix = s < 2 && k > .85 ? (k - .85) / .15 : 0;
+      function mc(a, b, f) { var p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16); return "rgb(" + Math.round(lerp(p >> 16, q >> 16, f)) + "," + Math.round(lerp(p >> 8 & 255, q >> 8 & 255, f)) + "," + Math.round(lerp(p & 255, q & 255, f)) + ")"; }
+      bgGrad(mc(st[0], nx[0], mix), mc(st[1], nx[1], mix), .5, .2); var tc = st[2];
+      // swirling halo particles
+      this.sp.forEach(function (p) { var a = p.a + t * .25 * p.s, rr = Rr * (1.25 + .5 * p.r); ctx.globalAlpha = .35 + .3 * Math.sin(t * 2 + p.a); ctx.fillStyle = tc; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .8, 1.4 + p.r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; });
+      // back ring (six-ring) for depth
+      function ringT(x0, y0, rad, n, rot, sc, alpha, alIdx) { var T = []; for (var j = 0; j < n; j++) { var a = rot + j / n * 6.283; T.push([x0 + rad * Math.cos(a), y0 + rad * Math.sin(a) * .82]); }
+        ctx.globalAlpha = alpha; ctx.lineWidth = 3 * sc; ctx.strokeStyle = "rgba(231,200,115,.6)";
+        for (j = 0; j < n; j++) { var p = T[j], q = T[(j + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ox = mx + (mx - x0) * .13, oy = my + (my - y0) * .13; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(ox, oy); ctx.lineTo(q[0], q[1]); ctx.stroke(); ball(ox, oy, 4.5 * sc, "#ef4444"); }
+        for (j = 0; j < n; j++) ball(T[j][0], T[j][1], 8 * sc, j === alIdx ? "#a5b4fc" : "#e7c873", "#fffbe6"); ctx.lineWidth = 1; ctx.globalAlpha = 1; return T; }
+      ringT(cx + Rr * .95, cy - Rr * .55, Rr * .55, 6, t * .05, .7, .35, -1);
+      var T = ringT(cx, cy, Rr, 8, -.25 + .06 * Math.sin(t * .3), 1, 1, 1), al = T[1], cu = [cx + (al[0] - cx) * .42, cy + (al[1] - cy) * .42];
+      // gas molecules streaming through
+      var gk = ["O2", "CH4", "H2O"][s];
+      this.g.forEach(function (m) { var x = ((m.x + t * .04 * m.v) % 1) * W, y = H * .04 + m.y * H * .56 + Math.sin(t * m.v + m.p) * 8; if (Math.hypot(x - cx, (y - cy) / .82) < Rr * 1.1) return; ctx.globalAlpha = .7;
+        if (gk === "O2") { ball(x - 4, y, 4, "#ef4444"); ball(x + 4, y, 4, "#ef4444"); } else if (gk === "CH4") { ball(x, y, 4.5, "#64748b"); ball(x - 6, y - 5, 2.6, "#f1f5f9"); ball(x + 6, y - 5, 2.6, "#f1f5f9"); ball(x - 5, y + 6, 2.6, "#f1f5f9"); ball(x + 5, y + 6, 2.6, "#f1f5f9"); } else { ball(x, y, 4.5, "#ef4444"); ball(x - 6, y - 4, 2.8, "#f1f5f9"); ball(x + 6, y - 4, 2.8, "#f1f5f9"); } ctx.globalAlpha = 1; });
+      // copper glow, pulse rings
+      glow(cu[0], cu[1], Rr * .9, tc, .45 + .15 * Math.sin(t * 4));
+      for (i = 0; i < 3; i++) { var pr = ((t * .6 + i / 3) % 1); ctx.strokeStyle = tc; ctx.globalAlpha = (1 - pr) * .6; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cu[0], cu[1], 14 + pr * Rr * .7, 0, 6.283); ctx.stroke(); } ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      var ang = Math.atan2(cy - cu[1], cx - cu[0]);
+      function at(d, da) { return [cu[0] + Math.cos(ang + da) * d, cu[1] + Math.sin(ang + da) * d]; }
+      function bond(a, b) { ctx.strokeStyle = "rgba(226,232,240,.7)"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.lineWidth = 1; }
+      if (s === 0) { var e = ease(k / .5), o1 = at(26 * e + 60 * (1 - e), .1), o2 = at(26 * e + 72 * (1 - e) + 14, .5); if (e > .9) bond(cu, o1); ball(o1[0], o1[1], 6, "#ef4444"); ball(o2[0], o2[1], 6, "#ef4444"); if (e > .9) glow(o1[0], o1[1], 22, "rgba(251,146,60,1)", .5 + .3 * Math.sin(t * 8)); }
+      if (s === 1) { var e2 = ease(k / .45), mx2 = lerp(W * .1, at(44, 0)[0], e2), my2 = lerp(H * .08, at(44, 0)[1], e2), o = at(26, 0);
+        if (k < .45) { ball(mx2, my2, 6.5, "#64748b"); [[-8, -7], [8, -7], [-7, 8], [7, 8]].forEach(function (h) { ball(mx2 + h[0], my2 + h[1], 3.4, "#f1f5f9"); }); }
+        else { bond(cu, o); ball(o[0], o[1], 6, "#ef4444"); var c2 = at(46, .35); bond(o, c2); ball(c2[0], c2[1], 6.5, "#64748b"); [[-.9, 11], [0, 12], [.9, 11]].forEach(function (h) { ball(c2[0] + Math.cos(ang + .35 + h[0]) * h[1], c2[1] + Math.sin(ang + .35 + h[0]) * h[1], 3.2, "#f1f5f9"); });
+          if (k < .6) { var sp = (k - .45) / .15; for (var q = 0; q < 8; q++) { var a2 = q * .785; ctx.strokeStyle = "rgba(253,230,138," + (1 - sp) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c2[0] + Math.cos(a2) * 10, c2[1] + Math.sin(a2) * 10); ctx.lineTo(c2[0] + Math.cos(a2) * (16 + sp * 26), c2[1] + Math.sin(a2) * (16 + sp * 26)); ctx.stroke(); } ctx.lineWidth = 1; } } }
+      if (s === 2) { [-.7, .7].forEach(function (da) { var w = at(28, da); bond(cu, w); ball(w[0], w[1], 6, "#ef4444"); ball(w[0] + 7, w[1] - 6, 3.2, "#f1f5f9"); ball(w[0] - 7, w[1] - 6, 3.2, "#f1f5f9"); });
+        var f = ease((k - .1) / .7), st0 = at(40, 0), mxm = lerp(st0[0], W * .82, f), mym = lerp(st0[1], H * .03, f);
+        if (k > .1 && f < 1) { for (var tr = 1; tr < 8; tr++) { var ff = Math.max(0, f - tr * .025); glow(lerp(st0[0], W * .82, ff), lerp(st0[1], H * .03, ff), 12, "rgba(125,211,252,1)", .25 * (1 - tr / 8)); } glow(mxm, mym, 24, "rgba(255,255,255,1)", .6); ball(mxm, mym, 6.5, "#64748b"); ball(mxm + 12, mym, 6, "#ef4444"); ball(mxm + 19, mym - 6, 3.2, "#f1f5f9"); ball(mxm - 8, mym - 7, 3, "#f1f5f9"); ball(mxm - 8, mym + 7, 3, "#f1f5f9");
+          ctx.fillStyle = "#e0f2fe"; ctx.font = "700 13px system-ui"; ctx.fillText("CH₃OH", mxm + 14, mym + 20); }
+        if (f >= 1 && self.last !== Math.floor(t / 12)) { self.last = Math.floor(t / 12); self.cnt++; } }
+      ball(cu[0], cu[1], 13, "#38bdf8", "#e0f2fe"); ctx.fillStyle = "#0b1020"; ctx.font = "800 11px system-ui"; ctx.textAlign = "center"; ctx.fillText("Cu", cu[0], cu[1] + 4);
+      // step chips
+      var names = ["O₂ · 500 °C", "CH₄ · 200 °C", "steam · 200 °C"]; for (i = 0; i < 3; i++) { var bx = W * (.2 + i * .3), by = H * .6, on = i === s; ctx.fillStyle = on ? tc : "rgba(255,255,255,.08)"; ctx.globalAlpha = on ? .95 : 1; ctx.beginPath(); ctx.roundRect(bx - 52, by - 13, 104, 26, 13); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = on ? "#0b1020" : "rgba(226,232,240,.7)"; ctx.font = "700 11.5px system-ui"; ctx.fillText(names[i], bx, by + 4); }
+      ctx.textAlign = "left";
+      return [["Activation", "Methane loading", "Steam extraction"][s], String(this.cnt)]; } });
 
   // ---------------- player ----------------
   var cur = 0, prev = -1, tScene = 0, tTr = 9, playing = !still, hover = false, visible = true, last = null, raf = 0;
