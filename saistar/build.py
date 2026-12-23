@@ -39,6 +39,7 @@ DESC = {
  "drug": "Molecular-dynamics study from ψ*lab Program 5 of doxorubicin and curcumin co-loaded on graphene oxide at pH 7.4 and 5.0, testing pH-triggered selective drug release, with animated illustrations of the molecules and of the carrier's path into a tumour cell.",
  "lithium": "ψ*lab Program 7, critical minerals: a 2-D CrunchFlow reactive transport study of in-situ sulfuric acid leaching of spodumene for lithium, with animated maps, synchronized well data and four kinetic cases.",
  "mlip": "ψ*lab Program 8, machine learning in materials science: a MACE-MP-0 foundation potential fine-tuned on DFT+U data for Fe-bearing olivine–water interfaces and refined by active learning, with animated message passing, digitized force errors, phonons and interfacial water.",
+ "cuzeo": "ψ*lab Program 2 project: which single-copper species sit in the Cu-SSZ-13 zeolite during stepwise methane-to-methanol conversion, studied with periodic DFT and ab initio thermodynamics, with animated cycle, candidate-site gallery, digitized stability maps and functional sensitivity.",
  "nextgen": "Next-generation universities and education in the intelligence era: skills-based learning, AI tutors, verifiable credentials and the Nuvisca Institute initiative, with research, education and publication services and a request form for students, research groups, researchers and universities.",
  "pfas": "ψ*lab Program 10, PFAS destruction: animated unzipping of a PFOA molecule, three ways to break C–F bonds (electrochemical oxidation, hydrated electrons, plasma) and a concentrate-then-destroy treatment train for groundwater.",
  "geoh2": "ψ*lab Program 9, Geologic Hydrogen and Planetary Energy & Mining: how serpentinization of iron-rich rock makes hydrogen, the temperature window, stacked stimulation levers toward a 10⁴–10⁵ speed-up and a stimulated well field, with animated illustrations.",
@@ -46,7 +47,7 @@ DESC = {
  "olivine": "Molecular-dynamics movies of water at forsterite and fayalite olivine (010) surfaces, bare and hydroxylated, from ψ*lab Program 3 on reservoirs and subsurface energy.",
  "geo": "Subsurface projects of ψ*lab Program 3 with animated illustrations: CO₂ storage in saline aquifers, underground hydrogen storage, geothermal heat from fractured rock and contaminant plumes in aquifers, modelled with reservoir simulation, fracture networks, percolation theory and ML surrogates.",
 }
-pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html", "geo": "subsurface.html", "rtpinn": "reactive-transport-pinn.html", "drug": "drug-delivery.html", "lithium": "lithium-leaching.html", "mlip": "ml-potentials.html", "erw": "enhanced-weathering.html", "geoh2": "geologic-hydrogen.html", "pfas": "pfas-destruction.html", "nextgen": "next-generation-education.html"}
+pages = {"home": "index.html", "industrial": "industrial.html", "academic": "academic.html", "capability": "capability.html", "olivine": "olivine-water.html", "co2": "co2-capture.html", "subsurface": "porous-media.html", "geo": "subsurface.html", "rtpinn": "reactive-transport-pinn.html", "drug": "drug-delivery.html", "lithium": "lithium-leaching.html", "mlip": "ml-potentials.html", "erw": "enhanced-weathering.html", "geoh2": "geologic-hydrogen.html", "pfas": "pfas-destruction.html", "nextgen": "next-generation-education.html", "cuzeo": "copper-zeolite-catalysis.html"}
 cur = {"industrial": "CUR_IND", "academic": "CUR_ACA", "capability": "CUR_CAP"}
 (root / "dist").mkdir(exist_ok=True)
 import shutil
@@ -78,6 +79,7 @@ def movie(mid, title, text, tags):
     return f'    <figure class="mov"><div class="frame">{frame}</div><figcaption><b>{title}</b><span>{text}</span><div class="tags">{t}</div></figcaption></figure>'
 art["ERWDATA"] = (root / "assets" / "data" / "erw_columns.json").read_text().strip()
 art["MACEDATA"] = (root / "assets" / "data" / "mace_olivine.json").read_text().strip()
+art["CUMAPS"] = (root / "assets" / "data" / "cu_maps.json").read_text().strip()
 art["LIDATA"] = (root / "assets" / "data" / "li_leach.json").read_text().strip()
 art["MOVIES"] = "\n".join(movie(*m) for m in MOVIES)
 for key, out in pages.items():
@@ -103,7 +105,7 @@ for key, out in pages.items():
            f'<meta property="og:description" content="{DESC[key]}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/assets/saistar-logo.png">\n'
            f'{FONTS}\n<style>\n{css}\n{page_css}</style>\n')
     # internal links use clean URLs too, so no link points at an address that redirects
-    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface|reactive-transport-pinn|drug-delivery|lithium-leaching|ml-potentials|enhanced-weathering|geologic-hydrogen|pfas-destruction|next-generation-education)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
+    (site / out).write_text(re.sub(r'href="(index|industrial|academic|capability|olivine-water|co2-capture|porous-media|subsurface|reactive-transport-pinn|drug-delivery|lithium-leaching|ml-potentials|enhanced-weathering|geologic-hydrogen|pfas-destruction|next-generation-education|copper-zeolite-catalysis)\.html', lambda m: 'href="' + ("./" if m.group(1) == "index" else m.group(1)), full.replace(meta, pub)))
     # artifact: the home page is wrapped by the host, so it carries content only; subpages are full documents
     (root / "dist" / out).write_text(meta + body if key == "home" else full)
 # Nuvisca prototype (copied from github.com/rasoulmoradi849-lab/NuvisCA prototype/), served at /nuvisca/

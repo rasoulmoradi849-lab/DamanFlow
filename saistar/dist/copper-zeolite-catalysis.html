@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/saistar-icon.svg" type="image/svg+xml">
+<title>Single copper atoms in a zeolite: methane to methanol | SaiStar Program 2</title>
+<meta name="claude:search" content="ψ*lab Program 2 project: first-principles thermodynamics of mononuclear copper sites in the Cu-SSZ-13 chabazite zeolite during stepwise methane-to-methanol conversion, with an animated activation, methane-loading and steam-extraction cycle, a gallery of copper candidate sites, digitized stability maps against temperature and water pressure, and the effect of the exchange–correlation functional on the Cu(I)/Cu(II) balance.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Literata:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: SaiStar, a scientific-AI R&D company's site, confident, exact, current
+   IDEA a star on an orbit: the logo's blue orbit ending in a gold spark; quantum state |ψ⟩ to a starred decision
+   PICTURE a live crystal with gold ions hopping between blue sites (home); orbit arc behind the hero
+   COLOUR deep navy #0b1f4d fields, white ground, logo blue #1560b8, logo gold #f2a516 as the one accent
+   TYPE Geist 600/700 display + Geist text, Geist Mono for small data
+   LAYOUT laptop: hero split title / picture, then full-width bands; phone: stacked, picture inside the first screen */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f22);--ink:light-dark(#0b1f4d,#ecf1f8);--muted:light-dark(#4a5876,#a6b2c8);--rule:light-dark(#e1e6ef,#1c2944);--panel:light-dark(#f3f6fb,#0d1830);--card:light-dark(#ffffff,#0b152b);--blue:light-dark(#1560b8,#5aaeff);--gold:light-dark(#a86200,#f7b53a);--navy:#0b1f4d;--navy2:#123274;--sky:#ffcf6e;--grad:linear-gradient(100deg,#ffc33d,#ee8f0c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.028em;line-height:1.05}
+h1{font-size:clamp(40px,5.6vw,72px);font-weight:700}
+h2{font-size:clamp(30px,3.7vw,48px);font-weight:650;max-width:20ch}
+h3{font-size:19px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.intro p{color:var(--muted);font-size:18px;max-width:54ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--gold);margin-bottom:16px}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--navy) 82%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid rgba(255,255,255,.08)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:54px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;color:rgba(255,255,255,.75);padding:8px 12px;border-radius:999px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--navy);font:600 16px Geist,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.grad{background:var(--grad);color:#0b1f4d;box-shadow:0 8px 24px -10px rgba(242,165,22,.7)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.arrow::after{content:"→";transition:transform .15s}
+.arrow:hover::after{transform:translateX(3px)}
+/* hero */
+.hero{position:relative;background:radial-gradient(90% 80% at 85% 0%,#1a4a9c 0%,transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(242,165,22,.35),transparent 70%),var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{max-width:14ch}
+.hero .sub{font-size:19px;color:rgba(255,255,255,.8);max-width:48ch;margin-top:22px}
+.hero .kicker{color:var(--sky)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chip{font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.12)}
+.lab{font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lab{background:linear-gradient(100deg,#9fd0ff,#ffc861);-webkit-background-clip:text;background-clip:text}
+/* sub-hero */
+.subhero{padding-block:clamp(56px,7vw,96px)}
+.subhero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.mode b{display:block;font-weight:600}
+.mode span{font-size:14.5px;color:rgba(255,255,255,.72)}
+.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font:600 14px 'Geist Mono',monospace;color:#0b1f4d}
+/* proof strip */
+.strip{background:var(--navy);color:#fff;padding-block:0 clamp(40px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.strip div{padding:22px 20px 0 0}
+.strip b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.strip span{font-size:14.5px;color:rgba(255,255,255,.65)}
+/* cards */
+.card{position:relative;border:1px solid var(--rule);border-radius:20px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font:600 15px 'Geist Mono',monospace}
+.ico svg{width:24px;height:24px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:500 12.5px 'Geist Mono',monospace;padding:4px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--rule);color:var(--ink)}
+/* doors */
+.door{position:relative;overflow:hidden;border-radius:24px;padding:clamp(26px,3vw,40px);color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:14px;min-height:340px;background:var(--navy);isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(30,111,217,.75),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(242,165,22,.45),transparent 70%)}
+.door.acad::before{background:radial-gradient(70% 90% at 100% 0%,rgba(242,165,22,.45),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(30,111,217,.5),transparent 70%)}
+.door h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em}
+.door p{color:rgba(255,255,255,.8);max-width:46ch}
+.door ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.door li{font-size:13.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+.door .go{margin-top:auto;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.door:hover .go::after{transform:translateX(4px)}
+.door .go::after{content:"→";transition:transform .15s}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento .card{grid-column:span 2}
+.bento .wide{grid-column:span 3}
+.bento .feat{grid-column:span 4;background:var(--navy);color:#fff;border-color:var(--navy)}
+.bento .feat p,.bento .feat li{color:rgba(255,255,255,.78)}
+.bento .feat .tags span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+/* pipeline */
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.route .curve{position:absolute;inset:-10px 0 auto 0;width:100%;height:120px;pointer-events:none}
+.stage{position:relative;padding-top:96px}
+.dot{position:absolute;top:44px;left:0;width:42px;height:42px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font:600 15px 'Geist Mono',monospace;color:var(--blue)}
+.dot.lim{border:0;background:var(--grad);color:#0b1f4d;font-size:13px}
+.stage p{color:var(--muted);font-size:15.5px;margin-top:8px}
+.stage .out{margin-top:14px;font-size:13.5px;color:var(--ink);font-family:'Geist Mono',monospace}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--rule);padding-top:16px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 13px 'Geist Mono',monospace;color:var(--gold);display:block;margin-bottom:8px}
+.step::after{content:"";position:absolute;top:-2px;left:0;width:40%;height:2px;background:var(--grad)}
+.step p{color:var(--muted);font-size:15px;margin-top:6px}
+/* field cards */
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.field{border:1px solid var(--rule);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.field header{display:flex;gap:12px;align-items:center}
+.field ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.field .tags{padding-top:4px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:1px solid var(--rule);border-radius:22px;padding:28px;background:var(--card)}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--card),0 0 0 5px #f2a516}
+.person h3{font-size:24px}
+.role{display:inline-block;margin-top:8px;font:500 13px 'Geist Mono',monospace;color:var(--gold)}
+.bio{color:var(--muted);font-size:15.5px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.metrics div{background:var(--card);padding:10px 12px}
+.metrics b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:12.5px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px}
+.links a{color:var(--blue);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+.links a:hover{border-color:var(--blue)}
+.person .tags{margin-top:14px;padding-top:0}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-weight:400;font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px;font-size:16px}
+/* callout */
+.callout{background:linear-gradient(110deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,165,22,.45),transparent);pointer-events:none}
+.callout p{color:rgba(255,255,255,.8);margin-top:14px}
+.callout ol,.callout ul{margin:0;padding-left:20px;display:grid;gap:10px;color:rgba(255,255,255,.9)}
+.callout .ctas{margin-top:22px}
+.ethic{margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.ethic b{color:var(--ink)}
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}
+.contact .lead{color:rgba(255,255,255,.75);margin-top:16px;font-size:18px}
+.csteps{margin-top:28px;display:grid;gap:12px;font-size:15.5px;color:rgba(255,255,255,.82)}
+.csteps span{font-family:'Geist Mono',monospace;color:var(--sky);margin-right:10px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+form .full{grid-column:1/-1}
+input,select,textarea{font:16px Geist,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(3,12,32,.55);color:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok a{color:#ffcf6e}
+button:disabled{opacity:.7;cursor:default;transform:none}
+.ok{padding:14px 16px;border-radius:12px;background:rgba(255,207,110,.12);border:1px solid rgba(255,207,110,.35);font-size:15px}
+footer.band{background:#06122e;color:rgba(255,255,255,.6);font-size:14px;padding-block:40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .brand img{height:96px}
+footer h4{margin:0 0 10px;color:#fff;font-size:14px;font-weight:600}
+footer a{display:block;text-decoration:none;color:rgba(255,255,255,.65);padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* psi-star mark */
+.psi{white-space:nowrap;font-weight:inherit}
+.psi i{font-family:Literata,Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;letter-spacing:0;padding-right:.04em}
+.psi sup{font:700 .62em Geist,system-ui,sans-serif;color:var(--gold);vertical-align:.62em;line-height:0;margin-right:.04em}
+.hero .psi sup,.contact .psi sup,footer .psi sup,.top .psi sup,.door .psi sup,.integrity .psi sup,.org .lab .psi sup{color:#ffc33d}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab .psi sup{color:#ffc33d}
+/* organization */
+.org{display:grid;gap:0;justify-items:center}
+.org .node{display:flex;flex-direction:column;gap:6px;border:1px solid var(--rule);border-radius:20px;padding:22px 24px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.org a.node:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.org .root{background:var(--navy);color:#fff;border-color:var(--navy);text-align:center;min-width:min(420px,100%)}
+.org .root b{font-size:24px;letter-spacing:-.02em}
+.org .root span:last-child{color:rgba(255,255,255,.7);font-size:14.5px}
+.org .tag{font:600 12px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.org .root .tag{color:#ffcf6e}
+.org .node b{font-size:20px;font-weight:650}
+.org ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:3px}
+.branches{position:relative;width:100%;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;padding-top:44px;margin-top:0}
+.branches::before{content:"";position:absolute;top:0;left:50%;width:2px;height:22px;background:var(--rule)}
+.branches::after{content:"";position:absolute;top:22px;left:calc(100%*1.25/6.5);right:calc(100%/6.5);height:2px;background:var(--rule)}
+.branches>.node{position:relative}
+.branches>.node::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--rule)}
+.org .lab{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border-color:transparent;box-shadow:0 24px 50px -30px rgba(242,165,22,.55),inset 0 0 0 1.5px rgba(255,195,61,.55)}
+.org .lab b{font-size:26px}
+.org .lab ul{color:rgba(255,255,255,.82)}
+.org .lab .tag{color:#ffcf6e}
+/* milestones */
+.mile{margin-top:44px}
+.mile h3{font-size:22px;margin-bottom:20px}
+.mile ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.mile ol::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:linear-gradient(90deg,#1e6fd9,#f2a516)}
+.mile li{position:relative;padding-top:28px}
+.mile li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid #f2a516}
+.mile span{font:600 13px 'Geist Mono',monospace;color:var(--gold)}
+.mile b{display:block;margin-top:4px;font-size:17px}
+.mile p{color:var(--muted);font-size:14.5px;margin-top:4px}
+@media(max-width:980px){.branches{grid-template-columns:minmax(0,1fr);padding-top:24px}.branches::before,.branches::after,.branches>.node::before{display:none}.mile ol{grid-template-columns:repeat(2,minmax(0,1fr))}.mile ol::before{display:none}}
+@media(max-width:600px){.mile ol{grid-template-columns:minmax(0,1fr)}}
+/* careers */
+.careers .card ul{list-style:none;padding:0;gap:10px;font-size:15.5px}
+.careers .card li{padding-left:22px;position:relative}
+.careers .card li::before{content:"★";position:absolute;left:0;color:var(--gold);font-size:13px;top:2px}
+.careers .card li b{color:var(--ink);font-weight:600}
+.apply{margin-top:18px;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:26px 28px;border-radius:22px;background:var(--navy);color:#fff}
+.apply p{color:rgba(255,255,255,.8);margin-top:8px;max-width:70ch;font-size:15.5px}
+.apply a:not(.btn){color:#ffcf6e;font-weight:600}
+.apply .btn{flex:none}
+@media(max-width:720px){.apply{flex-direction:column;align-items:flex-start}}
+/* grant-ready components */
+.doms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dom{border:1px solid var(--rule);border-radius:20px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.dom::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad)}
+.dom p{color:var(--muted);font-size:14.5px}
+.dom .ico{font-size:13px}
+a.more{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+a.more::after{content:" →"}
+.pse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+.pse article{background:var(--card);padding:28px;display:flex;flex-direction:column;gap:10px}
+.pse article:nth-child(2){background:var(--navy);color:#fff}
+.pse article:nth-child(2) p{color:rgba(255,255,255,.8)}
+.pse article:nth-child(2) .lbl{color:var(--sky)}
+.pse p{color:var(--muted);font-size:15.5px}
+.lbl{font:600 12.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prog{border:1px solid var(--rule);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.prog:hover{border-color:color-mix(in srgb,var(--blue) 55%,var(--rule));box-shadow:0 18px 40px -28px rgba(21,89,168,.45)}
+.prog svg{width:100%;height:120px;background:var(--navy);display:block}
+.pbody{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pid{font:500 13px 'Geist Mono',monospace;color:var(--gold)}
+.prog h3{font-size:22px}
+.prog dl{margin:0;display:grid;gap:10px}
+.prog dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.prog dt{font-size:13.5px;font-weight:600}
+.prog dd{margin:0;font-size:15px;color:var(--muted)}
+.trl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;font-size:13.5px;margin-top:4px}
+.trl span{font-weight:600}
+.trl i{height:8px;border-radius:99px;background:linear-gradient(90deg,#1e6fd9,#f2a516) 0/calc(var(--v)*11.1%) 100% no-repeat,var(--panel);box-shadow:inset 0 0 0 1px var(--rule)}
+.trl b{grid-column:2;font-weight:500;color:var(--muted);font-family:'Geist Mono',monospace;font-size:12.5px}
+.prog .tags{margin-top:auto}
+.prog.wide{grid-column:1/-1}
+@media(min-width:981px){.prog.wide{flex-direction:row}.prog.wide svg{width:38%;height:auto;flex:none}.prog.wide .pbody{flex:1}}
+.emerge-head{margin:44px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:28px;border-top:1px dashed var(--rule)}
+.emerge-head h3{font-size:26px;margin-top:6px}.emerge-head p{color:var(--muted);font-size:15.5px}
+.pid .new{font-style:normal;margin-left:6px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:980px){.emerge-head{grid-template-columns:minmax(0,1fr);gap:8px}}
+.explore{margin-top:18px;display:flex;gap:16px;align-items:center;padding:18px 22px;border:1px dashed color-mix(in srgb,var(--blue) 45%,var(--rule));border-radius:18px;background:var(--card)}
+.explore p{font-size:15.5px;color:var(--muted)}.explore b{color:var(--ink)}
+.explore .ico{flex:none}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:ph}
+.phase{position:relative;padding:26px 28px 26px 28px;background:var(--panel);border:1px solid var(--rule);margin-right:-1px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%)}
+.phase:first-child{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);border-radius:18px 0 0 18px}
+.phase:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phase:last-child p{color:rgba(255,255,255,.78)}.phase:last-child span{color:var(--sky)}
+.phase>*{padding-left:12px}
+.phase span{font:600 13px 'Geist Mono',monospace;color:var(--gold)}
+.phase h3{margin-top:4px}
+.phase p{color:var(--muted);font-size:15px;margin-top:6px;padding-right:18px}
+.markets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font-size:14px}
+.markets b{margin-right:6px}
+.markets span{padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.pubs{margin-top:16px;font-size:14px}
+.pubs b{font-size:13.5px}
+.pubs ul{margin:6px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:5px;line-height:1.45}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:20px;overflow:hidden;margin:0}
+.facts div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--card);padding:16px 20px}
+.facts dt{font-size:14px;font-weight:600}
+.facts dd{margin:0;font-size:15px;color:var(--muted)}
+.facts dd a{color:var(--blue);text-decoration:none;font-weight:600}.facts dd small{font-size:13px}
+.facts dd.pend{color:var(--gold);font-family:'Geist Mono',monospace;font-size:13.5px}
+.integrity{margin-top:28px;border-radius:22px;padding:28px;background:var(--navy);color:#fff}
+.integrity h3{font-size:22px;margin-bottom:18px}
+.integrity .g4>div{border-top:2px solid rgba(255,207,110,.35);padding-top:12px}
+.integrity b{font-size:15.5px}
+.integrity p{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:6px}
+@media(max-width:1100px){.doms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.doms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.pse,.phases{grid-template-columns:minmax(0,1fr)}.phase,.phase:first-child{clip-path:none;border-radius:16px;margin:0 0 8px}.progs{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.prog dl div,.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.explore{flex-direction:column;align-items:flex-start}.integrity .g4{grid-template-columns:minmax(0,1fr)}.doms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.team{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.hero .wrap,.contact .wrap,.faq,.callout,.intro{grid-template-columns:minmax(0,1fr)}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .card,.bento .wide,.bento .feat{grid-column:span 1}.bento .feat{grid-column:1/-1}nav{display:none}.top .btn{margin-left:auto}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:0}.route .curve{display:none}.stage{padding:0 0 26px 60px}.dot{top:0}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g3,.g4,.fields,.bento{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.person{grid-template-columns:minmax(0,1fr);padding:22px}.photo{width:88px;height:88px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .chips{display:none}.hero .sub{font-size:17px}footer .wrap{grid-template-columns:minmax(0,1fr)}.brand img{height:38px}.door{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+.orbit{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+@media(max-width:980px){.orbit{opacity:.3}}
+
+
+.crumbs{font-size:14px;color:var(--sky);margin-bottom:14px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sysfacts{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;margin:0;align-self:center}
+.sysfacts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:color-mix(in srgb,var(--navy) 88%,#fff);padding:12px 18px}
+.sysfacts dt{font-size:14px;font-weight:600;color:var(--sky)}
+.sysfacts dd{margin:0;font-size:15px;color:#d8e2f2}
+.cu{background:radial-gradient(1100px 520px at 85% -10%,rgba(56,189,248,.13),transparent 60%),radial-gradient(900px 520px at 0% 110%,rgba(249,115,22,.1),transparent 60%),#030c14;color:#e3eef6}
+.cu .intro h2{color:#fff}.cu .intro p{color:#9fb6c8}.cu .kicker{color:#7dd3fc}
+.glass{border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 30px 80px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06);padding:20px}
+.glass canvas{display:block;width:100%;border-radius:16px;background:#050f18}
+.glass .cap{margin:0 0 14px;color:#c4d6e4;font-size:16px;min-height:2.8em}
+.glass .fine{margin:12px 0 0;font-size:13.5px;color:#86a0b4}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;background:linear-gradient(160deg,rgba(125,211,252,.12),rgba(255,255,255,.02))}
+.kpis b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,#e0f2fe,#7dd3fc 45%,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.kpis span{display:block;margin-top:8px;font-size:14.5px;color:#9fb6c8}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl button{background:rgba(255,255,255,.05);color:#e3eef6;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 15px;font:inherit;font-size:14.5px;cursor:pointer}
+.ctl button[aria-pressed="true"]{background:linear-gradient(90deg,#7dd3fc,#38bdf8);color:#03121d;border-color:transparent;font-weight:600}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+.ctl .sp{flex:1}
+.ctl label{font-size:14.5px;color:#c4d6e4;display:flex;align-items:center;gap:10px;flex:1;min-width:240px}
+.ctl input[type=range]{flex:1;accent-color:#7dd3fc}
+.ctl .val{font:600 15px 'Geist Mono',monospace;color:#e0f2fe;min-width:70px;text-align:right}
+.eq{font:500 16px 'Geist Mono',monospace;color:#e0f2fe;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;white-space:nowrap}
+.eq small{color:#86a0b4;font-size:13px;margin-left:12px}
+.levers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:center}
+.lv{display:grid;gap:10px}
+.lv button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:rgba(255,255,255,.04);color:#e3eef6;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.lv button[aria-pressed="true"]{border-color:#7dd3fc;background:rgba(125,211,252,.1)}
+.lv button:focus-visible{outline:2px solid #6ee7b7;outline-offset:2px}
+.lv .bx{width:22px;height:22px;border-radius:7px;border:1.5px solid #7dd3fc;display:grid;place-items:center;font-size:14px;color:#03121d}
+.lv button[aria-pressed="true"] .bx{background:#7dd3fc}
+.lv b{display:block;font-size:15.5px}.lv small{display:block;color:#9fb6c8;font-size:13.5px;margin-top:2px}
+.lv em{font:600 14px 'Geist Mono',monospace;font-style:normal;color:#6ee7b7}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.look .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.look .card h3{color:#fff}.look .card p{color:#9fb6c8}.look .card .ico{color:#7dd3fc}
+.look .card a{color:#7dd3fc;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#9fb6c8}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.cite{border-left:3px solid #7dd3fc;padding:6px 0 6px 16px;color:#9fb6c8;font-size:14.5px;margin-top:22px}
+.cite li{margin:4px 0}
+.cu .note{color:#9fb6c8}.cu .note a.more{color:#7dd3fc}
+@media(max-width:980px){.sysfacts{margin-top:8px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.levers,.look{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sysfacts div{grid-template-columns:96px minmax(0,1fr)}.glass{padding:14px}.kpis b{font-size:24px}.eq{font-size:13.5px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-lockup-dark.png" alt="SaiStar" width="900" height="270"></a>
+  <nav aria-label="Main"><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#programs">R&amp;D programs</a><a href="industrial.html">Industrial</a><a href="academic.html">Academic</a><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Company</a></nav>
+  <a class="btn sm grad" href="./#contact">Partner with us</a>
+</div></header>
+
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <div class="crumbs"><a href="./#programs">R&amp;D programs</a> › <a href="./#programs">Program 2 · Catalysts</a></div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · Program 2 project</span>
+    <h1>Single copper atoms in a zeolite: methane to methanol</h1>
+    <p class="sub">Copper ions held inside the pores of the chabazite zeolite SSZ-13 can turn methane, the main part of natural gas, directly into methanol. The process runs as a cycle: activate the copper in hot oxygen, load methane, then release methanol with steam. Which copper species actually sits in the pores at each step is still debated. We are answering that with first-principles thermodynamics.</p>
+    <div class="ctas"><a class="btn grad" href="#cycle">Watch the cycle</a><a class="btn line" href="#maps">Explore the stability maps</a></div>
+  </div>
+  <dl class="sysfacts">
+    <div><dt>Catalyst</dt><dd>Cu-SSZ-13, the copper form of chabazite, with one or two framework Al atoms per site</dd></div>
+    <div><dt>Reaction</dt><dd>Stepwise methane to methanol: O₂ activation, methane loading, steam extraction</dd></div>
+    <div><dt>Methods</dt><dd>Periodic DFT (CP2K, PBE-D3 with a PBE0 check), vibrational free energies, ab initio thermodynamics</dd></div>
+    <div><dt>Design</dt><dd>Hypothesis and rejection criteria fixed before the calculations; structures checked against EXAFS and infrared data</dd></div>
+  </dl>
+</div></section>
+
+<section class="band cu"><div class="wrap">
+  <div class="kpis">
+    <div><b>22</b><span>Mononuclear copper sites computed, from bare Cu(I) to hydroxyl, oxyl, superoxo, hydrated and methoxy species</span></div>
+    <div><b>3</b><span>Steps of the conversion cycle, each at its own temperature and gas atmosphere</span></div>
+    <div><b>2</b><span>Aluminium arrangements: an isolated Al and a paired-Al six-membered ring</span></div>
+    <div><b>2</b><span>Levels of theory, so the copper oxidation-state balance is checked, not assumed</span></div>
+  </div>
+</div></section>
+
+<section class="band cu" id="cycle"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · the process</span><h2>One cycle, three atmospheres</h2></div><p>The copper sees three very different environments in one cycle. Each one can favour a different copper species, so a site that is stable after activation may not be the one that meets the methane, or the one present when methanol leaves.</p></div>
+  <div class="glass">
+    <div class="ctl"><button type="button" data-s="0" aria-pressed="true">1 · Activation</button><button type="button" data-s="1" aria-pressed="false">2 · Methane loading</button><button type="button" data-s="2" aria-pressed="false">3 · Steam extraction</button><span class="sp"></span><button type="button" class="play" aria-pressed="false">Pause</button></div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="cy" role="img" aria-label="A chabazite cage drawn as rings of silicon and oxygen with one aluminium, and a copper ion in an eight-membered ring window. In the activation step hot oxygen molecules stream in and the copper glows; in methane loading methane molecules enter and a methyl group binds to copper through oxygen; in steam extraction water molecules flood in and methanol leaves the pore. Candidate copper species flicker around the copper with a question mark."></canvas>
+    <p class="fine">Step conditions follow the published optimised protocol for Cu-SSZ-13 (Pappas et al., 2017): activation in O₂ at 500 °C, methane at 200 °C, extraction with 10 % steam at 200 °C. Which copper species is most stable at each step is the result of the study and is not shown here.</p>
+  </div>
+</div></section>
+
+<section class="band cu" id="sites"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · the candidates</span><h2>Every mononuclear copper site, side by side</h2></div><p>Instead of assuming one active site, we built each plausible single-copper species in the eight- and six-membered rings, optimised it and computed its vibrational free energy. Each family is drawn here as it binds in the ring window.</p></div>
+  <div class="glass">
+    <canvas class="gal" role="img" aria-label="A grid of eight-membered and six-membered zeolite ring windows, each holding a copper ion with a different ligand: bare copper, hydroxyl, oxyl, superoxo, two waters, hydroxyl with two waters, methoxy, and copper on a paired-aluminium ring. Each tile lights up in turn."></canvas>
+    <ul class="legend"><li><i style="background:#e7c873"></i>Si</li><li><i style="background:#9aa4f5"></i>Al</li><li><i style="background:#ef4444"></i>O</li><li><i style="background:#38bdf8"></i>Cu</li><li><i style="background:#f1f5f9"></i>H</li><li><i style="background:#475569"></i>C</li></ul>
+    <p class="fine">Schematic ring windows; the optimised geometries and bond lengths are in the manuscript.</p>
+  </div>
+</div></section>
+
+<section class="band cu" id="maps"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Interactive · digitized result</span><h2>Where each copper species wins</h2></div><p>Ab initio thermodynamics turns the free energies into maps of the most stable species against temperature and water pressure. Near the steam-extraction condition, copper on an isolated Al sits close to several boundaries, while copper on a paired-Al ring is clearly hydrated. Move the probe to see which species wins.</p></div>
+  <div class="glass">
+    <div class="ctl"><button type="button" data-m="m1" aria-pressed="true">Isolated Al</button><button type="button" data-m="m2" aria-pressed="false">Paired Al</button><span class="sp"></span><button type="button" class="tour" aria-pressed="true">Auto-probe</button></div>
+    <p class="cap" aria-live="polite">&nbsp;</p>
+    <canvas class="mp" role="img" aria-label="Stability map with temperature increasing to the right and water pressure increasing upwards, coloured by the most stable copper species. A glowing probe moves across the map and a label names the species under it. A star marks the steam-extraction condition."></canvas>
+    <ul class="legend lg-m1"><li><i style="background:#0072b2"></i>bare Cu(I), six-ring</li><li><i style="background:#d55e00"></i>[CuOH]⁺, eight-ring</li><li><i style="background:#2e9bd6"></i>Cu(I) with two waters</li><li><i style="background:#e69f00"></i>[CuOH]⁺ with two waters</li></ul>
+    <ul class="legend lg-m2" style="display:none"><li><i style="background:#d55e00"></i>Cu(II) on paired Al</li><li><i style="background:#e69f00"></i>Cu(II) on paired Al with two waters</li></ul>
+    <p class="fine">Region shapes digitized from the manuscript figure (PBE-D3, O₂ at 10⁻⁶ bar). Axis values and energies are withheld until publication. Drag or tap on the map to move the probe.</p>
+  </div>
+</div></section>
+
+<section class="band cu" id="functional"><div class="wrap">
+  <div class="intro"><div><span class="kicker">Animated · the main uncertainty</span><h2>The functional decides how much Cu(II) you see</h2></div><p>Switching from a GGA functional to a hybrid one does not move every species equally. Cu(II) species drop relative to Cu(I) while Cu(I) stays almost where it was, so the Cu(I)/Cu(II) balance is the quantity any copper-zeolite study must check.</p></div>
+  <div class="glass">
+    <canvas class="fn" role="img" aria-label="Bars for several copper species morph between two levels of theory: the Cu(II) bars drop while the Cu(I) bars stay level or rise, showing that the change separates the two oxidation states."></canvas>
+    <ul class="legend"><li><i style="background:#38bdf8"></i>Cu(I) species</li><li><i style="background:#f97316"></i>Cu(II) species</li></ul>
+    <p class="fine">Relative shifts only; the energy scale is withheld until publication.</p>
+  </div>
+</div></section>
+
+<section class="band cu"><div class="wrap">
+  <div class="intro"><div><span class="kicker">What we learn</span><h2>Insights for copper-zeolite catalysis</h2></div><p>Shared ahead of publication, without the numbers.</p></div>
+  <div class="look">
+    <article class="card"><div class="ico">T·p</div><h3>Conditions choose the site</h3><p>The most stable copper species changes from step to step of the cycle. A site assigned under one atmosphere cannot simply be carried over to the next.</p></article>
+    <article class="card"><div class="ico">±</div><h3>Check the oxidation-state balance</h3><p>The Cu(I)/Cu(II) balance shifts strongly with the functional, so conclusions about Cu(II) sites need a hybrid-functional check, or better, a higher-level benchmark.</p></article>
+    <article class="card"><div class="ico">Cu₂</div><h3>Look beyond one copper</h3><p>Paired-Al sites, copper pairs and kinetics all shape which copper the X-rays see. The next step is a systematic study of multinuclear copper and Al distributions.</p></article>
+  </div>
+  <p class="cite">Moradi, R. Mononuclear copper speciation in Cu-SSZ-13 zeolite during stepwise methane-to-methanol conversion. Manuscript in preparation. Experimental conditions from Pappas, D. K. et al., J. Am. Chem. Soc. 139, 14961–14975 (2017).</p>
+  <p class="note">Related: <a class="more" href="co2-capture.html">CO₂ capture in porous sorbents</a> · <a class="more" href="ml-potentials.html">machine-learned potentials</a> · <a class="more" href="./#contact">Contact ψ*lab</a></p>
+</div></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function text(ctx, s, x, y, size, col, align, weight, font) { ctx.font = (weight || 500) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); }
+  function glow(ctx, x, y, r, col, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function bg(ctx, W, H) { var g = ctx.createRadialGradient(W * .7, -40, 20, W * .5, H * .4, W); g.addColorStop(0, "#0c2236"); g.addColorStop(1, "#040b13"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  function Anim(cv, W, H, draw, opts) {
+    opts = opts || {}; var self = this; cv.style.aspectRatio = W + " / " + H;
+    this.ctx = cv.getContext("2d"); this.t = reduce ? (opts.still || 30) : 0; this.visible = false; this.raf = 0;
+    function size() { var w = cv.clientWidth || W, d = Math.min(devicePixelRatio || 1, 2); self.S = w / W * d; self.u = Math.max(1, (opts.minW || 560) / w); cv.width = Math.round(W * self.S); cv.height = Math.round(H * self.S); self.render(); }
+    this.render = function () { self.ctx.setTransform(self.S, 0, 0, self.S, 0, 0); self.ctx.lineWidth = 1; self.ctx.globalAlpha = 1; self.ctx.setLineDash([]); draw(self.ctx, self); };
+    this.kick = function () {
+      if (self.raf || reduce || !self.visible || document.hidden) { if (reduce) self.render(); return; }
+      var last = null; self.raf = requestAnimationFrame(function f(ts) {
+        if (!self.visible || document.hidden) { self.raf = 0; return; }
+        if (last !== null) self.t += Math.min(.05, (ts - last) / 1000); last = ts; self.render(); self.raf = requestAnimationFrame(f);
+      });
+    };
+    addEventListener("resize", size); document.addEventListener("visibilitychange", this.kick);
+    new IntersectionObserver(function (es) { self.visible = es[0].isIntersecting; self.kick(); }, { threshold: .05 }).observe(cv);
+    size();
+  }
+  function h2x(ctx, x, y, s, a) { ctx.globalAlpha = a; glow(ctx, x, y, 16 * s, "rgba(224,242,254,.9)", .5 * a); ctx.globalAlpha = a; ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(x - 4 * s, y, 4.2 * s, 0, 6.283); ctx.arc(x + 4 * s, y, 4.2 * s, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+
+  var M = {"T":[375,675],"logp":[0,-8],"m1":["318 244 142 016","316 243 143 018","315 241 145 019","314 239 146 021","313 237 148 022","312 235 150 023","311 234 150 025","310 232 152 026","39 232 152 027","38 231 32 01 149 029","37 227 13 22 32 21 148 030","36 226 15 22 150 031","35 225 157 033","34 223 159 034","33 222 160 035","32 221 160 037","31 220 161 038","219 162 039","217 163 040","215 164 041","213 164 043","211 165 044","29 166 045","27 167 046","25 168 047","24 168 048","22 169 049","170 050","168 052","167 053","166 054","165 055","164 056","163 057","162 058","161 059","160 060","159 061","158 062","157 063","156 064","155 065","154 066","153 067","152 068","151 069","151 069","150 070","149 071","148 072","147 073","146 074","145 075","144 076","144 076","143 077","142 078","141 079","140 080","139 081","139 081","138 082","137 083","136 084","135 085","135 085","134 086","133 087","132 088","132 088","131 089","130 090","129 091","128 092","128 092","127 093","126 094","126 094","125 095","124 096"],"m2":["185 035","183 037","180 040","178 042","176 044","173 047","171 049","169 051","167 053","164 056","162 058","160 060","158 062","156 064","154 066","152 068","150 070","149 071","146 074","145 075","143 077","142 078","139 081","138 082","136 084","135 085","133 087","131 089","130 090","128 092","127 093","125 095","124 096","123 097","121 099","120 0100","118 0102","117 0103","116 0104","115 0105","113 0107","112 0108","111 0109","110 0110","18 0112","17 0113","16 0114","15 0115","14 0116","13 0117","12 0118","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120"],"C3":[473,-1]};
+  function ballc(ctx, x, y, r, c) { var g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, "#ffffff"); g.addColorStop(.35, c); g.addColorStop(1, "rgba(0,0,0,.55)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
+  var CS = { Si: "#e7c873", Al: "#9aa4f5", O: "#ef4444", Cu: "#38bdf8", H: "#f1f5f9", C: "#475569" };
+  // ring of T atoms with bridging O; returns T positions
+  function ring(ctx, cx, cy, r, n, alIdx, rot, s) {
+    var T = []; for (var i = 0; i < n; i++) { var a = rot + i / n * 6.283; T.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    ctx.lineWidth = 3 * s; ctx.strokeStyle = "rgba(231,200,115,.55)";
+    for (i = 0; i < n; i++) { var p = T[i], q = T[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ox = mx + (mx - cx) * .12, oy = my + (my - cy) * .12;
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(ox, oy); ctx.lineTo(q[0], q[1]); ctx.stroke(); ballc(ctx, ox, oy, 4.2 * s, CS.O); }
+    for (i = 0; i < n; i++) ballc(ctx, T[i][0], T[i][1], 7 * s, (alIdx || []).indexOf(i) >= 0 ? CS.Al : CS.Si);
+    ctx.lineWidth = 1; return T;
+  }
+  function ligand(ctx, kind, x, y, ang, s, t) {
+    var d = 22 * s, ox = x + Math.cos(ang) * d, oy = y + Math.sin(ang) * d;
+    function bond(a, b, c, e) { ctx.strokeStyle = "rgba(226,232,240,.6)"; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, e); ctx.stroke(); ctx.lineWidth = 1; }
+    if (kind === "OH" || kind === "O" || kind === "OCH3") { bond(x, y, ox, oy); ballc(ctx, ox, oy, 6 * s, CS.O);
+      if (kind === "OH") { var hx = ox + Math.cos(ang + .7) * 12 * s, hy = oy + Math.sin(ang + .7) * 12 * s; bond(ox, oy, hx, hy); ballc(ctx, hx, hy, 3.6 * s, CS.H); }
+      if (kind === "OCH3") { var cx = ox + Math.cos(ang + .6) * 16 * s, cy = oy + Math.sin(ang + .6) * 16 * s; bond(ox, oy, cx, cy); ballc(ctx, cx, cy, 5.5 * s, CS.C); for (var k = 0; k < 3; k++) { var a = ang + .6 + (k - 1) * 1.2, hx2 = cx + Math.cos(a) * 10 * s, hy2 = cy + Math.sin(a) * 10 * s; ballc(ctx, hx2, hy2, 3 * s, CS.H); } }
+      if (kind === "O") glow(ctx, ox, oy, 14 * s, "rgba(248,113,113,1)", .5 + .3 * Math.sin(t * 5)); }
+    if (kind === "O2") { bond(x, y, ox, oy); ballc(ctx, ox, oy, 5.5 * s, CS.O); var o2x = ox + Math.cos(ang - .5) * 12 * s, o2y = oy + Math.sin(ang - .5) * 12 * s; bond(ox, oy, o2x, o2y); ballc(ctx, o2x, o2y, 5.5 * s, CS.O); }
+    if (kind === "H2O") { bond(x, y, ox, oy); ballc(ctx, ox, oy, 5.5 * s, CS.O); ballc(ctx, ox + Math.cos(ang + .9) * 10 * s, oy + Math.sin(ang + .9) * 10 * s, 3.4 * s, CS.H); ballc(ctx, ox + Math.cos(ang - .9) * 10 * s, oy + Math.sin(ang - .9) * 10 * s, 3.4 * s, CS.H); }
+  }
+  function mol(ctx, kind, x, y, s, a) {
+    ctx.globalAlpha = a;
+    if (kind === "O2") { ballc(ctx, x - 5 * s, y, 5 * s, CS.O); ballc(ctx, x + 5 * s, y, 5 * s, CS.O); }
+    if (kind === "CH4") { ballc(ctx, x, y, 5.5 * s, CS.C); [[-8, -6], [8, -6], [-7, 7], [7, 7]].forEach(function (h) { ballc(ctx, x + h[0] * s, y + h[1] * s, 3.2 * s, CS.H); }); }
+    if (kind === "H2O") { ballc(ctx, x, y, 5.5 * s, CS.O); ballc(ctx, x - 7 * s, y - 5 * s, 3.4 * s, CS.H); ballc(ctx, x + 7 * s, y - 5 * s, 3.4 * s, CS.H); }
+    if (kind === "CH3OH") { ballc(ctx, x, y, 5.5 * s, CS.C); ballc(ctx, x + 11 * s, y, 5.5 * s, CS.O); ballc(ctx, x + 18 * s, y - 5 * s, 3.2 * s, CS.H); [[-8, -6], [-8, 6], [0, -10]].forEach(function (h) { ballc(ctx, x + h[0] * s, y + h[1] * s, 3 * s, CS.H); }); }
+    ctx.globalAlpha = 1;
+  }
+
+  // ===== 1. cycle =====
+  (function () {
+    var root = document.querySelector("#cycle"); if (!root) return;
+    var cap = root.querySelector(".cap"), btns = [].slice.call(root.querySelectorAll("button[data-s]")), pl = root.querySelector(".play"), playing = !reduce, st = 0, t0 = 0, last = "";
+    var STG = [{ n: "Activation", g: "O2", c0: "#4a1606", c1: "#0d0503", tc: "#fb923c", cond: "500 °C · 1 bar O₂ · dry", d: "Activation: hot, dry oxygen oxidises the copper. Which copper species forms here is what the X-ray spectra are used to identify." },
+      { n: "Methane loading", g: "CH4", c0: "#06323a", c1: "#020c10", tc: "#2dd4bf", cond: "200 °C · 1 bar CH₄", d: "Methane loading: a C–H bond breaks at copper and a methoxy group binds to the site, ready to become methanol." },
+      { n: "Steam extraction", g: "H2O", c0: "#0c2a4a", c1: "#030a14", tc: "#7dd3fc", cond: "200 °C · 10 % steam", d: "Steam extraction: water hydrolyses the methoxy, methanol leaves the pore, and water ligands crowd around the copper." }];
+    var CAND = ["Cu⁺", "CuOH⁺", "CuO⁺", "CuO₂⁺", "Cu(H₂O)₂⁺", "CuOCH₃⁺"], r = rng(17), gas = []; for (var i = 0; i < 26; i++) gas.push({ x: r(), y: r(), v: .6 + r() * .8, p: r() * 6 });
+    function set(i, fromBtn) { st = i; t0 = A.t; btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); }); if (fromBtn) { playing = false; pl.textContent = "Play"; } A.render(); }
+    var A = new Anim(root.querySelector("canvas.cy"), 1000, 460, function (ctx, A) {
+      var u = A.u, t = A.t, lt = t - t0; if (playing && lt > 7) { set((st + 1) % 3); lt = 0; }
+      var S = STG[st], W = 1000, H = 460, g = ctx.createRadialGradient(W * .4, H * .5, 20, W * .5, H * .5, W * .75); g.addColorStop(0, S.c0); g.addColorStop(1, S.c1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // second ring (6MR) in the background
+      ctx.globalAlpha = .45; ring(ctx, 770, 250, 82, 6, [], .3, .9); ctx.globalAlpha = 1;
+      var T = ring(ctx, 400, 230, 140, 8, [1], -.2, 1.15), al = T[1], cu = [400 + (al[0] - 400) * .45, 230 + (al[1] - 230) * .45];
+      // gas molecules flowing
+      gas.forEach(function (m, k) { var x = ((m.x + lt * .05 * m.v + t * .01) % 1) * W, y = m.y * H + Math.sin(t * m.v + m.p) * 10; if (Math.hypot(x - 400, y - 230) < 150) return; mol(ctx, S.g, x, y, 1.1, .75); });
+      glow(ctx, cu[0], cu[1], 60, S.tc, .35 + .15 * Math.sin(t * 3));
+      // copper and step-specific chemistry
+      var bind = ease((lt - 1.5) / 1.2);
+      if (st === 1 && bind > 0) { ligand(ctx, "OCH3", cu[0], cu[1], 2.4, 1.2, t); if (lt < 2.7) mol(ctx, "CH4", lerp(140, cu[0] - 40, ease((lt - .3) / 1.2)), lerp(120, cu[1] + 30, ease((lt - .3) / 1.2)), 1.3, 1); }
+      if (st === 2) { ligand(ctx, "H2O", cu[0], cu[1], 2.2, 1.2, t); ligand(ctx, "H2O", cu[0], cu[1], 3.4, 1.2, t); var f = ease((lt - .8) / 3); if (f > 0 && f < 1) mol(ctx, "CH3OH", lerp(cu[0] - 30, cu[0] - 40, f), lerp(cu[1] + 20, -20, f), 1.3, 1 - f * .3); }
+      if (st === 0) { for (var k = 0; k < 6; k++) { var a = t * .8 + k * 1.047; mol(ctx, "O2", cu[0] + Math.cos(a) * 70, cu[1] + Math.sin(a) * 50, .9, .5); } }
+      ballc(ctx, cu[0], cu[1], 13, CS.Cu); text(ctx, "Cu", cu[0], cu[1] + 1, 11, "#0b1020", "center", 800, MONO);
+      // candidate species ring with "?"
+      var cr = 0; CAND.forEach(function (c, k) { var a = -1.57 + k / CAND.length * 6.283 + t * .15, x = 400 + Math.cos(a) * 205, y = 230 + Math.sin(a) * 175, on = Math.floor(t * 1.5) % CAND.length === k;
+        ctx.globalAlpha = on ? 1 : .55; ctx.fillStyle = "rgba(3,12,20,.7)"; ctx.strokeStyle = on ? S.tc : "rgba(255,255,255,.2)"; ctx.font = "600 " + 12 * u + "px " + MONO; var w = ctx.measureText(c).width + 16; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 12 * Math.min(u, 1.4), w, 24 * Math.min(u, 1.4), 10); ctx.fill(); ctx.stroke(); text(ctx, c, x, y, 12 * u, on ? "#fff" : "#cbd5e1", "center", 600, MONO); ctx.globalAlpha = 1; });
+      text(ctx, "?", 400, 120, 30 * Math.min(u, 1.3), S.tc, "center", 800);
+      // condition panel
+      ctx.fillStyle = "rgba(3,12,20,.72)"; ctx.beginPath(); ctx.roundRect(650, 24, 326, 70, 14); ctx.fill();
+      text(ctx, (st + 1) + " · " + S.n, 668, 48, 16 * Math.min(u, 1.3), "#fff", "left", 700); text(ctx, S.cond, 668, 74, 13 * u, S.tc, "left", 600, MONO);
+      text(ctx, "eight-membered ring", 400, 412, 13 * u, "#cbd5e1", "center", 600); text(ctx, "six-membered ring", 770, 360, 12 * u, "#94a3b8", "center", 500);
+      if (S.d !== last) { last = S.d; cap.textContent = S.d; }
+    }, { still: 3, minW: 760 });
+    btns.forEach(function (b, k) { b.addEventListener("click", function () { set(k, true); }); });
+    pl.addEventListener("click", function () { playing = !playing; pl.textContent = playing ? "Pause" : "Play"; });
+    if (reduce) { playing = false; pl.textContent = "Play"; }
+  })();
+
+  // ===== 2. gallery =====
+  (function () {
+    var cv = document.querySelector("#sites canvas.gal"); if (!cv) return;
+    var G = [["Cu(I), eight-ring", 8, [], []], ["Cu(I), six-ring", 6, [], []], ["[CuOH]⁺", 8, [], ["OH"]], ["[CuO]⁺ oxyl", 8, [], ["O"]], ["[CuO₂]⁺ superoxo", 8, [], ["O2"]],
+      ["Cu(I)(H₂O)₂", 8, [], ["H2O", "H2O"]], ["[CuOH(H₂O)₂]⁺", 8, [], ["OH", "H2O", "H2O"]], ["[CuOCH₃]⁺ methoxy", 8, [], ["OCH3"]], ["Cu(II), paired Al", 6, [0, 3], []], ["Cu(II)(H₂O)₂, paired Al", 6, [0, 3], ["H2O", "H2O"]]];
+    new Anim(cv, 1000, 520, function (ctx, A) {
+      var u = A.u, t = A.t, W = 1000, cur = Math.floor(t / 1.4) % G.length;
+      var g = ctx.createRadialGradient(500, -40, 20, 500, 260, 700); g.addColorStop(0, "#0f2a40"); g.addColorStop(1, "#040b14"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 520);
+      G.forEach(function (s, k) { var col = k % 5, row = Math.floor(k / 5), cx = 100 + col * 200, cy = 125 + row * 250, on = k === cur, sc = on ? 1.08 : .95;
+        if (on) { glow(ctx, cx, cy, 120, "rgba(56,189,248,1)", .25); }
+        ctx.globalAlpha = on ? 1 : .7; var R = s[1] === 8 ? 62 : 46, al = s[2].length ? s[2] : [1], T = ring(ctx, cx, cy, R * sc, s[1], al, -.2, .62 * sc);
+        var a1 = T[al[0]], cu = s[2].length ? [cx, cy + 4] : s[1] === 6 ? [cx, cy] : [cx + (a1[0] - cx) * .42, cy + (a1[1] - cy) * .42];
+        var base = Math.atan2(cy - cu[1], cx - cu[0]) || 3.6; if (s[2].length) base = -1.57;
+        s[3].forEach(function (L, j) { ligand(ctx, L, cu[0], cu[1], base + (j - (s[3].length - 1) / 2) * 1.3, .85, t); });
+        ballc(ctx, cu[0], cu[1], 9 * sc, CS.Cu); ctx.globalAlpha = 1;
+        text(ctx, s[0], cx, cy + 92, 13 * u, on ? "#fff" : "#94a3b8", "center", on ? 700 : 500);
+      });
+    }, { still: 1, minW: 760 });
+  })();
+
+  // ===== 3. stability maps =====
+  (function () {
+    var root = document.querySelector("#maps"); if (!root) return;
+    var cap = root.querySelector(".cap"), mb = [].slice.call(root.querySelectorAll("button[data-m]")), tour = root.querySelector(".tour"), auto = !reduce, key = "m1", t0 = 0, probe = [.35, .3], last = "";
+    var NAMES = { m1: ["bare Cu(I) in the six-ring", "[CuOH]⁺ in the eight-ring", "Cu(I) with two water ligands", "[CuOH]⁺ with two water ligands"], m2: ["Cu(II) on the paired-Al ring", "Cu(II) on the paired-Al ring, with two waters"] };
+    var COL = { m1: ["#0072b2", "#d55e00", "#2e9bd6", "#e69f00"], m2: ["#d55e00", "#e69f00"] };
+    function dec(rows) { return rows.map(function (r) { var o = []; r.split(" ").forEach(function (tok) { var c = +tok[0], n = +tok.slice(1); for (var i = 0; i < n; i++) o.push(c); }); return o; }); }
+    var GR = { m1: dec(M.m1), m2: dec(M.m2) }, x0 = 90, x1 = 880, y0 = 30, y1 = 430;
+    var cv = root.querySelector("canvas.mp");
+    var A = new Anim(cv, 920, 500, function (ctx, A) {
+      var u = A.u, t = A.t, g = GR[key], ny = g.length, nx = g[0].length, rev = reduce ? 1 : ease((t - t0) / 1.4), cw = (x1 - x0) / nx, ch = (y1 - y0) / ny;
+      ctx.fillStyle = "#040b14"; ctx.fillRect(0, 0, 920, 500);
+      for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) { if (i / nx > rev) break; ctx.fillStyle = COL[key][g[j][i]]; ctx.fillRect(x0 + i * cw, y0 + j * ch, cw + .6, ch + .6); }
+      if (rev < 1) { var sx = x0 + rev * (x1 - x0); glow(ctx, sx, (y0 + y1) / 2, 90, "rgba(255,255,255,1)", .35); ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillRect(sx - 1, y0, 2, y1 - y0); }
+      // boundaries shimmer
+      ctx.fillStyle = "rgba(255,255,255,.22)"; for (j = 0; j < ny; j++) for (i = 1; i < nx; i++) if (g[j][i] !== g[j][i - 1] && i / nx <= rev) ctx.fillRect(x0 + i * cw - 1, y0 + j * ch, 2, ch + .6);
+      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+      text(ctx, "temperature  →", (x0 + x1) / 2, y1 + 26, 14 * u, "#cbd5e1", "center", 600); text(ctx, "colder", x0, y1 + 26, 12 * u, "#64748b", "left", 500); text(ctx, "hotter", x1, y1 + 26, 12 * u, "#64748b", "right", 500);
+      ctx.save(); ctx.translate(x0 - 30, (y0 + y1) / 2); ctx.rotate(-1.5708); text(ctx, "water pressure  →", 0, 0, 14 * u, "#cbd5e1", "center", 600); ctx.restore();
+      // extraction star
+      var stx = x0 + (M.C3[0] - M.T[0]) / (M.T[1] - M.T[0]) * (x1 - x0), sty = y0 + (M.logp[0] - M.C3[1]) / (M.logp[0] - M.logp[1]) * (y1 - y0);
+      ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0b1020"; ctx.lineWidth = 2; ctx.beginPath(); for (var k = 0; k < 10; k++) { var a = -1.5708 + k * .6283, rr = k % 2 ? 6 : 14; ctx[k ? "lineTo" : "moveTo"](stx + rr * Math.cos(a), sty + rr * Math.sin(a)); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1;
+      text(ctx, "steam extraction", stx + 18, sty - 14, 12.5 * u, "#fff", "left", 700);
+      // probe
+      if (auto) probe = [.5 + .42 * Math.sin(t * .23), .5 + .42 * Math.sin(t * .31 + 1)];
+      var px = x0 + probe[0] * (x1 - x0), py = y0 + probe[1] * (y1 - y0), ci = g[clamp(Math.floor(probe[1] * ny), 0, ny - 1)][clamp(Math.floor(probe[0] * nx), 0, nx - 1)], nm = NAMES[key][ci];
+      glow(ctx, px, py, 40, "rgba(255,255,255,1)", .45); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(px, py, 12, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.font = "700 " + 13 * u + "px " + FONT; var w = ctx.measureText(nm).width + 22, lx = clamp(px + 18, x0, x1 - w), ly = py < y0 + 50 ? py + 30 : py - 30;
+      ctx.fillStyle = "rgba(3,12,20,.85)"; ctx.beginPath(); ctx.roundRect(lx, ly - 15 * Math.min(u, 1.4), w, 30 * Math.min(u, 1.4), 10); ctx.fill(); ctx.fillStyle = COL[key][ci]; ctx.fillRect(lx + 6, ly - 6, 6, 12); text(ctx, nm, lx + 16, ly, 13 * u, "#fff", "left", 700);
+      var c = "Most stable here: " + nm + "."; if (c !== last) { last = c; cap.textContent = c; }
+    }, { still: 3, minW: 700 });
+    function setM(k) { key = k; t0 = A.t; mb.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === k ? "true" : "false"); }); root.querySelector(".lg-m1").style.display = k === "m1" ? "" : "none"; root.querySelector(".lg-m2").style.display = k === "m2" ? "" : "none"; A.render(); }
+    mb.forEach(function (b) { b.addEventListener("click", function () { setM(b.dataset.m); }); });
+    tour.addEventListener("click", function () { auto = !auto; tour.setAttribute("aria-pressed", auto ? "true" : "false"); });
+    function pt(e) { var r = cv.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * 920, sy = (e.clientY - r.top) / r.height * 500; if (sx < x0 || sx > x1 || sy < y0 || sy > y1) return; auto = false; tour.setAttribute("aria-pressed", "false"); probe = [(sx - x0) / (x1 - x0), (sy - y0) / (y1 - y0)]; A.render(); }
+    cv.addEventListener("pointerdown", function (e) { pt(e); cv.setPointerCapture(e.pointerId); }); cv.addEventListener("pointermove", function (e) { if (e.buttons) pt(e); });
+  })();
+
+  // ===== 4. functional shift =====
+  (function () {
+    var cv = document.querySelector("#functional canvas.fn"); if (!cv) return;
+    var B = [["Cu(I), six-ring", -.8, 1], ["Cu(I) + 2 H₂O", 20.4, 1], ["[CuOH]⁺, eight-ring", -32.5, 2], ["[CuOH]⁺, six-ring", -46, 2], ["[CuOH(H₂O)]⁺", -37, 2], ["[CuOH(H₂O)₂]⁺", -40, 2]];
+    new Anim(cv, 920, 420, function (ctx, A) {
+      var u = A.u, t = A.t, ph = (t % 6) / 6, f = reduce ? 1 : ph < .45 ? ease(ph / .35) : ph < .9 ? 1 : 1 - ease((ph - .9) / .1), zy = 140, sc = 4.4;
+      var g = ctx.createRadialGradient(460, -40, 20, 460, 210, 600); g.addColorStop(0, "#1b1440"); g.addColorStop(1, "#05040f"); ctx.fillStyle = g; ctx.fillRect(0, 0, 920, 420);
+      ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(60, zy); ctx.lineTo(880, zy); ctx.stroke(); ctx.setLineDash([]);
+      text(ctx, "zero = Cu(I) in the eight-ring", 880, zy - 14, 12 * u, "#94a3b8", "right", 500);
+      B.forEach(function (b, k) { var x = 110 + k * 135, h = -b[1] * sc * f, col = b[2] === 1 ? "#38bdf8" : "#f97316", y = h < 0 ? zy : zy - h;
+        glow(ctx, x, zy + h, 34, col, .35 * f); ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x - 26, Math.min(zy, zy + h), 52, Math.max(2, Math.abs(h)), 6); ctx.fill();
+        text(ctx, b[1] < -2 ? "↓" : b[1] > 2 ? "↑" : "·", x, zy + h + (h > 0 ? 16 : -14), 16, col, "center", 800);
+        ctx.save(); ctx.translate(x, 395); text(ctx, b[0], 0, 0, 12 * u, "#e2e8f0", "center", 600); ctx.restore(); });
+      ctx.fillStyle = "rgba(3,12,20,.75)"; ctx.beginPath(); ctx.roundRect(600, 20, 290, 46, 12); ctx.fill();
+      text(ctx, f < .5 ? "GGA (PBE-D3)" : "hybrid (PBE0)", 616, 43, 16 * Math.min(u, 1.3), f < .5 ? "#cbd5e1" : "#fde68a", "left", 700, MONO);
+    }, { still: 2.5, minW: 760 });
+  })();
+})();
+</script>
+
+<footer class="band"><div class="wrap">
+  <div><a class="brand" href="./" aria-label="SaiStar home"><img src="assets/saistar-logo-dark.png" alt="SaiStar, Scientific AI in Science-Technology Advanced Research" width="1200" height="428"></a><p style="margin-top:14px;max-width:42ch"><span class="psi"><i>ψ</i><sup>*</sup></span> (SaiStar), Scientific AI in Science-Technology Advanced Research, is a U.S.-based scientific research corporation. Its R&amp;D division <span class="psi"><i>ψ</i><sup>*</sup>lab</span> develops machine-learning and multiscale simulation methods for materials, porous media and the subsurface, water and biomedical systems.</p></div>
+  <div><h4>Research</h4><a href="./#lab"><span class="psi"><i>ψ</i><sup>*</sup>lab</span></a><a href="./#technology">Technology</a><a href="./#domains">Research domains</a><a href="./#programs">R&amp;D programs</a><a href="./#commercial">Commercialization</a><a href="./#partners">Partnerships</a></div>
+  <div><h4>Work with us</h4><a href="industrial.html">Industrial projects</a><a href="academic.html">Academic projects</a><a href="./#contact">Partner with us</a></div>
+  <div><h4>Company</h4><a href="./#team">Team</a><a href="./#careers">Careers</a><a href="capability.html">Capability statement</a><a href="./#company">Registration data</a><a href="mailto:contact@saistars.com">contact@saistars.com</a><a href="https://saistars.com">saistars.com</a></div>
+  <div class="legal"><span>© 2026 SaiStar Solutions Inc. · saistars.com. All rights reserved.</span><span>NAICS 541715 · UEI and CAGE: registration in progress</span></div>
+</div></footer>
+
+
+</body>
+</html>
