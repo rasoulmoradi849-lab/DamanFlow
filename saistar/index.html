@@ -451,12 +451,12 @@ a.more::after{content:" →"}
     <article class="prog">
       <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="30" y="80" width="240" height="14" rx="3" fill="#4e9bff" fill-opacity=".45"/><g fill="#4e9bff"><circle cx="40" cy="72" r="8"/><circle cx="62" cy="72" r="8"/><circle cx="84" cy="72" r="8"/><circle cx="106" cy="72" r="8"/><circle cx="128" cy="72" r="8"/><circle cx="150" cy="72" r="8"/><circle cx="172" cy="72" r="8"/><circle cx="194" cy="72" r="8"/><circle cx="216" cy="72" r="8"/><circle cx="238" cy="72" r="8"/><circle cx="260" cy="72" r="8"/></g><g fill="#f2a516"><circle cx="110" cy="52" r="7"/><circle cx="122" cy="40" r="4"/><circle cx="190" cy="48" r="7"/><circle cx="204" cy="36" r="4"/></g><g fill="none" stroke="#f2a516" stroke-width="1.5" opacity=".6"><path d="M122 34V14M204 30V10"/></g></svg>
       <div class="pbody">
-        <span class="pid">Program 2 · Clean hydrogen</span>
-        <h3>Low-iridium electrocatalysts</h3>
+        <span class="pid">Program 2 · Catalysts for energy and chemicals</span>
+        <h3>Low-iridium electrocatalysts and single-atom catalysts</h3>
         <dl>
-          <div><dt>Objective</dt><dd>Screen oxide and alloy catalysts for the oxygen evolution reaction that cut iridium and platinum loading while staying stable.</dd></div>
+          <div><dt>Objective</dt><dd>Screen oxide and alloy catalysts that cut iridium and platinum loading in water electrolysis, and single-atom catalysts in zeolites that turn methane into methanol, while staying stable.</dd></div>
           <div><dt>Innovation</dt><dd>Joint prediction of activity and dissolution stability, the property most screening studies ignore.</dd></div>
-          <div><dt>Commercial use</dt><dd>Ranked candidate lists and licensed models for electrolyzer and catalyst makers.</dd></div>
+          <div><dt>Commercial use</dt><dd>Ranked candidate lists and licensed models for electrolyzer, catalyst and chemical makers.</dd></div>
         </dl>
         <div class="trl"><span>Stage</span><i style="--v:2"></i><b>Concept → lab-validated model (TRL 2 → 4)</b></div>
         <div class="tags"><span>DOE HFTO</span><span>DOE BES</span><span>NSF CBET</span></div>
@@ -875,7 +875,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
       ctx.fillStyle = "rgba(255,193,59,.8)"; ctx.beginPath(); ctx.moveTo(W * .8 + 10, ay); ctx.lineTo(W * .8 - 4, ay - 7); ctx.lineTo(W * .8 - 4, ay + 7); ctx.fill();
       return [String(this.hops), (this.hops / Math.max(t, .1) * .08).toFixed(2) + " mA"]; } });
   // 2 · Clean hydrogen: water splitting on a low-iridium oxide surface, O2 bubbles rising
-  S.push({ n: "Clean hydrogen", t: "Low-iridium electrocatalysts", d: "Water splits at active sites of an oxide catalyst; oxygen bubbles away while the iridium stays scarce.", go: "./#programs", c: "#34d399",
+  S.push({ n: "Catalysts for energy and chemicals", t: "Low-iridium electrocatalysts", d: "Water splits at active sites of an oxide catalyst; oxygen bubbles away while the iridium stays scarce.", go: "./#programs", c: "#34d399",
     l: ["O₂ bubbles", "Ir sites"], init: function () { var r = R(9); this.r = r; this.w = []; this.b = []; this.hp = []; this.cnt = 0; this.sites = []; for (var i = 0; i < 13; i++) this.sites.push({ x: (i + .5) / 13, ir: i % 4 === 1, last: -9 }); },
     draw: function (t, dt) { var self = this, base = H * .44;
       bgGrad("#0b3a36", "#03100f", .3, .1);
