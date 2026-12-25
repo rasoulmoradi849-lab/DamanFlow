@@ -512,7 +512,7 @@ More ψ*Reels: https://saistars.com/reels
   function samplePsi() {
     var oc = document.createElement("canvas"); oc.width = W; oc.height = H; var o = oc.getContext("2d");
     o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle"; o.font = "700 520px 'Times New Roman', Georgia, serif"; o.fillText("ψ", PCX, PCY);
-    var d = o.getImageData(0, 0, W, H).data; PTS = [];
+    var d = o.getImageData(0, 0, W, H).data; MASK = d; PTS = [];
     for (var y = 0; y < H; y += 8) for (var x = 0; x < W; x += 8) if (d[(y * W + x) * 4 + 3] > 128) PTS.push([x + ((y / 8) % 2) * 4, y]);
     var r = rng(3); PARTS = [];
     var n = Math.min(1100, PTS.length); for (var i = PTS.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), tmp = PTS[i]; PTS[i] = PTS[j]; PTS[j] = tmp; }
@@ -521,6 +521,39 @@ More ψ*Reels: https://saistars.com/reels
       PARTS.push({ tx: p[0], ty: p[1], rt: Math.hypot(dx, dy), tt: Math.atan2(dy, dx), r0: r0p, t0: th0, turns: 1 + r() * .9, d: r() * .55, type: type, g: g, s: .75 + r() * .6, spin: (r() - .5) * 6 }); }
     LINKS = []; for (i = 0; i < 260; i++) { var a = PARTS[Math.floor(r() * n)], best = null, bd = 1e9; for (var k = 0; k < 40; k++) { var b = PARTS[Math.floor(r() * n)], dd = Math.hypot(a.tx - b.tx, a.ty - b.ty); if (b !== a && dd < bd && dd > 10) { bd = dd; best = b; } } if (best && bd < 60) LINKS.push([a, best]); }
     STARP = []; var sx = PCX + 520 * .42, sy = PCY - 520 * .38; for (i = 0; i < 160; i++) { var an = r() * 6.283, rr = 260 + r() * 420; STARP.push({ x0: sx + Math.cos(an) * rr, y0: sy + Math.sin(an) * rr, d: r() * .5, s: 1 + r() * 2 }); }
+  }
+  // ψ artwork: left half physics mesh, right half neural network, masked to the glyph
+  var PSIART = null, MASK = null, MESHE = [], NNE = [], NNN = [];
+  function inG(x, y) { x = Math.round(x); y = Math.round(y); return MASK && x >= 0 && y >= 0 && x < W && y < H && MASK[(y * W + x) * 4 + 3] > 128; }
+  function buildPsiArt() {
+    var r = rng(21), oc = document.createElement("canvas"); oc.width = W; oc.height = H; var o = oc.getContext("2d"), i, j;
+    o.font = "700 520px 'Times New Roman', Georgia, serif"; o.textAlign = "center"; o.textBaseline = "middle";
+    var g = o.createLinearGradient(PCX - 220, PCY - 260, PCX + 220, PCY + 260); g.addColorStop(0, "rgba(30,64,140,.95)"); g.addColorStop(1, "rgba(18,30,80,.95)"); o.fillStyle = g; o.fillText("ψ", PCX, PCY);
+    // mesh (left): jittered structured grid with diagonals
+    var sp = 24, P = [], cols = [], x0 = 230, y0 = 270, nx = Math.ceil((PCX + 6 - x0) / sp) + 1, ny = Math.ceil((940 - y0) / sp) + 1;
+    for (j = 0; j < ny; j++) { P.push([]); for (i = 0; i < nx; i++) { var x = x0 + i * sp + (r() - .5) * 9, y = y0 + j * sp + (r() - .5) * 9; if (i === nx - 1) x = PCX + 2; P[j].push([x, y]); } }
+    MESHE = []; for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { var p = P[j][i]; if (i < nx - 1) MESHE.push([p, P[j][i + 1]]); if (j < ny - 1) MESHE.push([p, P[j + 1][i]]); if (i < nx - 1 && j < ny - 1) MESHE.push([p, (i + j) % 2 ? P[j + 1][i + 1] : P[j + 1][i + 1]]); }
+    o.strokeStyle = "rgba(156,220,255,.85)"; o.lineWidth = 1.5; MESHE.forEach(function (e) { o.beginPath(); o.moveTo(e[0][0], e[0][1]); o.lineTo(e[1][0], e[1][1]); o.stroke(); });
+    o.fillStyle = "rgba(220,240,255,.9)"; for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { o.beginPath(); o.arc(P[j][i][0], P[j][i][1], 1.8, 0, 6.283); o.fill(); }
+    // neural network (right): layered nodes with sparse connections
+    NNN = []; var L = []; for (var c = 0; c < 14; c++) { var lx = PCX + 18 + c * 30, col = []; for (var y2 = 280 + (c % 2) * 14; y2 < 940; y2 += 28) col.push([lx + (r() - .5) * 6, y2]); L.push(col); }
+    NNE = []; for (c = 0; c < L.length - 1; c++) L[c].forEach(function (a) { for (var k = 0; k < 3; k++) { var b = L[c + 1][Math.floor(r() * L[c + 1].length)]; if (Math.abs(b[1] - a[1]) < 90) NNE.push([a, b]); } });
+    o.strokeStyle = "rgba(196,181,253,.6)"; o.lineWidth = 1.4; NNE.forEach(function (e) { o.beginPath(); o.moveTo(e[0][0], e[0][1]); o.lineTo(e[1][0], e[1][1]); o.stroke(); });
+    L.forEach(function (col) { col.forEach(function (n) { NNN.push(n); var gr = o.createRadialGradient(n[0] - 2, n[1] - 2, 1, n[0], n[1], 7); gr.addColorStop(0, "#fff"); gr.addColorStop(.5, "#fcd34d"); gr.addColorStop(1, "rgba(245,158,11,.6)"); o.fillStyle = gr; o.beginPath(); o.arc(n[0], n[1], 4.6, 0, 6.283); o.fill(); }); });
+    // seam
+    o.strokeStyle = "rgba(255,255,255,.35)"; o.setLineDash([6, 6]); o.lineWidth = 2; o.beginPath(); o.moveTo(PCX + 4, 250); o.lineTo(PCX + 4, 960); o.stroke(); o.setLineDash([]);
+    // mask to glyph, then rim
+    o.globalCompositeOperation = "destination-in"; o.fillStyle = "#fff"; o.fillText("ψ", PCX, PCY); o.globalCompositeOperation = "source-over";
+    o.lineWidth = 5; var rg = o.createLinearGradient(PCX - 220, PCY - 260, PCX + 220, PCY + 260); rg.addColorStop(0, "#ffffff"); rg.addColorStop(1, "#9cc7ff"); o.strokeStyle = rg; o.strokeText("ψ", PCX, PCY);
+    PSIART = oc;
+    MESHE = MESHE.filter(function (e) { return inG((e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2); });
+    NNE = NNE.filter(function (e) { return inG(e[0][0], e[0][1]) && inG(e[1][0], e[1][1]); });
+  }
+  function psiLive(t, a, ox, oy, s) {   // animated overlay: mesh shimmer + network pulses
+    if (a <= 0) return; ctx.save(); ctx.translate(ox, oy); ctx.scale(s, s);
+    ctx.lineWidth = 2.2; MESHE.forEach(function (e, i) { var mx = (e[0][0] + e[1][0]) / 2, my = (e[0][1] + e[1][1]) / 2, w = Math.sin(mx * .025 + my * .012 - t * 5); if (w < .75) return; ctx.globalAlpha = a * (w - .75) * 3.2; ctx.strokeStyle = "#e0f2fe"; ctx.beginPath(); ctx.moveTo(e[0][0], e[0][1]); ctx.lineTo(e[1][0], e[1][1]); ctx.stroke(); });
+    NNE.forEach(function (e, i) { var f = (t * 1.1 + i * .137) % 1; if (i % 2) return; var x = lerp(e[0][0], e[1][0], f), y = lerp(e[0][1], e[1][1], f); ctx.globalAlpha = a; glow(x, y, 12, "rgba(253,224,71,1)", .9 * a); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 6.283); ctx.fill(); });
+    ctx.lineWidth = 1; ctx.globalAlpha = 1; ctx.restore();
   }
   function ppos(p, k) { var ang = p.tt + (1 - k) * (p.t0 - p.tt + p.turns * 6.283), rad = lerp(p.r0, p.rt, k); return [PCX + Math.cos(ang) * rad, PCY + Math.sin(ang) * rad * (1 - .15 * (1 - k))]; }
   function orbits(cx, cy, sc, t, a) {
@@ -537,7 +570,8 @@ More ψ*Reels: https://saistars.com/reels
     ctx.strokeStyle = "rgba(120,160,255,.05)"; ctx.lineWidth = 1; for (var x = 0; x <= W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (var y = 0; y <= H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     BG.forEach(function (s) { ctx.globalAlpha = .25 + .25 * Math.sin(t * 1.3 + s[3]); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(s[0], (s[1] - t * 6 + H) % H, s[2], 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
   }
-  function psiMark(x, y, size, a, starSpin) {
+  function psiMark(x, y, size, a, starSpin, tt) {
+    if (PSIART && size >= 200) { var sc = size / 520; ctx.globalAlpha = a; ctx.drawImage(PSIART, x - PCX * sc, y - PCY * sc, W * sc, H * sc); psiLive(tt || 0, a, x - PCX * sc, y - PCY * sc, sc); ctx.globalAlpha = a; star(x + size * .42, y - size * .38, size * .14, starSpin || 0); ctx.globalAlpha = 1; return; }
     ctx.globalAlpha = a; ctx.font = "700 " + size + "px 'Times New Roman', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var g = ctx.createLinearGradient(x - size * .4, y - size * .5, x + size * .4, y + size * .5); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#9cc7ff"); ctx.fillStyle = g; ctx.fillText("ψ", x, y);
     star(x + size * .42, y - size * .38, size * .14, starSpin || 0); ctx.globalAlpha = 1;
@@ -567,8 +601,9 @@ More ψ*Reels: https://saistars.com/reels
     }); ctx.globalAlpha = 1;
     // constellation links flash across the formed ψ
     var lk = seg(t, 1.25, 1.6) * (1 - seg(t, 1.9, 2.4)) * out; if (lk > 0) { ctx.strokeStyle = "rgba(156,199,255," + .35 * lk + ")"; ctx.lineWidth = 1.2; LINKS.forEach(function (l) { ctx.beginPath(); ctx.moveTo(l[0].tx, l[0].ty); ctx.lineTo(l[1].tx, l[1].ty); ctx.stroke(); }); ctx.lineWidth = 1; }
-    // solid ψ with glow
-    var solid = seg(t, 1.45, 2.0); if (solid > 0) { glow(PCX, PCY, 440, "rgba(110,170,255,1)", .38 * solid * out); ctx.save(); ctx.globalAlpha = solid * out; ctx.font = "700 520px 'Times New Roman', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; var g = ctx.createLinearGradient(PCX - 200, PCY - 260, PCX + 200, PCY + 260); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#9cc7ff"); ctx.fillStyle = g; ctx.fillText("ψ", PCX, PCY); ctx.restore(); }
+    // ψ artwork: physics mesh | neural network
+    var solid = seg(t, 1.45, 2.0); if (solid > 0) { glow(PCX, PCY, 440, "rgba(110,170,255,1)", .38 * solid * out); ctx.globalAlpha = solid * out; ctx.drawImage(PSIART, 0, 0); ctx.globalAlpha = 1; psiLive(t, solid * out, 0, 0, 1);
+      var lb = eo(seg(t, 1.8, 2.3)) * out; txt("PHYSICS", PCX - 150, 905, 22, "#9cdcff", "center", 700, MONO, lb); txt("AI", PCX + 150, 905, 22, "#fcd34d", "center", 700, MONO, lb); }
     // gold particles converge into the star
     var sx = PCX + 520 * .42, sy = PCY - 520 * .38, sa = seg(t, 1.35, 2.0);
     STARP.forEach(function (s) { var k = eo((sa - s.d * .4) / .6); if (k >= 1 || sa <= 0) return; ctx.globalAlpha = out * (.4 + .6 * k); ctx.fillStyle = "#ffcf6e"; ctx.beginPath(); ctx.arc(lerp(s.x0, sx, k), lerp(s.y0, sy, k), s.s, 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
@@ -645,7 +680,7 @@ More ψ*Reels: https://saistars.com/reels
   function outro(t, url) {
     var a = seg(t, 23.4, 24.0); if (a <= 0) return; var k = eo(seg(t, 23.5, 24.6));
     for (var i = 0; i < 3; i++) { var f = ((t - 23.4) * .6 + i / 3) % 1; ctx.strokeStyle = "rgba(255,207,110," + (1 - f) * .5 * a + ")"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, 560, 140 + f * 380, 0, 6.283); ctx.stroke(); } ctx.lineWidth = 1;
-    glow(W / 2, 560, 380, "rgba(110,170,255,1)", .35 * a); psiMark(W / 2 - 20, 560, 380 * (.8 + .2 * k), a, t * 1.2); orbits(W / 2 - 20, 580, .8, t, a * k);
+    glow(W / 2, 560, 380, "rgba(110,170,255,1)", .35 * a); psiMark(W / 2 - 20, 560, 380 * (.8 + .2 * k), a, t * 1.2, t); orbits(W / 2 - 20, 580, .8, t, a * k);
     txt("Full study, animated", W / 2, 900, 38, "#cfe0ff", "center", 600, FONT, eo(seg(t, 24, 24.6)));
     var u = eo(seg(t, 24.2, 24.9)); pill(W / 2 - 400, 950, 800, 96, "rgba(242,165,22," + .18 * u + ")", "rgba(242,165,22," + u + ")"); ctx.font = "800 46px " + MONO; var fs = Math.min(46, 46 * 720 / ctx.measureText(url).width); txt(url, W / 2, 999, fs, "#ffcf6e", "center", 800, MONO, u);
     txt("Follow SaiStar for more ψ*Reels", W / 2, 1140, 36, "#fff", "center", 700, FONT, eo(seg(t, 24.8, 25.4)));
@@ -781,7 +816,7 @@ More ψ*Reels: https://saistars.com/reels
     background(t, "rgba(244,114,182,.5)");
     intro(t); pHook(t); pUnzip(t); pTrain(t); pTake(t); outro(t, "saistars.com/pfas-destruction"); watermark(t); progress(t);
   }
-  var READY = document.fonts.ready.then(function () { samplePsi(); });
+  var READY = document.fonts.ready.then(function () { samplePsi(); buildPsiArt(); });
   var REELS = { lithium: { cv: "rv", draw: drawLi }, hydrogen: { cv: "rv2", draw: drawH2 }, pfas: { cv: "rv3", draw: drawPF } };
   window.__reels = {}; Object.keys(REELS).forEach(function (k) { var R = REELS[k], el = document.getElementById(R.cv); window.__reels[k] = { dur: DUR, ready: function () { return READY; }, draw: function (t) { ctx = el.getContext("2d"); R.draw(t); }, canvas: el }; });
   window.__reel = window.__reels.lithium;
