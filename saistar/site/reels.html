@@ -467,6 +467,41 @@ More ψ*Reels: https://saistars.com/reels
   </div>
 </div></section>
 
+<section class="band reels" id="copper"><div class="wrap">
+  <div class="intro"><div><span class="kicker">ψ*Reel 04 · Copper-zeolite catalysis</span><h2>One copper atom, three atmospheres</h2></div><p>Single copper ions inside the pores of the zeolite SSZ-13 turn methane into methanol in a three-step cycle. Which copper species sits in the pore at each step is still debated, and first-principles thermodynamics can answer it.</p></div>
+  <div class="reel">
+    <div class="player">
+      <canvas id="rv4" width="1080" height="1350" role="img" aria-label="Animated reel: the ψ* logo forms from particles; a methane molecule becomes methanol across a glowing copper atom; an eight-membered zeolite ring holds a copper ion through three steps, hot oxygen, methane and steam, until methanol leaves the pore; digitized stability maps of copper species against temperature and water pressure are scanned by a probe that stops at the steam-extraction condition; three takeaway cards follow; the reel ends with the link saistars.com/copper-zeolite-catalysis."></canvas>
+      <div class="pbar"><button type="button" id="rv4-play">Pause</button><button type="button" id="rv4-re">Restart</button><input id="rv4-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tm" id="rv4-tm">0.0 s</span></div>
+    </div>
+    <div class="rinfo">
+      <span class="kicker">From Program 2 · Catalysts for energy and chemicals</span>
+      <h3>Conditions choose the copper</h3>
+      <p>We computed 22 mononuclear copper sites in Cu-SSZ-13 and mapped which one is most stable against temperature and water pressure. The maps in the reel are digitized from our manuscript; axis values and energies are withheld until publication. Step conditions follow Pappas et al. (2017).</p>
+      <div class="acts"><a class="btn grad" href="media/reels/psireel-04-copper.mp4" download>Download MP4</a><a class="btn line" href="copper-zeolite-catalysis">Open the full page</a><button type="button" class="btn line" id="cp4">Copy LinkedIn post</button><span class="copied" id="cpok4" hidden>Copied</span></div>
+      <div class="post" id="post4">Methane to methanol in one step, with a single copper atom. ⚛️🔥
+
+Copper ions held inside the pores of the zeolite SSZ-13 can turn methane, the main part of natural gas, into methanol. The catch: the copper lives through three very different atmospheres in one cycle.
+
+🔹 Activation in hot, dry oxygen
+🔹 Methane loading, where a C–H bond breaks at the copper
+🔹 Steam extraction, where methanol finally leaves the pore
+
+So which copper species is actually there at each step? At SaiStar ψ*lab we computed 22 single-copper sites from first principles and mapped which one wins against temperature and water pressure.
+
+What we learn:
+🔹 Conditions choose the site: a copper assigned under one atmosphere can't simply be carried to the next
+🔹 The Cu(I)/Cu(II) balance shifts with the DFT functional, so it must be checked, not assumed
+🔹 Paired-Al sites and copper pairs are the next frontier
+
+Full page, animated: https://saistars.com/copper-zeolite-catalysis
+More ψ*Reels: https://saistars.com/reels
+
+#catalysis #zeolites #methane #methanol #DFT #computationalchemistry #naturalgas #SaiStar</div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band reels"><div class="wrap">
   <div class="intro"><div><span class="kicker">How we make them</span><h2>Accurate first, eye-catching second</h2></div><p>Every reel starts from a study on this site and keeps its numbers honest.</p></div>
   <div class="howto">
@@ -816,8 +851,103 @@ More ψ*Reels: https://saistars.com/reels
     background(t, "rgba(244,114,182,.5)");
     intro(t); pHook(t); pUnzip(t); pTrain(t); pTake(t); outro(t, "saistars.com/pfas-destruction"); watermark(t); progress(t);
   }
-  var READY = document.fonts.ready.then(function () { samplePsi(); buildPsiArt(); });
-  var REELS = { lithium: { cv: "rv", draw: drawLi }, hydrogen: { cv: "rv2", draw: drawH2 }, pfas: { cv: "rv3", draw: drawPF } };
+
+  // ===== Reel 04 · Copper-zeolite catalysis =====
+  var CY = "#7dd3fc", CS = { Si: "#e7c873", Al: "#9aa4f5", O: "#ef4444", Cu: "#38bdf8", H: "#f1f5f9", C: "#64748b" }, CUM = {"m1":["318 244 142 016","316 243 143 018","315 241 145 019","314 239 146 021","313 237 148 022","312 235 150 023","311 234 150 025","310 232 152 026","39 232 152 027","38 231 32 01 149 029","37 227 13 22 32 21 148 030","36 226 15 22 150 031","35 225 157 033","34 223 159 034","33 222 160 035","32 221 160 037","31 220 161 038","219 162 039","217 163 040","215 164 041","213 164 043","211 165 044","29 166 045","27 167 046","25 168 047","24 168 048","22 169 049","170 050","168 052","167 053","166 054","165 055","164 056","163 057","162 058","161 059","160 060","159 061","158 062","157 063","156 064","155 065","154 066","153 067","152 068","151 069","151 069","150 070","149 071","148 072","147 073","146 074","145 075","144 076","144 076","143 077","142 078","141 079","140 080","139 081","139 081","138 082","137 083","136 084","135 085","135 085","134 086","133 087","132 088","132 088","131 089","130 090","129 091","128 092","128 092","127 093","126 094","126 094","125 095","124 096"],"m2":["185 035","183 037","180 040","178 042","176 044","173 047","171 049","169 051","167 053","164 056","162 058","160 060","158 062","156 064","154 066","152 068","150 070","149 071","146 074","145 075","143 077","142 078","139 081","138 082","136 084","135 085","133 087","131 089","130 090","128 092","127 093","125 095","124 096","123 097","121 099","120 0100","118 0102","117 0103","116 0104","115 0105","113 0107","112 0108","111 0109","110 0110","18 0112","17 0113","16 0114","15 0115","14 0116","13 0117","12 0118","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120","0120"],"star":[0.3267,0.125]};
+  function cmol(kind, x, y, s, a) {
+    if (kind === "O2") { ballr(x - 5 * s, y, 5 * s, CS.O, a); ballr(x + 5 * s, y, 5 * s, CS.O, a); }
+    if (kind === "CH4") { [[-8, -6], [8, -6]].forEach(function (h) { ballr(x + h[0] * s, y + h[1] * s, 3.2 * s, CS.H, a); }); ballr(x, y, 5.5 * s, CS.C, a); [[-7, 7], [7, 7]].forEach(function (h) { ballr(x + h[0] * s, y + h[1] * s, 3.2 * s, CS.H, a); }); }
+    if (kind === "H2O") { ballr(x - 7 * s, y - 5 * s, 3.4 * s, CS.H, a); ballr(x + 7 * s, y - 5 * s, 3.4 * s, CS.H, a); ballr(x, y, 5.5 * s, CS.O, a); }
+    if (kind === "CH3OH") { [[-8, -6], [0, -10]].forEach(function (h) { ballr(x + h[0] * s, y + h[1] * s, 3 * s, CS.H, a); }); ballr(x, y, 5.5 * s, CS.C, a); ballr(x - 8 * s, y + 6 * s, 3 * s, CS.H, a); ballr(x + 11 * s, y, 5.5 * s, CS.O, a); ballr(x + 18 * s, y - 5 * s, 3.2 * s, CS.H, a); }
+  }
+  function cbond(x1, y1, x2, y2, w, a) { ctx.globalAlpha = a; ctx.strokeStyle = "rgba(226,232,240,.7)"; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.lineWidth = 1; ctx.globalAlpha = 1; }
+  function cligand(kind, x, y, ang, s, a, t) {
+    var d = 22 * s, ox = x + Math.cos(ang) * d, oy = y + Math.sin(ang) * d;
+    if (kind === "OH" || kind === "O" || kind === "OCH3") { cbond(x, y, ox, oy, 2 * s, a); if (kind === "O") glow(ox, oy, 16 * s, "rgba(248,113,113,1)", (.5 + .3 * Math.sin(t * 6)) * a); ballr(ox, oy, 6 * s, CS.O, a);
+      if (kind === "OH") { var hx = ox + Math.cos(ang + .7) * 12 * s, hy = oy + Math.sin(ang + .7) * 12 * s; cbond(ox, oy, hx, hy, 2 * s, a); ballr(hx, hy, 3.6 * s, CS.H, a); }
+      if (kind === "OCH3") { var cx = ox + Math.cos(ang + .6) * 16 * s, cy = oy + Math.sin(ang + .6) * 16 * s; cbond(ox, oy, cx, cy, 2 * s, a); ballr(cx, cy, 5.5 * s, CS.C, a); for (var k = 0; k < 3; k++) { var an = ang + .6 + (k - 1) * 1.2; ballr(cx + Math.cos(an) * 10 * s, cy + Math.sin(an) * 10 * s, 3 * s, CS.H, a); } } }
+    if (kind === "O2") { cbond(x, y, ox, oy, 2 * s, a); ballr(ox, oy, 5.5 * s, CS.O, a); var o2x = ox + Math.cos(ang - .5) * 12 * s, o2y = oy + Math.sin(ang - .5) * 12 * s; cbond(ox, oy, o2x, o2y, 2 * s, a); ballr(o2x, o2y, 5.5 * s, CS.O, a); }
+    if (kind === "H2O") { cbond(x, y, ox, oy, 2 * s, a); ballr(ox + Math.cos(ang + .9) * 10 * s, oy + Math.sin(ang + .9) * 10 * s, 3.4 * s, CS.H, a); ballr(ox + Math.cos(ang - .9) * 10 * s, oy + Math.sin(ang - .9) * 10 * s, 3.4 * s, CS.H, a); ballr(ox, oy, 5.5 * s, CS.O, a); }
+  }
+  function cring(cx, cy, r, n, alIdx, rot, s, a) {
+    var T = [], i; for (i = 0; i < n; i++) { var an = rot + i / n * 6.283; T.push([cx + r * Math.cos(an), cy + r * Math.sin(an)]); }
+    for (i = 0; i < n; i++) { var p = T[i], q = T[(i + 1) % n], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, ox = mx + (mx - cx) * .12, oy = my + (my - cy) * .12;
+      ctx.globalAlpha = a; ctx.strokeStyle = "rgba(231,200,115,.6)"; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(ox, oy); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.lineWidth = 1; ctx.globalAlpha = 1; ballr(ox, oy, 4.4 * s, CS.O, a); }
+    for (i = 0; i < n; i++) ballr(T[i][0], T[i][1], 7.4 * s, alIdx.indexOf(i) >= 0 ? CS.Al : CS.Si, a);
+    return T;
+  }
+  function cuAtom(x, y, r, a, t, col) { glow(x, y, r * 4, col || "rgba(56,189,248,1)", (.55 + .2 * Math.sin(t * 4)) * a); ballr(x, y, r, CS.Cu, a); txt("Cu", x, y + 1, r * .8, "#04202f", "center", 800, FONT, a); }
+  function cHook(t) {
+    var a = vis(t, 3.2, 6.6, .4); if (a <= 0) return; var k = seg(t, 3.25, 4.6);
+    txt("GAS → LIQUID", W / 2, 250, 30, CY, "center", 700, MONO, eo(k * 2) * a);
+    ctx.globalAlpha = a; caption(["Methane to methanol", "in one step,", "with one copper atom?"], 360, 78, k * 1.3); ctx.globalAlpha = 1;
+    var g = eo(seg(t, 4.0, 4.8)) * a, m = eo(seg(t, 4.8, 5.8)), y = 900;
+    cmol("CH4", 230, y, 6.5, g); txt("methane", 230, y + 130, 34, "#cfe0ff", "center", 700, FONT, g); txt("natural gas", 230, y + 172, 24, "#8fa3c8", "center", 500, FONT, g);
+    ctx.globalAlpha = g; ctx.strokeStyle = "rgba(125,211,252,.55)"; ctx.lineWidth = 5; ctx.setLineDash([14, 12]); ctx.lineDashOffset = -t * 60; ctx.beginPath(); ctx.moveTo(340, y); ctx.lineTo(740, y); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; ctx.globalAlpha = 1;
+    cuAtom(540, y, 44, g, t);
+    for (var i = 0; i < 6; i++) { var f = (t * .7 + i / 6) % 1; ctx.globalAlpha = g * Math.sin(f * 3.14); ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(lerp(360, 720, f), y + Math.sin(f * 9 + i) * 18, 4, 0, 6.283); ctx.fill(); } ctx.globalAlpha = 1;
+    cmol("CH3OH", 820, y, 6.5 * (.6 + .4 * m), m * a); txt("methanol", 860, y + 130, 34, "#cfe0ff", "center", 700, FONT, m * a); txt("liquid fuel & feedstock", 860, y + 172, 24, "#8fa3c8", "center", 500, FONT, m * a);
+  }
+  var CSTG = [["Activation", "500 °C · dry O₂", "#fb923c", "rgba(251,146,60,1)", "O2"], ["Methane loading", "200 °C · CH₄", "#2dd4bf", "rgba(45,212,191,1)", "CH4"], ["Steam extraction", "200 °C · 10 % steam", "#7dd3fc", "rgba(125,211,252,1)", "H2O"]];
+  function cCycle(t) {
+    var a = vis(t, 6.6, 13.4, .4); if (a <= 0) return;
+    txt("THE CU-SSZ-13 CYCLE", W / 2, 205, 30, CY, "center", 700, MONO, a);
+    caption(["One copper atom,", "three atmospheres."], 270, 66, seg(t, 6.7, 7.8) * a);
+    var T0 = 7.2, SL = 2.05, st = clamp(Math.floor((t - T0) / SL), 0, 2), u = clamp((t - T0 - st * SL) / SL, 0, 1), S = CSTG[st], cx = W / 2, cy = 720, R = 235, sa = eo(seg(t, 6.9, 7.6)) * a;
+    glow(cx, cy, 430, S[3], (.18 + .06 * Math.sin(t * 3)) * a * (t > T0 ? 1 : .5));
+    var ring = cring(cx, cy, R, 8, [0], .3927 / 1, 2.1, sa);
+    var cux = cx + 95, cuy = cy + 30; ctx.globalAlpha = sa * .5; ctx.strokeStyle = "rgba(125,211,252,.6)"; ctx.setLineDash([6, 8]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cux, cuy); ctx.lineTo(ring[0][0], ring[0][1]); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; ctx.globalAlpha = 1;
+    txt("Al", ring[0][0] + 34, ring[0][1] + 4, 24, "#c7d2fe", "left", 700, FONT, sa);
+    if (t > T0) for (var i = 0; i < 12; i++) { var f = ((t - T0) * .55 + i / 12) % 1, sd = rng(i * 7 + 3)(), x0 = -60, y0 = cy - 300 + sd * 600, x = lerp(x0, cx - 40, f), y = lerp(y0, cy + (sd - .5) * 160, f), fa = Math.sin(f * 3.14) * a * (u < .08 && st > 0 ? u / .08 : 1); cmol(S[4], x, y, 3.2, fa); }
+    var la = a * ease(u / .2);
+    if (st === 0) { var kinds = ["OH", "O", "O2"], kk = kinds[Math.floor(t * 2.4) % 3]; cligand(kk, cux, cuy, -1.2, 3, la * (.55 + .45 * Math.sin(t * 7.5) * Math.sin(t * 7.5)), t); txt("?", cux + 70, cuy - 110, 64, "#fdba74", "center", 800, FONT, la * (.6 + .4 * Math.sin(t * 5))); }
+    if (st === 1) { if (u > .35) cligand("OCH3", cux, cuy, -1.2, 3, a * ease((u - .35) / .25), t); else cmol("CH4", lerp(cux - 160, cux - 20, u / .35), lerp(cuy - 120, cuy - 70, u / .35), 3.4, a); }
+    if (st === 2) { cligand("H2O", cux, cuy, -2.3, 3, a * ease(u / .3), t); cligand("H2O", cux, cuy, .6, 3, a * ease((u - .15) / .3), t); if (u < .3) cligand("OCH3", cux, cuy, -1.2, 3, a * (1 - u / .3), t); var mf = eo(seg(u, .25, 1)); if (u > .25) { cmol("CH3OH", lerp(cux + 20, 880, mf), lerp(cuy - 80, 480, mf), 3.6 + mf * 1.6, a); txt("methanol out", lerp(cux + 20, 880, mf), lerp(cuy - 80, 480, mf) + 62, 26, "#bae6fd", "center", 700, FONT, a * mf); } }
+    cuAtom(cux, cuy, 30, sa, t, S[3]);
+    CSTG.forEach(function (c, j) { var on = j === st && t > T0, done = j < st, bx = 85 + j * 310; pill(bx, 1040, 290, 64, on ? c[2] : done ? "rgba(255,255,255,.10)" : "rgba(255,255,255,.04)", on ? null : "rgba(255,255,255,.18)"); txt((j + 1) + " · " + c[0], bx + 145, 1073, 24, on ? "#06131f" : done ? "#cbd5e1" : "#8fa3c8", "center", 800, FONT, a); });
+    if (t > T0) { txt(S[1], W / 2, 1165, 46, S[2], "center", 800, MONO, a * ease(u / .15)); }
+    txt("Conditions: Pappas et al., JACS 2017", W / 2, 1270, 20, "#7f93b9", "center", 500, MONO, a);
+  }
+  var CMAPC = { m1: ["#0072b2", "#d55e00", "#2e9bd6", "#e69f00"], m2: ["#d55e00", "#e69f00"] }, CMAPN = { m1: ["bare Cu(I), six-ring", "[CuOH]⁺, eight-ring", "Cu(I) + two waters", "[CuOH]⁺ + two waters"], m2: ["Cu(II), paired Al", "Cu(II), paired Al + two waters"] }, CMG = {}, CMIMG = {};
+  function cMapsBuild() {
+    ["m1", "m2"].forEach(function (k) { var g = CUM[k].map(function (r) { var o = []; r.split(" ").forEach(function (tok) { var c = +tok[0], n = +tok.slice(1); for (var i = 0; i < n; i++) o.push(c); }); return o; }); CMG[k] = g;
+      var ny = g.length, nx = g[0].length, o = document.createElement("canvas"); o.width = nx; o.height = ny; var oc = o.getContext("2d"); for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) { oc.fillStyle = CMAPC[k][g[j][i]]; oc.fillRect(i, j, 1, 1); } CMIMG[k] = o; });
+  }
+  function cMap(t) {
+    var a = vis(t, 13.4, 20.2, .4); if (a <= 0 || !CMIMG.m1) return;
+    txt("22 COPPER SITES · FIRST PRINCIPLES", W / 2, 205, 28, CY, "center", 700, MONO, a);
+    caption(["Which copper wins", "at each condition?"], 270, 64, seg(t, 13.5, 14.5) * a);
+    var key = t < 17.0 ? "m1" : "m2", t0 = key === "m1" ? 14.1 : 17.0, g = CMG[key], ny = g.length, nx = g[0].length, x0 = 150, x1 = 990, y0 = 500, y1 = 1000, rev = eo(seg(t, t0, t0 + 1.0)), sw = (x1 - x0) * rev;
+    pill(W / 2 - 230, 420, 460, 56, "rgba(3,10,25,.85)", CY); txt(key === "m1" ? "Copper on an isolated Al" : "Copper on a paired-Al ring", W / 2, 448, 26, "#e0f2fe", "center", 800, FONT, a);
+    ctx.globalAlpha = a; ctx.imageSmoothingEnabled = false; if (sw > 1) ctx.drawImage(CMIMG[key], 0, 0, nx * rev, ny, x0, y0, sw, y1 - y0); ctx.imageSmoothingEnabled = true; ctx.globalAlpha = 1;
+    ctx.globalAlpha = a * .3; ctx.fillStyle = "#fff"; var cw = (x1 - x0) / nx, ch = (y1 - y0) / ny; for (var j = 0; j < ny; j++) for (var i = 1; i < nx; i++) if (g[j][i] !== g[j][i - 1] && i / nx <= rev) ctx.fillRect(x0 + i * cw - 1.5, y0 + j * ch, 3, ch + .6); ctx.globalAlpha = 1;
+    if (rev < 1) { var sx = x0 + sw; glow(sx, (y0 + y1) / 2, 160, "rgba(255,255,255,1)", .35 * a); ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.fillRect(sx - 2, y0, 4, y1 - y0); }
+    ctx.globalAlpha = a; ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2; ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); ctx.lineWidth = 1; ctx.globalAlpha = 1;
+    txt("temperature  →", (x0 + x1) / 2, y1 + 34, 26, "#cbd5e1", "center", 700, FONT, a); txt("colder", x0, y1 + 34, 22, "#64748b", "left", 600, FONT, a); txt("hotter", x1, y1 + 34, 22, "#64748b", "right", 600, FONT, a);
+    ctx.save(); ctx.translate(x0 - 40, (y0 + y1) / 2); ctx.rotate(-1.5708); txt("water pressure  →", 0, 0, 26, "#cbd5e1", "center", 700, FONT, a); ctx.restore();
+    var stx = x0 + CUM.star[0] * (x1 - x0), sty = y0 + CUM.star[1] * (y1 - y0), sk = eo(seg(t, t0 + .8, t0 + 1.2)) * a;
+    ctx.globalAlpha = sk; ctx.fillStyle = "#fff"; ctx.strokeStyle = "#0b1020"; ctx.lineWidth = 3; ctx.beginPath(); for (var q = 0; q < 10; q++) { var an = -1.5708 + q * .6283, rr = q % 2 ? 10 : 24; ctx[q ? "lineTo" : "moveTo"](stx + rr * Math.cos(an), sty + rr * Math.sin(an)); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1; ctx.globalAlpha = 1;
+    txt("steam extraction", stx + 30, sty - 30, 24, "#fff", "left", 800, FONT, sk);
+    var tp = t - t0 - 1.1; if (tp > 0) { var settle = ease(seg(tp, 1.0, 2.0)), wx = .5 + .35 * Math.sin(tp * 1.7 + (key === "m2" ? 2 : 0)), wy = .5 + .32 * Math.sin(tp * 2.3 + 1), px = lerp(x0 + wx * (x1 - x0), stx, settle), py = lerp(y0 + wy * (y1 - y0), sty, settle), ci = g[clamp(Math.floor((py - y0) / (y1 - y0) * ny), 0, ny - 1)][clamp(Math.floor((px - x0) / (x1 - x0) * nx), 0, nx - 1)], nm = CMAPN[key][ci], pa = a * ease(tp / .3);
+      glow(px, py, 70, "rgba(255,255,255,1)", .45 * pa); ctx.globalAlpha = pa; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(px, py, 22, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1; ctx.globalAlpha = 1;
+      ctx.font = "800 26px " + FONT; var w = ctx.measureText(nm).width + 48, lx = clamp(px - w / 2, x0, x1 - w), ly = py > y0 + 140 ? py - 80 : py + 80; pill(lx, ly - 27, w, 54, "rgba(3,10,25,.9)", CMAPC[key][ci]); ctx.globalAlpha = pa; ctx.fillStyle = CMAPC[key][ci]; ctx.beginPath(); ctx.arc(lx + 22, ly, 8, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; txt(nm, lx + 38, ly + 1, 26, "#fff", "left", 800, FONT, pa); }
+    var note = key === "m1" ? "Near steam extraction: close to several boundaries" : "On paired Al: clearly hydrated", nk = eo(seg(t, t0 + 2.3, t0 + 2.8)) * a; txt(note, W / 2, 1130, 32, "#fde68a", "center", 800, FONT, nk);
+    txt("Digitized from our manuscript (PBE-D3). Axis values withheld until publication.", W / 2, 1270, 19, "#7f93b9", "center", 500, MONO, a);
+  }
+  function cTake(t) {
+    var a = vis(t, 20.2, 23.4, .4); if (a <= 0) return;
+    txt("THE TAKEAWAY", W / 2, 260, 30, CY, "center", 700, MONO, a);
+    var L = [["01", "Conditions choose the site", "the stable copper changes from step to step"], ["02", "Check Cu(I) vs Cu(II)", "the DFT functional shifts the balance"], ["03", "Look beyond one copper", "paired Al and copper pairs come next"]];
+    L.forEach(function (l, i) { var k = eo(seg(t, 20.5 + i * .45, 21.1 + i * .45)) * a, y = 380 + i * 250; ctx.globalAlpha = k; ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.beginPath(); ctx.roundRect(110 + (1 - k) * 60, y, 860, 200, 26); ctx.fill(); ctx.strokeStyle = "rgba(125,211,252,.5)"; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+      txt(l[0], 170 + (1 - k) * 60, y + 100, 64, CY, "left", 800, MONO, k); txt(l[1], 290 + (1 - k) * 60, y + 80, 36, "#fff", "left", 800, FONT, k); txt(l[2], 290 + (1 - k) * 60, y + 132, 26, "#a9b6d3", "left", 500, FONT, k); ctx.globalAlpha = 1; });
+  }
+  function drawCU(t) {
+    t = clamp(t, 0, DUR); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    background(t, "rgba(56,189,248,.5)");
+    intro(t); cHook(t); cCycle(t); cMap(t); cTake(t); outro(t, "saistars.com/copper-zeolite-catalysis"); watermark(t); progress(t);
+  }
+  var READY = document.fonts.ready.then(function () { samplePsi(); buildPsiArt(); cMapsBuild(); });
+  var REELS = { lithium: { cv: "rv", draw: drawLi }, hydrogen: { cv: "rv2", draw: drawH2 }, pfas: { cv: "rv3", draw: drawPF }, copper: { cv: "rv4", draw: drawCU } };
   window.__reels = {}; Object.keys(REELS).forEach(function (k) { var R = REELS[k], el = document.getElementById(R.cv); window.__reels[k] = { dur: DUR, ready: function () { return READY; }, draw: function (t) { ctx = el.getContext("2d"); R.draw(t); }, canvas: el }; });
   window.__reel = window.__reels.lithium;
   var render = /render=1/.test(location.search), reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -836,8 +966,8 @@ More ψ*Reels: https://saistars.com/reels
     if (!playing) bp.textContent = "Play";
     READY.then(function () { if (!playing) T = 24.8; show(); kick(); });
   }
-  player("lithium", "rv"); player("hydrogen", "rv2"); player("pfas", "rv3");
-  [["cp", "post", "cpok"], ["cp2", "post2", "cpok2"], ["cp3", "post3", "cpok3"]].forEach(function (q) { var cp = document.getElementById(q[0]), ok = document.getElementById(q[2]); if (!cp) return;
+  player("lithium", "rv"); player("hydrogen", "rv2"); player("pfas", "rv3"); player("copper", "rv4");
+  [["cp", "post", "cpok"], ["cp2", "post2", "cpok2"], ["cp3", "post3", "cpok3"], ["cp4", "post4", "cpok4"]].forEach(function (q) { var cp = document.getElementById(q[0]), ok = document.getElementById(q[2]); if (!cp) return;
     cp.addEventListener("click", function () { var el = document.getElementById(q[1]), s = el.innerText; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2000); }, function () { var r = document.createRange(); r.selectNodeContents(el); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }); }); });
 })();
 </script>

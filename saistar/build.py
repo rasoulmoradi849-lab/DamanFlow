@@ -83,6 +83,8 @@ art["MACEDATA"] = (root / "assets" / "data" / "mace_olivine.json").read_text().s
 art["CUMAPS"] = (root / "assets" / "data" / "cu_maps.json").read_text().strip()
 import json as _j
 art["LITS"] = _j.dumps(_j.loads((root / "assets" / "data" / "li_leach.json").read_text())["ts"], separators=(",", ":"))
+_cm = _j.loads((root / "assets" / "data" / "cu_maps.json").read_text())
+art["CUREEL"] = _j.dumps({"m1": _cm["m1"], "m2": _cm["m2"], "star": [round((_cm["C3"][0] - _cm["T"][0]) / (_cm["T"][1] - _cm["T"][0]), 4), round((_cm["logp"][0] - _cm["C3"][1]) / (_cm["logp"][0] - _cm["logp"][1]), 4)]}, separators=(",", ":"))
 art["LIDATA"] = (root / "assets" / "data" / "li_leach.json").read_text().strip()
 art["MOVIES"] = "\n".join(movie(*m) for m in MOVIES)
 for key, out in pages.items():
