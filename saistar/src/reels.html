@@ -1,0 +1,240 @@
+<!--TITLE ψ*Reels: science in 30 seconds | SaiStar ψ*lab -->
+<!--SEARCH ψ*Reels from SaiStar ψ*lab: short animated science reels with digitized simulation curves and illustrations, made for LinkedIn and social media. First reel: in-situ leaching of lithium from spodumene, where the early well signals look the same in every case but first-year lithium recovery differs 23-fold. -->
+<style>
+.reels{background:radial-gradient(1100px 520px at 85% -10%,rgba(242,165,22,.14),transparent 60%),radial-gradient(900px 520px at 0% 110%,rgba(78,155,255,.14),transparent 60%),#040a1c;color:#e6ecf7}
+.reels .intro h2{color:#fff}.reels .intro p{color:#a9b6d3}.reels .kicker{color:#ffcf6e}
+.reel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.player{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -40px rgba(0,0,0,.9);background:#050b1f;position:relative}
+.player canvas{display:block;width:100%;aspect-ratio:1080/1350}
+.pbar{display:flex;gap:8px;align-items:center;padding:12px 14px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.08)}
+.pbar button{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pbar button:focus-visible{outline:2px solid #ffcf6e;outline-offset:2px}
+.pbar input{flex:1;accent-color:#f2a516}
+.pbar .tm{font:600 13px 'Geist Mono',monospace;color:#ffcf6e;min-width:64px;text-align:right}
+.rinfo h3{font-size:28px;color:#fff;margin:6px 0 12px}
+.rinfo p{color:#b9c4de}
+.rinfo .acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.post{margin-top:10px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.04);padding:16px 18px;white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:#d6deef;max-height:320px;overflow:auto}
+.post b{color:#fff}
+.copied{font-size:13.5px;color:#86efac;margin-left:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.facts div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03);font-size:14px;color:#a9b6d3}
+.facts b{display:block;color:#ffcf6e;font:600 15px 'Geist Mono',monospace;margin-bottom:2px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.howto .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.howto .card h3{color:#fff}.howto .card p{color:#a9b6d3}.howto .card .ico{color:#ffcf6e}
+.reels .note{color:#a9b6d3}.reels .note a.more{color:#ffcf6e}
+@media(max-width:980px){.reel,.howto{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+{{HEADER}}
+
+<main>
+<section class="band hero subhero"><div class="wrap">
+  <div>
+    <span class="kicker"><span class="psi"><i>ψ</i><sup>*</sup>lab</span> · ψ*Reels</span>
+    <h1><span class="psi"><i>ψ</i><sup>*</sup></span>Reels: science in 30 seconds</h1>
+    <p class="sub">Short animated reels from our research: real simulation data, digitized curves and clear illustrations, built to be shared on LinkedIn and other social media. Each reel links back to the full study on this site.</p>
+    <div class="ctas"><a class="btn grad" href="#lithium">Watch the first reel</a><a class="btn line" href="./#programs">All R&amp;D programs</a></div>
+  </div>
+  <div class="facts" style="align-self:center">
+    <div><b>≈ 27 s</b>Each reel, sized for the feed</div>
+    <div><b>4:5 · 1080×1350</b>LinkedIn, Instagram and X ready</div>
+    <div><b>Real data</b>Curves from our simulations, not stock graphics</div>
+    <div><b>MP4 + live</b>Download the video or play it here</div>
+  </div>
+</div></section>
+
+<section class="band reels" id="lithium"><div class="wrap">
+  <div class="intro"><div><span class="kicker">ψ*Reel 01 · Critical minerals</span><h2>Same well signal, 23× different lithium</h2></div><p>In-situ leaching pumps acid into hard-rock ore and pumps lithium out, with no open pit. Our reactive-transport model shows why the first months of well data cannot tell you how much lithium you will get.</p></div>
+  <div class="reel">
+    <div class="player">
+      <canvas id="rv" width="1080" height="1350" role="img" aria-label="Animated reel: the ψ* logo forms from particles, then a cross-section shows acid injected between two wells, a slow acid front and lithium ions flowing to the extraction well; digitized curves show sulfate arriving at the same time in four kinetic cases while lithium diverges, ending with the takeaway and the link saistars.com/lithium-leaching."></canvas>
+      <div class="pbar"><button type="button" id="rv-play">Pause</button><button type="button" id="rv-re">Restart</button><input id="rv-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tm" id="rv-tm">0.0 s</span></div>
+    </div>
+    <div class="rinfo">
+      <span class="kicker">From Program 7 · Critical minerals</span>
+      <h3>Mining lithium without a mine</h3>
+      <p>Four kinetic cases span a 10⁴-fold range in spodumene's acid leaching rate. Sulfate reaches the extraction well after about 8 days in every case, yet first-year lithium recovery ranges from 3.24 % to 0.14 %. The early signals operators watch barely move; only lithium itself tells the cases apart.</p>
+      <div class="acts"><a class="btn grad" href="media/reels/psireel-01-lithium.mp4" download>Download MP4</a><a class="btn line" href="lithium-leaching.html">Open the full study</a><button type="button" class="btn line" id="cp">Copy LinkedIn post</button><span class="copied" id="cpok" hidden>Copied</span></div>
+      <div class="post" id="post">Can we mine lithium without digging a mine? ⛏️➡️💧
+
+In-situ leaching pumps acid into hard-rock ore and pumps lithium-rich solution out. No open pit, far less waste rock.
+
+We modelled it with 2-D reactive transport (CrunchFlow) for spodumene ore, across four kinetic cases spanning a 10,000-fold range in the leaching rate:
+
+🔹 Sulfate reaches the extraction well after ~8 days in every case
+🔹 The acid front crawls at ~24 m per year, about 90× slower than the water
+🔹 Yet first-year lithium recovery ranges from 3.24 % to 0.14 %, a 23-fold spread
+
+The takeaway: the early well signals cannot tell you how fast the ore leaches. Measure lithium itself early, and model it.
+
+Full study, animated: https://saistars.com/lithium-leaching
+More ψ*Reels: https://saistars.com/reels
+
+#lithium #criticalminerals #insitumining #reactivetransport #geochemistry #computationalscience #energytransition #SaiStar</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band reels"><div class="wrap">
+  <div class="intro"><div><span class="kicker">How we make them</span><h2>Accurate first, eye-catching second</h2></div><p>Every reel starts from a study on this site and keeps its numbers honest.</p></div>
+  <div class="howto">
+    <article class="card"><div class="ico">01</div><h3>Real curves</h3><p>Curves are drawn from our simulation output or digitized from our own manuscripts, and labelled with their source.</p></article>
+    <article class="card"><div class="ico">02</div><h3>One idea per reel</h3><p>A hook, the mechanism, the evidence and one takeaway, in under 30 seconds and readable with the sound off.</p></article>
+    <article class="card"><div class="ico">03</div><h3>Links back</h3><p>Each reel ends with the ψ* mark and a link to the full study, so a post leads to the science behind it.</p></article>
+  </div>
+  <p class="note">Want a reel about your research, or a joint reel with your group? <a class="more" href="next-generation-education.html#request">Ask ψ*lab</a> · <a class="more" href="./#contact">Contact</a></p>
+</div></section>
+</main>
+
+{{FOOTER}}
+
+<script>
+(function () {
+  "use strict";
+  var D = {{LITS}};
+  var W = 1080, H = 1350, DUR = 27;
+  var cv = document.getElementById("rv"), ctx = cv.getContext("2d");
+  var FONT = "Geist, system-ui, -apple-system, 'Segoe UI', sans-serif", MONO = "'Geist Mono', ui-monospace, monospace";
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function eo(x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function vis(t, a, b, f) { f = f || .35; return Math.min(ease((t - a) / f), ease((b - t) / f)); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function txt(s, x, y, size, col, align, weight, font, a) { ctx.globalAlpha = a == null ? 1 : a; ctx.font = (weight || 600) + " " + size + "px " + (font || FONT); ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y); ctx.globalAlpha = 1; }
+  function glow(x, y, r, c, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  function pill(x, y, w, h, fill, stroke) { ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1; } }
+  var GOLD = "#f2a516", SKY = "#6aaeff", CASES = [["li_base", "so4_base", "Base", "#4f9dff"], ["li_a100", "so4_a100", "Acid ÷ 100", "#ff8a4c"], ["li_a1e4", "so4_a1e4", "Acid ÷ 10⁴", "#2fd39a"], ["li_low", "so4_low", "Low reactivity", "#ffc93c"]];
+
+  // ψ glyph target points, sampled once fonts are ready
+  var PTS = [], r0 = rng(7), PARTS = [];
+  function samplePsi() {
+    var oc = document.createElement("canvas"); oc.width = W; oc.height = H; var o = oc.getContext("2d");
+    o.fillStyle = "#fff"; o.textAlign = "center"; o.textBaseline = "middle"; o.font = "700 520px 'Times New Roman', Georgia, serif"; o.fillText("ψ", 520, 600);
+    var d = o.getImageData(0, 0, W, H).data; PTS = [];
+    for (var y = 0; y < H; y += 9) for (var x = 0; x < W; x += 9) if (d[(y * W + x) * 4 + 3] > 128) PTS.push([x, y]);
+    PARTS = []; var r = rng(3); for (var i = 0; i < 700; i++) { var p = PTS[Math.floor(r() * PTS.length)] || [540, 600]; PARTS.push({ tx: p[0], ty: p[1], sx: r() * W, sy: r() * H, d: r() * .5, c: r() < .15 ? GOLD : r() < .5 ? "#9cc7ff" : "#ffffff" }); }
+  }
+  var BG = []; for (var i = 0; i < 90; i++) BG.push([r0() * W, r0() * H, r0() * 1.8 + .4, r0() * 6]);
+
+  function background(t, tint) {
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#071433"); g.addColorStop(1, "#02060f"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    glow(W * .85, H * .08, 700, tint || "rgba(242,165,22,.55)", .22); glow(W * .1, H * .95, 700, "rgba(78,155,255,.6)", .18);
+    ctx.strokeStyle = "rgba(120,160,255,.05)"; ctx.lineWidth = 1; for (var x = 0; x <= W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (var y = 0; y <= H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    BG.forEach(function (s) { ctx.globalAlpha = .25 + .25 * Math.sin(t * 1.3 + s[3]); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(s[0], (s[1] - t * 6 + H) % H, s[2], 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
+  }
+  function psiMark(x, y, size, a, starSpin) {
+    ctx.globalAlpha = a; ctx.font = "700 " + size + "px 'Times New Roman', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var g = ctx.createLinearGradient(x - size * .4, y - size * .5, x + size * .4, y + size * .5); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#9cc7ff"); ctx.fillStyle = g; ctx.fillText("ψ", x, y);
+    star(x + size * .42, y - size * .38, size * .14, starSpin || 0); ctx.globalAlpha = 1;
+  }
+  function star(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = GOLD; ctx.beginPath(); for (var k = 0; k < 10; k++) { var a = -1.5708 + k * .6283, rr = k % 2 ? r * .42 : r; ctx[k ? "lineTo" : "moveTo"](rr * Math.cos(a), rr * Math.sin(a)); } ctx.closePath(); ctx.fill(); ctx.restore(); glow(x, y, r * 2.6, "rgba(255,207,110,1)", .5 * ctx.globalAlpha); }
+  function watermark(t) { var a = vis(t, 3.2, 23.4, .5); if (a <= 0) return; ctx.globalAlpha = a; psiMark(70, 74, 54, a, t * .5); txt("ψ*Reels", 118, 66, 26, "#fff", "left", 700, FONT, a); txt("SaiStar · ψ*lab", 118, 94, 18, "#9fb2d6", "left", 500, FONT, a); txt("saistars.com", W - 50, 80, 22, GOLD, "right", 700, MONO, a); ctx.globalAlpha = 1; }
+  function progress(t) { ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(0, H - 8, W, 8); var g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, GOLD); g.addColorStop(1, "#ffcf6e"); ctx.fillStyle = g; ctx.fillRect(0, H - 8, W * t / DUR, 8); }
+  function caption(lines, y, size, a, col) { lines.forEach(function (l, i) { var k = eo((a - i * .12) * 1.6); txt(l, W / 2, y + i * size * 1.18 + (1 - k) * 26, size, col || "#fff", "center", 800, FONT, k); }); }
+
+  // ---- scenes ----
+  function intro(t) {
+    var a = seg(t, 0, 1.6), out = 1 - seg(t, 2.85, 3.2);
+    PARTS.forEach(function (p, i) { var k = eo((a - p.d * .6) / .7), x = lerp(p.sx, p.tx, k), y = lerp(p.sy, p.ty, k) + Math.sin(t * 3 + i) * (1 - k) * 8; ctx.globalAlpha = out * (.35 + .65 * k); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill(); }); ctx.globalAlpha = 1;
+    var solid = seg(t, 1.35, 1.9); if (solid > 0) { glow(520, 600, 420, "rgba(110,170,255,1)", .35 * solid * out); ctx.save(); ctx.globalAlpha = solid * out; psiMark(520, 600, 520, solid * out, t * 1.5); ctx.restore(); }
+    var burst = seg(t, 1.7, 2.4); if (burst > 0 && burst < 1) { var sx = 520 + 520 * .42, sy = 600 - 520 * .38; for (var k = 0; k < 16; k++) { var an = k * .3927; ctx.strokeStyle = "rgba(255,207,110," + (1 - burst) + ")"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx + Math.cos(an) * 40 * burst, sy + Math.sin(an) * 40 * burst); ctx.lineTo(sx + Math.cos(an) * (80 + 240 * burst), sy + Math.sin(an) * (80 + 240 * burst)); ctx.stroke(); } ctx.lineWidth = 1; }
+    var w = eo(seg(t, 2, 2.6)); txt("ψ*Reels", W / 2, 1010 + (1 - w) * 30, 96, "#ffffff", "center", 800, FONT, w * out); txt("Science in 30 seconds · SaiStar ψ*lab", W / 2, 1090 + (1 - w) * 30, 34, "#ffcf6e", "center", 600, FONT, w * out);
+    var sw = seg(t, 2.1, 2.9); if (sw > 0 && sw < 1) { ctx.save(); ctx.globalCompositeOperation = "lighter"; var gx = lerp(-200, W + 200, sw), gg = ctx.createLinearGradient(gx - 160, 0, gx + 160, 0); gg.addColorStop(0, "rgba(255,255,255,0)"); gg.addColorStop(.5, "rgba(255,255,255,.18)"); gg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  }
+  function ground(y0, y1, a) { ctx.globalAlpha = a; var L = [["#4a3a28", .0, .12], ["#3a414d", .12, .22], ["#1e3b2b", .22, 1]]; L.forEach(function (l) { ctx.fillStyle = l[0]; ctx.fillRect(0, lerp(y0, y1, l[1]), W, (l[2] - l[1]) * (y1 - y0) + 1); }); ctx.globalAlpha = 1; }
+  function hook(t) {
+    var a = vis(t, 3.2, 6.6, .4); if (a <= 0) return; var k = seg(t, 3.25, 4.6);
+    txt("CRITICAL MINERALS", W / 2, 250, 30, GOLD, "center", 700, MONO, eo(k * 2) * a);
+    ctx.globalAlpha = a; caption(["Can we mine lithium", "without digging", "a mine?"], 360, 92, k * 1.3); ctx.globalAlpha = 1;
+    var g = eo(seg(t, 4.2, 5.2)) * a; ground(830, 1180, g);
+    [[300, "#ff5d7a", "acid in"], [780, "#ffcf6e", "lithium out"]].forEach(function (w, i) { ctx.globalAlpha = g; ctx.fillStyle = "#cbd5e1"; ctx.fillRect(w[0] - 6, 760, 12, 300 * g); ctx.fillStyle = w[1]; ctx.fillRect(w[0] - 26, 740, 52, 24); txt(w[2], w[0], 715, 30, w[1], "center", 700, FONT, g); ctx.globalAlpha = 1;
+      for (var j = 0; j < 6; j++) { var f = (t * .9 + j / 6) % 1, y = i ? lerp(1060, 760, f) : lerp(760, 1060, f); glow(w[0], y, 16, w[1], .7 * g); } });
+    txt("In-situ leaching: pump acid in, pump lithium out.", W / 2, 1240, 34, "#cfe0ff", "center", 600, FONT, eo(seg(t, 4.8, 5.6)) * a);
+  }
+  function process(t) {
+    var a = vis(t, 6.6, 12.8, .4); if (a <= 0) return; var p = seg(t, 6.9, 12.4), y0 = 560, y1 = 1080, ix = 220, ex = 860, cy = 840;
+    txt("Inside the ore body", W / 2, 205, 30, GOLD, "center", 700, MONO, a);
+    caption(["The acid front crawls", "~90× slower than the water"], 270, 64, seg(t, 6.7, 7.8) * a);
+    ctx.globalAlpha = a; ground(y0, y1, 1); ctx.globalAlpha = a;
+    // ore crystals
+    var r = rng(11); for (var i = 0; i < 90; i++) { var x = r() * W, y = lerp(y0 + 140, y1 - 20, r()), rx = lerp(30, 330, eo(p)), ry = rx * .55, inz = Math.pow((x - ix) / rx, 2) + Math.pow((y - cy) / ry, 2) < 1; ctx.fillStyle = inz ? "rgba(255,93,122,.35)" : "rgba(143,227,176,.7)"; ctx.beginPath(); for (var q = 0; q < 6; q++) { var an = q * 1.047 + i; ctx[q ? "lineTo" : "moveTo"](x + 9 * Math.cos(an), y + 9 * Math.sin(an)); } ctx.closePath(); ctx.fill(); }
+    // water streamlines (fast)
+    for (var k = -3; k <= 3; k++) { ctx.strokeStyle = "rgba(186,230,253,.14)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ix, cy); ctx.quadraticCurveTo(W / 2, cy + k * 55, ex, cy); ctx.stroke();
+      for (var j = 0; j < 3; j++) { var f = (t * .55 + j / 3 + k * .07) % 1, u = 1 - f, bx = u * u * ix + 2 * u * f * W / 2 + f * f * ex, by = u * u * cy + 2 * u * f * (cy + k * 55) + f * f * cy; ctx.fillStyle = "rgba(186,230,253,.8)"; ctx.beginPath(); ctx.arc(bx, by, 4, 0, 6.283); ctx.fill(); } }
+    // acid front
+    var rx2 = lerp(30, 330, eo(p)), ry2 = rx2 * .55, gg = ctx.createRadialGradient(ix, cy, 6, ix, cy, rx2); gg.addColorStop(0, "rgba(255,46,99,.85)"); gg.addColorStop(.7, "rgba(255,122,61,.5)"); gg.addColorStop(1, "rgba(255,207,92,0)"); ctx.save(); ctx.translate(ix, cy); ctx.scale(1, ry2 / rx2); ctx.translate(-ix, -cy); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ix, cy, rx2 * 1.1, 0, 6.283); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.setLineDash([10, 10]); ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(ix, cy, rx2, ry2, 0, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1;
+    txt("acid front", ix + rx2 * .7, cy - ry2 - 22, 28, "#ffd1da", "center", 700, FONT, a);
+    // Li ions from the front to the extractor
+    for (i = 0; i < 22; i++) { var s = ((t * .32 + i / 22) % 1), an2 = (i * 2.4) % 2.4 - 1.2, x0 = ix + rx2 * Math.cos(an2), y0b = cy + ry2 * Math.sin(an2), lx = lerp(x0, ex, s), ly = lerp(y0b, cy, s) + Math.sin(s * 3.14) * (i % 5 - 2) * 18; if (p < .08) break; glow(lx, ly, 18, "rgba(255,207,110,1)", .6 * a); txt("Li⁺", lx, ly, 22, "#ffe9b0", "center", 800, FONT, a); }
+    [[ix, "#ff5d7a", "injector"], [ex, "#ffcf6e", "extractor"]].forEach(function (w) { ctx.fillStyle = "#e2e8f0"; ctx.fillRect(w[0] - 7, y0 - 60, 14, cy - y0 + 60); ctx.fillStyle = w[1]; ctx.fillRect(w[0] - 28, y0 - 80, 56, 24); txt(w[2], w[0], y0 - 104, 26, w[1], "center", 700, FONT, a); glow(w[0], cy, 46, w[1], .5 * a); });
+    pill(W / 2 - 170, 1105, 340, 70, "rgba(3,10,25,.8)", "rgba(255,207,110,.6)"); txt("day " + Math.round(p * 365), W / 2, 1141, 38, "#ffcf6e", "center", 800, MONO, a);
+    txt("acid front ≈ 24 m per year", W / 2, 1240, 32, "#cfe0ff", "center", 600, FONT, a);
+    ctx.globalAlpha = 1;
+  }
+  function chart(x0, y0, w, h, key, lo, hi, prog, a, title, ylab) {
+    ctx.globalAlpha = a; ctx.fillStyle = "rgba(255,255,255,.035)"; ctx.beginPath(); ctx.roundRect(x0 - 70, y0 - 64, w + 100, h + 120, 22); ctx.fill();
+    txt(title, x0 - 40, y0 - 30, 30, "#fff", "left", 700, FONT, a); txt(ylab, x0 + w + 10, y0 - 30, 20, "#8fa3c8", "right", 500, MONO, a);
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + h); ctx.lineTo(x0 + w, y0 + h); ctx.stroke(); ctx.lineWidth = 1;
+    [0, 90, 180, 270, 365].forEach(function (d) { txt(String(d), x0 + d / 365 * w, y0 + h + 26, 20, "#8fa3c8", "center", 500, MONO, a); });
+    for (var v = Math.ceil(lo); v <= hi; v++) { var yy = y0 + h - (v - lo) / (hi - lo) * h; ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); ctx.stroke(); txt(String(v), x0 - 12, yy, 20, "#8fa3c8", "right", 500, MONO, a); }
+    var days = D.days, n = days.length, upto = prog * 365;
+    CASES.forEach(function (c, ci) { var arr = D[c[key]]; ctx.strokeStyle = c[3]; ctx.lineWidth = 5; ctx.beginPath(); var lx = 0, ly = 0;
+      for (var i = 0; i < n && days[i] <= upto; i++) { var x = x0 + days[i] / 365 * w, y = y0 + h - (clamp(arr[i], lo, hi) - lo) / (hi - lo) * h; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); lx = x; ly = y; } ctx.stroke(); ctx.lineWidth = 1; if (prog > .02) { glow(lx, ly, 22, c[3], .8 * a); ctx.fillStyle = c[3]; ctx.beginPath(); ctx.arc(lx, ly, 7, 0, 6.283); ctx.fill(); } });
+    ctx.globalAlpha = 1;
+  }
+  function data(t) {
+    var a = vis(t, 12.8, 20.2, .4); if (a <= 0) return; var p1 = eo(seg(t, 13.4, 15.6)), p2 = eo(seg(t, 15.4, 18.8));
+    txt("What the extraction well sees", W / 2, 200, 30, GOLD, "center", 700, MONO, a);
+    caption(["Same sulfate signal.", "23× different lithium."], 262, 66, seg(t, 12.9, 13.9) * a);
+    chart(140, 520, 860, 220, 1, -4, -1, p1, a, "Sulfate at the well", "log mol/kg");
+    if (p1 > .1) { var xs = 140 + 8 / 365 * 860; ctx.globalAlpha = a * eo(seg(t, 14.3, 14.9)); ctx.strokeStyle = "#fff"; ctx.setLineDash([6, 8]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xs, 520); ctx.lineTo(xs, 740); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; pill(xs + 300, 650, 330, 50, "rgba(3,10,25,.85)", "rgba(255,255,255,.4)"); txt("arrives ≈ day 8 in all 4", xs + 465, 676, 24, "#fff", "center", 700, FONT, 1); ctx.globalAlpha = 1; }
+    chart(140, 900, 860, 230, 0, -5, -1, p2, a, "Lithium at the well", "log mol/kg");
+    if (p2 > .95) { var k = eo(seg(t, 18.8, 19.4)); ctx.globalAlpha = a * k; pill(W / 2 - 300, 1188, 600, 62, "rgba(242,165,22,.16)", GOLD); txt("first-year recovery 3.24 % → 0.14 %", W / 2, 1220, 30, "#ffcf6e", "center", 800, FONT, 1); ctx.globalAlpha = 1; }
+    // legend
+    CASES.forEach(function (c, i) { var lx = 120 + i * 235; ctx.globalAlpha = a; ctx.fillStyle = c[3]; ctx.fillRect(lx, 432, 34, 8); txt(c[2], lx + 44, 436, 22, "#dbe4f5", "left", 600, FONT, a); ctx.globalAlpha = 1; });
+    txt("2-D CrunchFlow reactive-transport model · ψ*lab", W / 2, 1290, 20, "#7f93b9", "center", 500, MONO, a);
+  }
+  function takeaway(t) {
+    var a = vis(t, 20.2, 23.4, .4); if (a <= 0) return;
+    txt("THE TAKEAWAY", W / 2, 260, 30, GOLD, "center", 700, MONO, a);
+    var L = [["01", "Early well signals look identical", "sulfate reaches the well on the same day"], ["02", "Leach kinetics decide the lithium", "a 10⁴ range in rate, a 23× range in recovery"], ["03", "Measure lithium early, and model it", "only lithium tells the cases apart"]];
+    L.forEach(function (l, i) { var k = eo(seg(t, 20.5 + i * .45, 21.1 + i * .45)) * a, y = 380 + i * 250; ctx.globalAlpha = k; ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.beginPath(); ctx.roundRect(110 + (1 - k) * 60, y, 860, 200, 26); ctx.fill(); ctx.strokeStyle = "rgba(242,165,22,.45)"; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+      txt(l[0], 170 + (1 - k) * 60, y + 100, 64, GOLD, "left", 800, MONO, k); txt(l[1], 290 + (1 - k) * 60, y + 80, 36, "#fff", "left", 800, FONT, k); txt(l[2], 290 + (1 - k) * 60, y + 132, 28, "#a9b6d3", "left", 500, FONT, k); ctx.globalAlpha = 1; });
+  }
+  function outro(t) {
+    var a = seg(t, 23.4, 24.0); if (a <= 0) return; var k = eo(seg(t, 23.5, 24.6));
+    for (var i = 0; i < 3; i++) { var f = ((t - 23.4) * .6 + i / 3) % 1; ctx.strokeStyle = "rgba(255,207,110," + (1 - f) * .5 * a + ")"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(W / 2, 560, 140 + f * 380, 0, 6.283); ctx.stroke(); } ctx.lineWidth = 1;
+    glow(W / 2, 560, 380, "rgba(110,170,255,1)", .35 * a); psiMark(W / 2 - 20, 560, 380 * (.8 + .2 * k), a, t * 1.2);
+    txt("Full study, animated", W / 2, 900, 38, "#cfe0ff", "center", 600, FONT, eo(seg(t, 24, 24.6)));
+    var u = eo(seg(t, 24.2, 24.9)); pill(W / 2 - 400, 950, 800, 96, "rgba(242,165,22," + .18 * u + ")", "rgba(242,165,22," + u + ")"); txt("saistars.com/lithium-leaching", W / 2, 999, 46, "#ffcf6e", "center", 800, MONO, u);
+    txt("Follow SaiStar for more ψ*Reels", W / 2, 1140, 36, "#fff", "center", 700, FONT, eo(seg(t, 24.8, 25.4)));
+  }
+  function draw(t) {
+    t = clamp(t, 0, DUR); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    background(t, t > 12.8 && t < 20.2 ? "rgba(78,155,255,.6)" : null);
+    intro(t); hook(t); process(t); data(t); takeaway(t); outro(t); watermark(t); progress(t);
+  }
+  window.__reel = { draw: draw, dur: DUR, ready: function () { return document.fonts.ready.then(function () { samplePsi(); }); } };
+
+  // player
+  var playing = !matchMedia("(prefers-reduced-motion: reduce)").matches && !/render=1/.test(location.search), T = 0, last = null, visible = true, raf = 0;
+  var bp = document.getElementById("rv-play"), br = document.getElementById("rv-re"), sk = document.getElementById("rv-seek"), tm = document.getElementById("rv-tm");
+  function show() { draw(T); sk.value = Math.round(T / DUR * 1000); tm.textContent = T.toFixed(1) + " s"; }
+  function loop(ts) { if (!visible || document.hidden || !playing) { raf = 0; last = null; return; } if (last !== null) { T += Math.min(.05, (ts - last) / 1000); if (T > DUR + 1.2) T = 0; } last = ts; show(); raf = requestAnimationFrame(loop); }
+  function kick() { if (!raf && playing) raf = requestAnimationFrame(loop); }
+  bp.addEventListener("click", function () { playing = !playing; bp.textContent = playing ? "Pause" : "Play"; kick(); });
+  br.addEventListener("click", function () { T = 0; show(); if (!playing) { playing = true; bp.textContent = "Pause"; } kick(); });
+  sk.addEventListener("input", function () { T = sk.value / 1000 * DUR; show(); });
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: .1 }).observe(cv);
+  document.addEventListener("visibilitychange", kick);
+  if (!playing) bp.textContent = "Play";
+  window.__reel.ready().then(function () { if (!playing) T = 24.8; show(); kick(); });
+  var cp = document.getElementById("cp"), ok = document.getElementById("cpok");
+  cp.addEventListener("click", function () { var s = document.getElementById("post").innerText; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2000); }, function () { var r = document.createRange(); r.selectNodeContents(document.getElementById("post")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }); });
+})();
+</script>
